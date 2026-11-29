@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(antes de cristo|antes da era comum|depois de cristo|era comum)/i,
 };
 const parseEraPatterns = {
-  any: [/^ac/i, /^dc/i] as const,
+  any: [/^a/i, /^(d|e)/i] as const,
   wide: [
     /^(antes de cristo|antes da era comum)/i,
     /^(depois de cristo|era comum)/i,
