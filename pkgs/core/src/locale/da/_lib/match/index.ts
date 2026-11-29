@@ -62,8 +62,9 @@ const parseMonthPatterns = {
 
 const matchDayPatterns = {
   narrow: /^[smtofl]/i,
-  short: /^(søn.|man.|tir.|ons.|tor.|fre.|lør.)/i,
-  abbreviated: /^(søn|man|tir|ons|tor|fre|lør)/i,
+  short:
+    /^(søn\.?|man\.?|tir\.?|ons\.?|tor\.?|fre\.?|lør\.?|sø|ma|ti|on|to|fr|lø)/i,
+  abbreviated: /^(søn|man|tir|ons|tor|fre|lør)\.?/i,
   wide: /^(søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag)/i,
 };
 const parseDayPatterns = {
