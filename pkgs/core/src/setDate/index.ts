@@ -11,10 +11,10 @@ export interface SetDateOptions<
 /**
  * @name setDate
  * @category Day Helpers
- * @summary Set the day of the month to the given date.
+ * @summary Set the day of the month for the given date.
  *
  * @description
- * Set the day of the month to the given date.
+ * Set the day of the month for the given date.
  *
  * **You don't need date-fns\***:
  *
@@ -32,7 +32,7 @@ export interface SetDateOptions<
  * @returns The new date with the day of the month set
  *
  * @example
- * // Set the 30th day of the month to 1 September 2014:
+ * // Change 1 September 2014 to the 30th day of the same month.
  * const result = setDate(new Date(2014, 8, 1), 30)
  * //=> Tue Sep 30 2014 00:00:00
  */
