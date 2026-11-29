@@ -82,19 +82,19 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(b|h|hn|hd|(yn y|y|yr|gyda'r) (bore|prynhawn|nos|hwyr))/i,
+  narrow: /^(hn|hd|b|h|(yn y|y|yr|gyda'r) (bore|prynhawn|nos|hwyr))/i,
   any: /^(y\.?\s?[bh]\.?|hanner nos|hanner dydd|(yn y|y|yr|gyda'r) (bore|prynhawn|nos|hwyr))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^b|(y\.?\s?b\.?)/i,
-    pm: /^h|(y\.?\s?h\.?)|(yr hwyr)/i,
+    am: /^(b|y\.?\s?b\.?)$/i,
+    pm: /^(h|y\.?\s?h\.?|yr hwyr)$/i,
     midnight: /^hn|hanner nos/i,
     noon: /^hd|hanner dydd/i,
     morning: /bore/i,
     afternoon: /prynhawn/i,
     evening: /^gyda'r nos$/i,
-    night: /blah/i,
+    night: /nos/i,
   },
 };
 
