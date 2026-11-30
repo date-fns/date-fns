@@ -61,8 +61,9 @@ export function addMonths<
   options?: AddMonthsOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  if (isNaN(amount)) return constructFrom(options?.in || date, NaN);
-  if (!amount) {
+  const truncatedAmount = Math.trunc(amount);
+  if (isNaN(truncatedAmount)) return constructFrom(options?.in || date, NaN);
+  if (!truncatedAmount) {
     // If 0 months, no-op to avoid changing times in the hour before end of DST
     return _date;
   }
@@ -77,7 +78,7 @@ export function addMonths<
   // month and using a date of 0 to back up one day to the end of the desired
   // month.
   const endOfDesiredMonth = constructFrom(options?.in || date, _date.getTime());
-  endOfDesiredMonth.setMonth(_date.getMonth() + amount + 1, 0);
+  endOfDesiredMonth.setMonth(_date.getMonth() + truncatedAmount + 1, 0);
   const daysInMonth = endOfDesiredMonth.getDate();
   if (dayOfMonth >= daysInMonth) {
     // If we're already at the end of the month, then this is the correct date
