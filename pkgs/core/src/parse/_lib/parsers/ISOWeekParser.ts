@@ -1,3 +1,4 @@
+import { getISOWeeksInYear } from "../../../getISOWeeksInYear/index.ts";
 import type { Match } from "../../../locale/types.ts";
 import { setISOWeek } from "../../../setISOWeek/index.ts";
 import { startOfISOWeek } from "../../../startOfISOWeek/index.ts";
@@ -25,7 +26,7 @@ export class ISOWeekParser extends Parser<number> {
     _date: DateType,
     value: number,
   ): boolean {
-    return value >= 1 && value <= 53;
+    return value >= 1 && value <= getISOWeeksInYear(_date);
   }
 
   set<DateType extends Date>(
