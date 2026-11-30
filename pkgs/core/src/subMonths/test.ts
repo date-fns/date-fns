@@ -38,6 +38,12 @@ describe("subMonths", () => {
     expect(result).toEqual(expectedResult);
   });
 
+  it("truncates positive fractional amounts toward zero", () => {
+    const date = new Date(2026, 2 /* Mar */, 31);
+    expect(subMonths(date, 0.5)).toEqual(date);
+    expect(subMonths(date, 1.5)).toEqual(new Date(2026, 1 /* Feb */, 28));
+  });
+
   it("returns `Invalid Date` if the given date is invalid", () => {
     const result = subMonths(new Date(NaN), 5);
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
