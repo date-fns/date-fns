@@ -1693,6 +1693,14 @@ describe("parse", () => {
         expect(result).toEqual(new Date("2016-11-25T16:37:53.123+05:30"));
       });
     });
+    it("returns `Invalid Date` for an out-of-range offset", () => {
+      const result = parse(
+        "2016-11-25T16:38:38.123+24:00:00",
+        "yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX",
+        referenceDate,
+      );
+      expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
+    });
 
     describe("validation", () => {
       [
@@ -1841,6 +1849,16 @@ describe("parse", () => {
         );
         expect(result).toEqual(new Date("2016-11-25T16:37:53.123+05:30"));
       });
+    });
+    it("returns `Invalid Date` for out-of-range offset parts", () => {
+      for (const offset of ["+99:00", "+05:60", "+05:00:99"]) {
+        const result = parse(
+          `2016-11-25T16:38:38.123${offset}`,
+          "yyyy-MM-dd'T'HH:mm:ss.SSSxxxxx",
+          referenceDate,
+        );
+        expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
+      }
     });
 
     describe("validation", () => {
