@@ -2045,6 +2045,16 @@ describe("parse", () => {
         const result = parse("54", "II", referenceDate);
         expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
       });
+
+      it("returns `Invalid Date` for week 53 in a 52-week ISO year", () => {
+        const result = parse("2019-53", "RRRR-II", referenceDate);
+        expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
+      });
+
+      it("parses week 53 in a 53-week ISO year", () => {
+        const result = parse("2015-53", "RRRR-II", referenceDate);
+        expect(result).toEqual(new Date(2015, 11 /* Dec */, 28));
+      });
     });
 
     describe("day of month", () => {
