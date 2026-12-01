@@ -18,9 +18,9 @@ import { secondsInHour } from "../constants/index.ts";
  * //=> 2
  *
  * @example
- * // It uses floor rounding:
- * const result = secondsToHours(7199)
- * //=> 1
+ * // It rounds toward zero:
+ * const result = secondsToHours(-7199)
+ * //=> -1
  */
 export function secondsToHours(seconds: number): number {
   const hours = seconds / secondsInHour;

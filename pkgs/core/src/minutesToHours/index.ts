@@ -18,9 +18,9 @@ import { minutesInHour } from "../constants/index.ts";
  * //=> 2
  *
  * @example
- * // It uses floor rounding:
- * const result = minutesToHours(179)
- * //=> 2
+ * // It rounds toward zero:
+ * const result = minutesToHours(-179)
+ * //=> -2
  */
 export function minutesToHours(minutes: number): number {
   const hours = minutes / minutesInHour;

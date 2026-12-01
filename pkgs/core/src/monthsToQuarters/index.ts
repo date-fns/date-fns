@@ -18,9 +18,9 @@ import { monthsInQuarter } from "../constants/index.ts";
  * //=> 2
  *
  * @example
- * // It uses floor rounding:
- * const result = monthsToQuarters(7)
- * //=> 2
+ * // It rounds toward zero:
+ * const result = monthsToQuarters(-7)
+ * //=> -2
  */
 export function monthsToQuarters(months: number): number {
   const quarters = months / monthsInQuarter;

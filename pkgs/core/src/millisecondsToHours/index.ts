@@ -18,9 +18,9 @@ import { millisecondsInHour } from "../constants/index.ts";
  * //=> 2
  *
  * @example
- * // It uses floor rounding:
- * const result = millisecondsToHours(7199999)
- * //=> 1
+ * // It rounds toward zero:
+ * const result = millisecondsToHours(-7199999)
+ * //=> -1
  */
 export function millisecondsToHours(milliseconds: number): number {
   const hours = milliseconds / millisecondsInHour;

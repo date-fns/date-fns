@@ -17,9 +17,9 @@ import { monthsInYear } from "../constants/index.ts";
  * const result = monthsToYears(36)
  * //=> 3
  *
- * // It uses floor rounding:
- * const result = monthsToYears(40)
- * //=> 3
+ * // It rounds toward zero:
+ * const result = monthsToYears(-40)
+ * //=> -3
  */
 export function monthsToYears(months: number): number {
   const years = months / monthsInYear;
