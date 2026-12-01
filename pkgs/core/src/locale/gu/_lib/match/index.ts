@@ -53,7 +53,7 @@ const parseMonthPatterns = {
     /^મે/i,
     /^જૂ/i,
     /^જુ/i,
-    /^ઑગ/i,
+    /^[ઑઓ]ગ/i,
     /^સ/i,
     /^ઓક્ટો/i,
     /^ન/i,
