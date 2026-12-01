@@ -85,6 +85,18 @@ describe("tzOffset", () => {
       expect(tzOffset("+05", date)).toBe(300);
       expect(tzOffset("+05", new Date("1880-01-15T00:00:00Z"))).toBe(300);
     });
+
+    it("rejects malformed UTC offsets", () => {
+      for (const timeZone of [
+        "prefix+02:30",
+        "+02:30suffix",
+        "+24:00",
+        "+12:60",
+        "+02:",
+      ]) {
+        expect(tzOffset(timeZone, date)).toBe(NaN);
+      }
+    });
   });
 
   describe("fractional time zones", () => {
