@@ -18,9 +18,9 @@ import { quartersInYear } from "../constants/index.ts";
  * //=> 2
  *
  * @example
- * // It uses floor rounding:
- * const result = quartersToYears(11)
- * //=> 2
+ * // It rounds toward zero:
+ * const result = quartersToYears(-11)
+ * //=> -2
  */
 export function quartersToYears(quarters: number): number {
   const years = quarters / quartersInYear;

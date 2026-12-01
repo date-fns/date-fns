@@ -18,9 +18,9 @@ import { millisecondsInSecond } from "../constants/index.ts";
  * //=> 1
  *
  * @example
- * // It uses floor rounding:
- * const result = millisecondsToSeconds(1999)
- * //=> 1
+ * // It rounds toward zero:
+ * const result = millisecondsToSeconds(-1999)
+ * //=> -1
  */
 export function millisecondsToSeconds(milliseconds: number): number {
   const seconds = milliseconds / millisecondsInSecond;

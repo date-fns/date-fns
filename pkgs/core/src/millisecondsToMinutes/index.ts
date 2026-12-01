@@ -18,9 +18,9 @@ import { millisecondsInMinute } from "../constants/index.ts";
  * //=> 1
  *
  * @example
- * // It uses floor rounding:
- * const result = millisecondsToMinutes(119999)
- * //=> 1
+ * // It rounds toward zero:
+ * const result = millisecondsToMinutes(-119999)
+ * //=> -1
  */
 export function millisecondsToMinutes(milliseconds: number): number {
   const minutes = milliseconds / millisecondsInMinute;
