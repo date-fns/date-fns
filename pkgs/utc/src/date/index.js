@@ -16,19 +16,20 @@ import { UTCDateMini } from "./mini.js";
 export class UTCDate extends UTCDateMini {
   toString() {
     const date = this.toDateString();
-    const time = this.toTimeString();
-    return `${date} ${time}`;
+    if (date === "Invalid Date") return date;
+    return `${date} ${this.toTimeString()}`;
   }
 
   toDateString() {
-    const weekday = weekdayFormat.format(this);
-    const date = dateFormat.format(this);
-    const year = this.getFullYear();
-    return `${weekday} ${date} ${year}`;
+    // "Thu, 01 Jan 1970 00:00:00 GMT"
+    const [weekday, day, month, year] = this.toUTCString().split(" ");
+    if (!year) return "Invalid Date";
+    return `${weekday.slice(0, -1)} ${month} ${day} ${year}`;
   }
 
   toTimeString() {
-    const time = timeFormat.format(this);
+    const time = this.toUTCString().split(" ")[4];
+    if (!time) return "Invalid Date";
     return `${time} GMT+0000 (Coordinated Universal Time)`;
   }
 
@@ -53,22 +54,3 @@ export class UTCDate extends UTCDateMini {
     });
   }
 }
-
-var weekdayFormat = new Intl.DateTimeFormat("en-US", {
-  weekday: "short",
-  timeZone: "UTC",
-});
-
-var dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
-
-var timeFormat = new Intl.DateTimeFormat("en-GB", {
-  hour12: false,
-  hour: "numeric",
-  minute: "numeric",
-  second: "numeric",
-  timeZone: "UTC",
-});

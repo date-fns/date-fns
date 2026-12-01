@@ -142,6 +142,13 @@ describe("UTCDate", () => {
       );
     });
 
+    it("formats an invalid date without throwing", () => {
+      const date = new UTCDate(NaN);
+      expect(String(date)).toBe("Invalid Date");
+      expect(date.toDateString()).toBe("Invalid Date");
+      expect(date.toTimeString()).toBe("Invalid Date");
+    });
+
     it("works with Symbol.toPrimitive", () => {
       expect(
         new UTCDate(1987, 1, 11, 12, 13, 14, 15)[Symbol.toPrimitive]("string"),
@@ -154,6 +161,14 @@ describe("UTCDate", () => {
   });
 
   describe("toDateString", () => {
+    it.each([
+      ["1970-01-01", "Thu Jan 01 1970"],
+      ["0001-02-10", "Sat Feb 10 0001"],
+      ["-000001-01-01", "Fri Jan 01 -0001"],
+    ])("formats %s as %s", (iso, expected) => {
+      expect(new UTCDate(iso).toDateString()).toBe(expected);
+    });
+
     it("returns string representing the given date in UTC timezone", () => {
       expect(new UTCDate(1987, 1, 11, 12, 13, 14, 15).toDateString()).toBe(
         "Wed Feb 11 1987",
