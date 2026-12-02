@@ -15,6 +15,7 @@ export interface FormatISOOptions
  *
  * @description
  * Return the formatted date string in ISO 8601 format. Options may be passed to control the parts and notations of the date.
+ * Years outside 0000–9999 use a sign and six digits.
  *
  * @param date - The original date
  * @param options - An object with options.
@@ -66,7 +67,11 @@ export function formatISO(
   if (representation !== "time") {
     const day = addLeadingZeros(date_.getDate(), 2);
     const month = addLeadingZeros(date_.getMonth() + 1, 2);
-    const year = addLeadingZeros(date_.getFullYear(), 4);
+    const fullYear = date_.getFullYear();
+    const year =
+      fullYear >= 0 && fullYear <= 9999
+        ? addLeadingZeros(fullYear, 4)
+        : (fullYear < 0 ? "-" : "+") + addLeadingZeros(Math.abs(fullYear), 6);
 
     // yyyyMMdd or yyyy-MM-dd.
     result = `${year}${dateDelimiter}${month}${dateDelimiter}${day}`;
