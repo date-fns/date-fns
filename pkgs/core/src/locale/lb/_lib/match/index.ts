@@ -71,21 +71,22 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(mo\.?|nomë\.?|Mëtternuecht|mëttes|moies|nomëttes|owes|nuets)/i,
+  narrow:
+    /^(Mëtternuecht|mëttes|moies|nomëttes|owes|nuets|mo\.?|nom(?:ë)?\.?)/i,
   abbreviated:
-    /^(moi\.?|nomët\.?|Mëtternuecht|mëttes|moies|nomëttes|owes|nuets)/i,
-  wide: /^(moies|nomëttes|Mëtternuecht|mëttes|moies|nomëttes|owes|nuets)/i,
+    /^(Mëtternuecht|mëttes|moies|nomëttes|owes|nuets|moi\.?|nomët\.?)/i,
+  wide: /^(Mëtternuecht|mëttes|moies|nomëttes|owes|nuets)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^m/i,
-    pm: /^n/i,
-    midnight: /^Mëtter/i,
+    am: /^mo(?:ies|i?\.?)$/i,
+    pm: /^nom(?:ëttes|ët\.?|ë?\.?)$/i,
+    midnight: /^Mëtternuecht/i,
     noon: /^mëttes/i,
     morning: /moies/i,
-    afternoon: /nomëttes/i, // will never be matched. Afternoon is matched by `pm`
+    afternoon: /nomëttes/i,
     evening: /owes/i,
-    night: /nuets/i, // will never be matched. Night is matched by `pm`
+    night: /nuets/i,
   },
 };
 
