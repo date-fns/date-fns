@@ -50,7 +50,9 @@ export type ClosestToResult<
  * @param dateToCompare - The date to compare with
  * @param dates - The array to search
  *
- * @returns The date from the array closest to the given date or undefined if no valid value is given
+ * @returns The closest date. Returns `Invalid Date` if the comparison date or
+ * any date in the array is invalid. Returns `undefined` if the comparison date
+ * is valid and the array is empty.
  *
  * @example
  * // Which date is closer to 6 September 2015: 1 January 2000 or 1 January 2030?
