@@ -3,6 +3,9 @@ import { parse } from "./index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
+import { format } from "../format/index.ts";
+import { nb } from "../locale/nb/index.ts";
+import { nn } from "../locale/nn/index.ts";
 
 describe("parse", () => {
   const referenceDate = new Date(1986, 3 /* Apr */, 4, 10, 32, 0, 900);
@@ -1269,6 +1272,29 @@ describe("parse", () => {
     it("narrow", () => {
       const result = parse("5 in the evening", "h BBBBB", referenceDate);
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 17));
+    });
+
+    describe.each([
+      { locale: nb, wideMorning: "på morgenen" },
+      { locale: nn, wideMorning: "på morgonen" },
+    ])("$locale.code locale", ({ locale, wideMorning }) => {
+      it.each([
+        ["B h:mm", 10, "på morg. 10:15"],
+        ["B h:mm", 14, "på etterm. 2:15"],
+        ["BBBBB h:mm", 10, "på morg. 10:15"],
+        ["BBBBB h:mm", 14, "på etterm. 2:15"],
+        ["BBBB h:mm", 10, `${wideMorning} 10:15`],
+        ["BBBB h:mm", 14, "på ettermiddagen 2:15"],
+      ])(
+        "parses a formatted %s day period at hour %i",
+        (pattern, hour, text) => {
+          const date = new Date(2026, 1, 2, hour, 15);
+          const options = { locale };
+
+          expect(format(date, pattern, options)).toBe(text);
+          expect(parse(text, pattern, date, options)).toEqual(date);
+        },
+      );
     });
 
     describe("validation", () => {
