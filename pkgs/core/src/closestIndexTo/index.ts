@@ -18,7 +18,9 @@ import type { DateArg } from "../types.ts";
  * @param dateToCompare - The date to compare with
  * @param dates - The array to search
  *
- * @returns An index of the date closest to the given date or undefined if no valid value is given
+ * @returns The index of the closest date. Returns `NaN` if the comparison date or
+ * any date in the array is invalid. Returns `undefined` if the comparison date
+ * is valid and the array is empty.
  *
  * @example
  * // Which date is closer to 6 September 2015?
