@@ -74,7 +74,7 @@ const parseDayPatterns = {
 const matchDayPeriodPatterns = {
   narrow: /^(vm\.?|nm\.?|Mitternacht|Mittag|morgens|nachm\.?|abends|nachts)/i,
   abbreviated:
-    /^(vorm\.?|nachm\.?|Mitternacht|Mittag|morgens|nachm\.?|abends|nachts)/i,
+    /^(vorm\.?|nachm(?:ittags|\.)?|Mitternacht|Mittag|morgens|abends|nachts)/i,
   wide: /^(vormittags|nachmittags|Mitternacht|Mittag|morgens|nachmittags|abends|nachts)/i,
 };
 const parseDayPeriodPatterns = {
