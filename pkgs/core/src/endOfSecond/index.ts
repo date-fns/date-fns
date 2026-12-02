@@ -45,6 +45,7 @@ export function endOfSecond<
   options?: EndOfSecondOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  _date.setMilliseconds(999);
+  // Preserve the offset when the local clock repeats a second.
+  _date.setUTCMilliseconds(999);
   return _date;
 }

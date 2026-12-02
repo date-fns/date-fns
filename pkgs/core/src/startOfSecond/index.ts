@@ -38,6 +38,7 @@ export function startOfSecond<
   options?: StartOfSecondOptions<ResultDate> | undefined,
 ): ResultDate {
   const date_ = toDate(date, options?.in);
-  date_.setMilliseconds(0);
+  // Preserve the offset when the local clock repeats a second.
+  date_.setUTCMilliseconds(0);
   return date_;
 }
