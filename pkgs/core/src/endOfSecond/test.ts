@@ -40,6 +40,16 @@ describe("endOfSecond", () => {
   });
 
   describe("context", () => {
+    it.each(["-04:00", "-05:00"])(
+      "preserves the %s offset during a repeated second",
+      (offset) => {
+        const result = endOfSecond(`2024-11-03T01:30:45.456${offset}`, {
+          in: tz("America/New_York"),
+        });
+        expect(result.toISOString()).toBe(`2024-11-03T01:30:45.999${offset}`);
+      },
+    );
+
     it("allows to specify the context", () => {
       expect(
         endOfSecond("2024-04-10T07:00:00Z", {

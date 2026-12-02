@@ -10,6 +10,19 @@ describe("startOfSecond", () => {
     expect(result).toEqual(new Date(2014, 11 /* Dec */, 1, 22, 15, 45));
   });
 
+  it.each(["-04:00", "-05:00"])(
+    "preserves the %s offset during a repeated second",
+    (offset) => {
+      const date = new TZDate(
+        `2024-11-03T01:30:45.456${offset}`,
+        "America/New_York",
+      );
+      expect(startOfSecond(date).toISOString()).toBe(
+        `2024-11-03T01:30:45.000${offset}`,
+      );
+    },
+  );
+
   it("accepts a timestamp", () => {
     const date = new Date(2014, 11 /* Dec */, 1, 22, 15, 45, 400).getTime();
     const result = startOfSecond(date);
