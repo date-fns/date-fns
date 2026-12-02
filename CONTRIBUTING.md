@@ -89,19 +89,20 @@ pnpm vitest watch --browser
 
 ### REPL
 
-To test functions in a REPL, use `tsx`:
+To test source functions in a REPL, use the Node.js version specified in
+`.nvmrc` or a newer version. Start Node.js from the repository root:
 
 ```sh
-pnpm tsx
+node
 ```
 
-...and then require individual functions:
+Then import individual functions by their source paths in `pkgs/core`:
 
-```sh
-> const toDate = require('./src/toDate').default
+```console
+> const { toDate } = await import('./pkgs/core/src/toDate/index.ts')
 undefined
-> toDate(1392098430000).toString()
-'Tue Feb 11 2014 14:00:30 GMT+0800 (Singapore Standard Time)'
+> toDate(1392098430000).toISOString()
+'2014-02-11T06:00:30.000Z'
 >
 ```
 
