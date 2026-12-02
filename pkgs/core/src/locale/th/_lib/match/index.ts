@@ -19,7 +19,7 @@ const parseEraPatterns = {
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
   abbreviated: /^q[1234]/i,
-  wide: /^ไตรมาส(ที่)? ?[1234]/i,
+  wide: /^ไตรมาส((ที่)? ?[1234]|แรก|ที่(หนึ่ง|สอง|สาม|สี่))/i,
 };
 const parseQuarterPatterns = {
   any: [/(1|แรก|หนึ่ง)/i, /(2|สอง)/i, /(3|สาม)/i, /(4|สี่)/i] as const,
