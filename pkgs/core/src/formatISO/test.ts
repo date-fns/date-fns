@@ -38,6 +38,23 @@ describe("formatISO", () => {
     );
   });
 
+  it.each([
+    [-1, "-000001"],
+    [0, "0000"],
+    [9999, "9999"],
+    [10000, "+010000"],
+  ])("formats year %i in basic and extended dates", (year, expectedYear) => {
+    const date = new Date(2024, 0, 2, 12);
+    date.setFullYear(year);
+
+    expect(formatISO(date, { representation: "date" })).toBe(
+      expectedYear + "-01-02",
+    );
+    expect(formatISO(date, { representation: "date", format: "basic" })).toBe(
+      expectedYear + "0102",
+    );
+  });
+
   it("formats only date", () => {
     const date = new Date(2019, 11 /* Dec */, 11, 1, 0, 0, 789);
 
