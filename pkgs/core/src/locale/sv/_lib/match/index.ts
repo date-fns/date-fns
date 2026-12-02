@@ -72,7 +72,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^([fe]\.?\s?m\.?|midn(att)?|midd(ag)?|(på) (morgonen|eftermiddagen|kvällen|natten))/i,
+  any: /^([fe]\.?\s?m\.?|midn(att)?|midd(ag)?|på (morg(?:onen|\.)|efterm(?:iddagen|\.)|kvällen|natten))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
@@ -80,8 +80,8 @@ const parseDayPeriodPatterns = {
     pm: /^e/i,
     midnight: /^midn/i,
     noon: /^midd/i,
-    morning: /morgon/i,
-    afternoon: /eftermiddag/i,
+    morning: /morg/i,
+    afternoon: /efterm/i,
     evening: /kväll/i,
     night: /natt/i,
   },
