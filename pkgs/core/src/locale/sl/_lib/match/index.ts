@@ -106,7 +106,7 @@ const parseDayPeriodPatterns = {
     midnight: /^o?poln/i,
     noon: /^o?pold/i,
     morning: /j/i,
-    afternoon: /^pop\./i,
+    afternoon: /^pop(\.|old(ne|an))/i,
     evening: /^z?ve/i,
     night: /(po)?no/i,
   },
