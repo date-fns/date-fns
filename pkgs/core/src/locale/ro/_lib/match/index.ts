@@ -77,19 +77,20 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|mn|a|(dimineaţa|după-amiaza|seara|noaptea))/i,
-  any: /^([ap]\.?\s?m\.?|miezul nopții|amiaza|(dimineaţa|după-amiaza|seara|noaptea))/i,
+  narrow:
+    /^(ami(az[ăa])?|a|p|mn|dim(inea[țţ][ăa])?|după-amiaz[ăa]|da|s(ear[ăa])?|n(oaptea?)?)/i,
+  any: /^(miezul nop[țţ]ii|amiaz[ăa]|[ap]\.?\s?m\.?|diminea[țţ][ăa]|după-amiaz[ăa]|sear[ăa]|noaptea?)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^a/i,
-    pm: /^p/i,
-    midnight: /^mn/i,
-    noon: /amiaza/i,
-    morning: /dimineaţa/i,
-    afternoon: /după-amiaza/i,
-    evening: /seara/i,
-    night: /noaptea/i,
+    am: /^a(\.?\s?m\.?)?$/i,
+    pm: /^p(\.?\s?m\.?)?$/i,
+    midnight: /^(mn|miezul nop[țţ]ii)$/i,
+    noon: /^ami/i,
+    morning: /^dim/i,
+    afternoon: /^(da|după-amiaz[ăa])/i,
+    evening: /^s/i,
+    night: /^n/i,
   },
 };
 
