@@ -1011,10 +1011,10 @@ Your best guess is to copy `formatDistance` property from another locale and cha
 
 ### Tests
 
-To test locales we use snapshots. See [`en-US` snapshot](https://github.com/date-fns/date-fns/blob/master/src/locale/en-US/snapshot.md) for an example.
+To test locales we use snapshots. See [`en-US` snapshot](https://github.com/date-fns/date-fns/blob/main/pkgs/core/src/locale/en-US/snapshot.md) for an example.
 
 To generate snapshots, run `pnpm run locale-snapshots`. The snapshot for the locale
-you're working on will appear in the root locale directory (e.g. `src/locales/ru/snapshot.md`).
+you're working on will appear in the locale directory (e.g. `pkgs/core/src/locale/ru/snapshot.md`).
 
 Once you are done with the locale, generate the snapshot and review the output values.
 
