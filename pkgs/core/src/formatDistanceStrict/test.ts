@@ -414,6 +414,35 @@ describe("formatDistanceStrict", () => {
       );
       expect(result).toBe("28 days");
     });
+
+    it("promotes the unit when rounding reaches the next unit", () => {
+      const base = new Date(2021, 0, 1);
+      const at = (milliseconds: number) =>
+        new Date(base.getTime() + milliseconds);
+
+      expect(formatDistanceStrict(base, at(59_499))).toBe("59 seconds");
+      expect(formatDistanceStrict(base, at(59_500))).toBe("1 minute");
+      expect(formatDistanceStrict(base, at(3_599_500))).toBe("1 hour");
+      expect(formatDistanceStrict(base, at(86_399_500))).toBe("1 day");
+      expect(formatDistanceStrict(base, at(29.5 * 24 * 60 * 60 * 1000))).toBe(
+        "1 month",
+      );
+      expect(formatDistanceStrict(base, at(353 * 24 * 60 * 60 * 1000))).toBe(
+        "1 year",
+      );
+    });
+
+    it("promotes rounded seconds with ceil but not floor", () => {
+      const base = new Date(2021, 0, 1);
+      const at = new Date(base.getTime() + 59_500);
+
+      expect(formatDistanceStrict(base, at, { roundingMethod: "floor" })).toBe(
+        "59 seconds",
+      );
+      expect(formatDistanceStrict(base, at, { roundingMethod: "ceil" })).toBe(
+        "1 minute",
+      );
+    });
   });
 
   it("throws `RangeError` if the first date is `Invalid Date`", () => {

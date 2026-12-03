@@ -161,13 +161,23 @@ export function formatDistanceStrict(
   const defaultUnit = options?.unit;
   let unit: FormatDistanceStrictUnit;
   if (!defaultUnit) {
-    if (minutes < 1) {
+    if (
+      minutes < 1 &&
+      roundingMethod(milliseconds / 1000) < millisecondsInMinute / 1000
+    ) {
       unit = "second";
-    } else if (minutes < 60) {
+    } else if (minutes < 60 && roundingMethod(minutes) < 60) {
       unit = "minute";
-    } else if (minutes < minutesInDay) {
+    } else if (
+      minutes < minutesInDay &&
+      roundingMethod(minutes / 60) < minutesInDay / 60
+    ) {
       unit = "hour";
-    } else if (dstNormalizedMinutes < minutesInMonth) {
+    } else if (
+      dstNormalizedMinutes < minutesInMonth &&
+      roundingMethod(dstNormalizedMinutes / minutesInDay) <
+        minutesInMonth / minutesInDay
+    ) {
       unit = "day";
     } else if (dstNormalizedMinutes < minutesInYear) {
       unit = "month";
