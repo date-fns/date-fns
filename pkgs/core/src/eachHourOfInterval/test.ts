@@ -112,6 +112,27 @@ describe("eachHourOfInterval", () => {
       ]);
     });
 
+    it("truncates fractional steps toward zero", () => {
+      expect(eachHourOfInterval(interval, { step: 1.5 })).toEqual([
+        new Date(2014, 9 /* Oct */, 6, 12),
+        new Date(2014, 9 /* Oct */, 6, 13),
+        new Date(2014, 9 /* Oct */, 6, 14),
+        new Date(2014, 9 /* Oct */, 6, 15),
+        new Date(2014, 9 /* Oct */, 6, 16),
+        new Date(2014, 9 /* Oct */, 6, 17),
+        new Date(2014, 9 /* Oct */, 6, 18),
+      ]);
+      expect(eachHourOfInterval(interval, { step: -1.5 })).toEqual([
+        new Date(2014, 9 /* Oct */, 6, 18),
+        new Date(2014, 9 /* Oct */, 6, 17),
+        new Date(2014, 9 /* Oct */, 6, 16),
+        new Date(2014, 9 /* Oct */, 6, 15),
+        new Date(2014, 9 /* Oct */, 6, 14),
+        new Date(2014, 9 /* Oct */, 6, 13),
+        new Date(2014, 9 /* Oct */, 6, 12),
+      ]);
+    });
+
     it("returns reversed array if `options.step` is negative", () => {
       const result = eachHourOfInterval(
         {
@@ -147,6 +168,11 @@ describe("eachHourOfInterval", () => {
     it("returns empty array if `options.step` is less than 1", () => {
       const result = eachHourOfInterval(interval, { step: 0 });
       expect(result).toEqual([]);
+    });
+
+    it("returns empty array if a fractional `options.step` truncates to zero", () => {
+      expect(eachHourOfInterval(interval, { step: 0.5 })).toEqual([]);
+      expect(eachHourOfInterval(interval, { step: -0.5 })).toEqual([]);
     });
 
     it("returns empty array if `options.step` is NaN", () => {
