@@ -17,7 +17,7 @@ const parseEraPatterns = {
 
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
-  abbreviated: /^K-?\s[1234]/i,
+  abbreviated: /^K-?\s?[1234]/i,
   wide: /^Kuartal ke-?\s?[1234]/i,
 };
 const parseQuarterPatterns = {
@@ -72,8 +72,9 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|tengah m|tengah h|(di(\swaktu)?) (pagi|siang|sore|malam))/i,
-  any: /^([ap]\.?\s?m\.?|tengah malam|tengah hari|(di(\swaktu)?) (pagi|siang|sore|malam))/i,
+  narrow:
+    /^([ap]\.?\s?m\.?|tengah malam|tengah hari|((di(\swaktu)?) )?(pagi|siang|sore|malam)|a|p)/i,
+  any: /^([ap]\.?\s?m\.?|tengah malam|tengah hari|((di(\swaktu)?) )?(pagi|siang|sore|malam))/i,
 };
 const parseDayPeriodPatterns = {
   any: {

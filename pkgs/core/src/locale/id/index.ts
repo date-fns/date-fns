@@ -14,6 +14,7 @@ import { match } from "./_lib/match/index.ts";
  * @author Benget Nata [@bentinata](https://github.com/bentinata)
  * @author Budi Irawan [@deerawan](https://github.com/deerawan)
  * @author Try Ajitiono [@imballinst](https://github.com/imballinst)
+ * @author Faraz S. A. [@FSA-G](https://github.com/FSA-G)
  */
 export const id: Locale = {
   code: "id",
