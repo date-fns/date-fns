@@ -52,17 +52,19 @@ new TZDate(2022, 2, 13, "-2359");
 
 The main difference between `TZDate` and `TZDateMini` is the build footprint. The `TZDateMini` is `1.34 KB KB`, and the `TZDate` is `1.69 KB`. While the difference is slight, it might be essential in some environments and use cases.
 
-Unlike `TZDateMini`, which implements only getters, setters, and `getTimezoneOffset`, `TZDate` also provides formatter functions, mirroring all original `Date` functionality:
+Unlike `TZDateMini`, which implements only getters, setters, and `getTimezoneOffset`, `TZDate` also provides formatter functions, mirroring all original `Date` functionality.
+
+The following examples use `America/Los_Angeles` as the system time zone.
 
 ```ts
 import { TZDateMini, TZDate } from "@date-fns/tz";
 
-// TZDateMini will format date-time in the system time zone:
-new TZDateMini(2022, 2, 13).toString();
-//=> 'Sat Mar 12 2022 16:00:00 GMT-0800 (Pacific Standard Time)'
+// TZDateMini formats in the system time zone.
+new TZDateMini(2022, 2, 13, "Asia/Singapore").toString();
+//=> 'Sat Mar 12 2022 08:00:00 GMT-0800 (Pacific Standard Time)'
 
-// TZDate will format date-time in the Singapore time zone, like expected:
-new TZDate(2022, 2, 13).toString();
+// TZDate formats in the assigned time zone.
+new TZDate(2022, 2, 13, "Asia/Singapore").toString();
 //=> 'Sun Mar 13 2022 00:00:00 GMT+0800 (Singapore Standard Time)'
 ```
 
@@ -111,6 +113,31 @@ new TZDate("2024-09-12T00:00:00Z", "Asia/Singapore");
 ```
 
 The constructor mirrors the original `Date` parameters except for the last time zone parameter.
+
+String arguments use JavaScript's `Date` parser. In the JavaScript date time
+string format, a date-only value such as `YYYY-MM-DD` is parsed at midnight UTC.
+A date-time without an offset is parsed in the system time zone. A date-time
+with `Z` or a numeric offset identifies an instant using that offset. The
+supplied time zone determines the local date fields and how `TZDate` formats
+that instant.
+
+For a date or date-time without an offset, use numeric date parts or date-fns
+v4's `parseISO` with a time zone context to interpret it in the supplied time
+zone.
+
+```ts
+import { TZDate, tz } from "@date-fns/tz";
+import { parseISO } from "date-fns";
+
+new TZDate("2024-10-31", "Asia/Singapore").toISOString();
+//=> '2024-10-31T08:00:00.000+08:00'
+
+new TZDate(2024, 9, 31, "Asia/Singapore").toISOString();
+//=> '2024-10-31T00:00:00.000+08:00'
+
+parseISO("2024-10-31", { in: tz("Asia/Singapore") }).toISOString();
+//=> '2024-10-31T00:00:00.000+08:00'
+```
 
 #### `TZDate.tz`
 
