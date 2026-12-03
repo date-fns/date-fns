@@ -35,6 +35,23 @@ describe("id locale", () => {
       });
     });
 
+    it("parses its own midnight and noon", () => {
+      ["b", "bb", "bbb", "bbbb", "bbbbb"].forEach((dayPeriodToken) => {
+        const formatString = `h:mm ${dayPeriodToken}`;
+        [
+          [new Date(2019, 1, 11, 0, 0), "12:00 tengah malam", 0],
+          [new Date(2019, 1, 11, 12, 0), "12:00 tengah hari", 12],
+        ].forEach(([date, expectedFormat, expectedHours]) => {
+          const formatted = format(date as Date, formatString, { locale: id });
+          expect(formatted).toBe(expectedFormat);
+          const result = parse(formatted, formatString, referenceDate, {
+            locale: id,
+          });
+          expect(result.getHours()).toBe(expectedHours);
+        });
+      });
+    });
+
     it("parses its own flexible day periods", () => {
       ["B", "BBBB", "BBBBB"].forEach((formatString) => {
         [

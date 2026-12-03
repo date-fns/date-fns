@@ -73,7 +73,7 @@ const parseDayPatterns = {
 
 const matchDayPeriodPatterns = {
   narrow:
-    /^([ap]\.?\s?m\.?|tengah m|tengah h|((di(\swaktu)?) )?(pagi|siang|sore|malam)|a|p)/i,
+    /^([ap]\.?\s?m\.?|tengah malam|tengah hari|((di(\swaktu)?) )?(pagi|siang|sore|malam)|a|p)/i,
   any: /^([ap]\.?\s?m\.?|tengah malam|tengah hari|((di(\swaktu)?) )?(pagi|siang|sore|malam))/i,
 };
 const parseDayPeriodPatterns = {
