@@ -51,6 +51,16 @@ describe("tzOffset", () => {
     expect(tzOffset("Europe/London", date)).toBe(0);
   });
 
+  it("validates UTC timestamps after numeric coercion", () => {
+    expect(Reflect.apply(tzOffset, undefined, ["UTC", 0])).toBe(0);
+    expect(Reflect.apply(tzOffset, undefined, ["UTC", 8.64e15])).toBe(0);
+    expect(Reflect.apply(tzOffset, undefined, ["UTC", -8.64e15])).toBe(0);
+    expect(Reflect.apply(tzOffset, undefined, ["UTC", 8.64e15 + 1])).toBe(NaN);
+    expect(Reflect.apply(tzOffset, undefined, ["UTC", new Date(NaN)])).toBe(
+      NaN,
+    );
+  });
+
   it("returns NaN if the offset the date or time zone are invalid", () => {
     expect(tzOffset("Etc/Invalid", new Date("2020-01-15T00:00:00Z"))).toBe(NaN);
     expect(tzOffset("America/New_York", new Date(NaN))).toBe(NaN);
@@ -123,6 +133,14 @@ describe("tzOffset", () => {
       expect(tzOffset("Asia/Manila", date)).toBe(480);
     });
 
+    it("does not create or invoke a formatter for UTC", () => {
+      const date = new Date("2020-01-15T00:00:00Z");
+
+      expect(tzOffset("UTC", date)).toBe(0);
+      expect(Intl.DateTimeFormat).not.toHaveBeenCalled();
+      expect(mockFormat).not.toHaveBeenCalled();
+    });
+
     it("reads offset from polyfill", () => {
       mockFormat.mockReturnValue("5:53 PM GMT-9:30");
       const date = new Date("2020-01-15T00:00:00Z");
@@ -132,7 +150,7 @@ describe("tzOffset", () => {
     it("reads offset from polyfill (without offset)", () => {
       mockFormat.mockReturnValue("5:53 PM GMT");
       const date = new Date("2020-01-15T00:00:00Z");
-      expect(tzOffset("UTC", date)).toBe(0);
+      expect(tzOffset("Etc/GMT", date)).toBe(0);
     });
   });
 });
