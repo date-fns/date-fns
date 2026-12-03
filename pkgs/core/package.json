@@ -46,8 +46,8 @@
     "./daysToWeeks": "./src/daysToWeeks/index.ts",
     "./differenceInBusinessDays": "./src/differenceInBusinessDays/index.ts",
     "./differenceInCalendarDays": "./src/differenceInCalendarDays/index.ts",
-    "./differenceInCalendarISOWeekYears": "./src/differenceInCalendarISOWeekYears/index.ts",
     "./differenceInCalendarISOWeeks": "./src/differenceInCalendarISOWeeks/index.ts",
+    "./differenceInCalendarISOWeekYears": "./src/differenceInCalendarISOWeekYears/index.ts",
     "./differenceInCalendarMonths": "./src/differenceInCalendarMonths/index.ts",
     "./differenceInCalendarQuarters": "./src/differenceInCalendarQuarters/index.ts",
     "./differenceInCalendarWeeks": "./src/differenceInCalendarWeeks/index.ts",
@@ -67,10 +67,10 @@
     "./eachMinuteOfInterval": "./src/eachMinuteOfInterval/index.ts",
     "./eachMonthOfInterval": "./src/eachMonthOfInterval/index.ts",
     "./eachQuarterOfInterval": "./src/eachQuarterOfInterval/index.ts",
-    "./eachWeekOfInterval": "./src/eachWeekOfInterval/index.ts",
     "./eachWeekendOfInterval": "./src/eachWeekendOfInterval/index.ts",
     "./eachWeekendOfMonth": "./src/eachWeekendOfMonth/index.ts",
     "./eachWeekendOfYear": "./src/eachWeekendOfYear/index.ts",
+    "./eachWeekOfInterval": "./src/eachWeekOfInterval/index.ts",
     "./eachYearOfInterval": "./src/eachYearOfInterval/index.ts",
     "./endOfDay": "./src/endOfDay/index.ts",
     "./endOfDecade": "./src/endOfDecade/index.ts",
@@ -95,9 +95,9 @@
     "./formatISO": "./src/formatISO/index.ts",
     "./formatISO9075": "./src/formatISO9075/index.ts",
     "./formatISODuration": "./src/formatISODuration/index.ts",
+    "./formatRelative": "./src/formatRelative/index.ts",
     "./formatRFC3339": "./src/formatRFC3339/index.ts",
     "./formatRFC7231": "./src/formatRFC7231/index.ts",
-    "./formatRelative": "./src/formatRelative/index.ts",
     "./fromUnixTime": "./src/fromUnixTime/index.ts",
     "./getDate": "./src/getDate/index.ts",
     "./getDay": "./src/getDay/index.ts",
@@ -109,8 +109,8 @@
     "./getHours": "./src/getHours/index.ts",
     "./getISODay": "./src/getISODay/index.ts",
     "./getISOWeek": "./src/getISOWeek/index.ts",
-    "./getISOWeekYear": "./src/getISOWeekYear/index.ts",
     "./getISOWeeksInYear": "./src/getISOWeeksInYear/index.ts",
+    "./getISOWeekYear": "./src/getISOWeekYear/index.ts",
     "./getMilliseconds": "./src/getMilliseconds/index.ts",
     "./getMinutes": "./src/getMinutes/index.ts",
     "./getMonth": "./src/getMonth/index.ts",
@@ -121,8 +121,8 @@
     "./getUnixTime": "./src/getUnixTime/index.ts",
     "./getWeek": "./src/getWeek/index.ts",
     "./getWeekOfMonth": "./src/getWeekOfMonth/index.ts",
-    "./getWeekYear": "./src/getWeekYear/index.ts",
     "./getWeeksInMonth": "./src/getWeeksInMonth/index.ts",
+    "./getWeekYear": "./src/getWeekYear/index.ts",
     "./getYear": "./src/getYear/index.ts",
     "./hoursToMilliseconds": "./src/hoursToMilliseconds/index.ts",
     "./hoursToMinutes": "./src/hoursToMinutes/index.ts",
@@ -307,10 +307,10 @@
     "./fp/differenceInBusinessDaysWithOptions": "./src/fp/differenceInBusinessDaysWithOptions/index.ts",
     "./fp/differenceInCalendarDays": "./src/fp/differenceInCalendarDays/index.ts",
     "./fp/differenceInCalendarDaysWithOptions": "./src/fp/differenceInCalendarDaysWithOptions/index.ts",
-    "./fp/differenceInCalendarISOWeekYears": "./src/fp/differenceInCalendarISOWeekYears/index.ts",
-    "./fp/differenceInCalendarISOWeekYearsWithOptions": "./src/fp/differenceInCalendarISOWeekYearsWithOptions/index.ts",
     "./fp/differenceInCalendarISOWeeks": "./src/fp/differenceInCalendarISOWeeks/index.ts",
     "./fp/differenceInCalendarISOWeeksWithOptions": "./src/fp/differenceInCalendarISOWeeksWithOptions/index.ts",
+    "./fp/differenceInCalendarISOWeekYears": "./src/fp/differenceInCalendarISOWeekYears/index.ts",
+    "./fp/differenceInCalendarISOWeekYearsWithOptions": "./src/fp/differenceInCalendarISOWeekYearsWithOptions/index.ts",
     "./fp/differenceInCalendarMonths": "./src/fp/differenceInCalendarMonths/index.ts",
     "./fp/differenceInCalendarMonthsWithOptions": "./src/fp/differenceInCalendarMonthsWithOptions/index.ts",
     "./fp/differenceInCalendarQuarters": "./src/fp/differenceInCalendarQuarters/index.ts",
@@ -348,14 +348,14 @@
     "./fp/eachMonthOfIntervalWithOptions": "./src/fp/eachMonthOfIntervalWithOptions/index.ts",
     "./fp/eachQuarterOfInterval": "./src/fp/eachQuarterOfInterval/index.ts",
     "./fp/eachQuarterOfIntervalWithOptions": "./src/fp/eachQuarterOfIntervalWithOptions/index.ts",
-    "./fp/eachWeekOfInterval": "./src/fp/eachWeekOfInterval/index.ts",
-    "./fp/eachWeekOfIntervalWithOptions": "./src/fp/eachWeekOfIntervalWithOptions/index.ts",
     "./fp/eachWeekendOfInterval": "./src/fp/eachWeekendOfInterval/index.ts",
     "./fp/eachWeekendOfIntervalWithOptions": "./src/fp/eachWeekendOfIntervalWithOptions/index.ts",
     "./fp/eachWeekendOfMonth": "./src/fp/eachWeekendOfMonth/index.ts",
     "./fp/eachWeekendOfMonthWithOptions": "./src/fp/eachWeekendOfMonthWithOptions/index.ts",
     "./fp/eachWeekendOfYear": "./src/fp/eachWeekendOfYear/index.ts",
     "./fp/eachWeekendOfYearWithOptions": "./src/fp/eachWeekendOfYearWithOptions/index.ts",
+    "./fp/eachWeekOfInterval": "./src/fp/eachWeekOfInterval/index.ts",
+    "./fp/eachWeekOfIntervalWithOptions": "./src/fp/eachWeekOfIntervalWithOptions/index.ts",
     "./fp/eachYearOfInterval": "./src/fp/eachYearOfInterval/index.ts",
     "./fp/eachYearOfIntervalWithOptions": "./src/fp/eachYearOfIntervalWithOptions/index.ts",
     "./fp/endOfDay": "./src/fp/endOfDay/index.ts",
@@ -392,11 +392,11 @@
     "./fp/formatISO9075WithOptions": "./src/fp/formatISO9075WithOptions/index.ts",
     "./fp/formatISODuration": "./src/fp/formatISODuration/index.ts",
     "./fp/formatISOWithOptions": "./src/fp/formatISOWithOptions/index.ts",
+    "./fp/formatRelative": "./src/fp/formatRelative/index.ts",
+    "./fp/formatRelativeWithOptions": "./src/fp/formatRelativeWithOptions/index.ts",
     "./fp/formatRFC3339": "./src/fp/formatRFC3339/index.ts",
     "./fp/formatRFC3339WithOptions": "./src/fp/formatRFC3339WithOptions/index.ts",
     "./fp/formatRFC7231": "./src/fp/formatRFC7231/index.ts",
-    "./fp/formatRelative": "./src/fp/formatRelative/index.ts",
-    "./fp/formatRelativeWithOptions": "./src/fp/formatRelativeWithOptions/index.ts",
     "./fp/formatWithOptions": "./src/fp/formatWithOptions/index.ts",
     "./fp/fromUnixTime": "./src/fp/fromUnixTime/index.ts",
     "./fp/fromUnixTimeWithOptions": "./src/fp/fromUnixTimeWithOptions/index.ts",
@@ -405,11 +405,11 @@
     "./fp/getDay": "./src/fp/getDay/index.ts",
     "./fp/getDayOfYear": "./src/fp/getDayOfYear/index.ts",
     "./fp/getDayOfYearWithOptions": "./src/fp/getDayOfYearWithOptions/index.ts",
-    "./fp/getDayWithOptions": "./src/fp/getDayWithOptions/index.ts",
     "./fp/getDaysInMonth": "./src/fp/getDaysInMonth/index.ts",
     "./fp/getDaysInMonthWithOptions": "./src/fp/getDaysInMonthWithOptions/index.ts",
     "./fp/getDaysInYear": "./src/fp/getDaysInYear/index.ts",
     "./fp/getDaysInYearWithOptions": "./src/fp/getDaysInYearWithOptions/index.ts",
+    "./fp/getDayWithOptions": "./src/fp/getDayWithOptions/index.ts",
     "./fp/getDecade": "./src/fp/getDecade/index.ts",
     "./fp/getDecadeWithOptions": "./src/fp/getDecadeWithOptions/index.ts",
     "./fp/getHours": "./src/fp/getHours/index.ts",
@@ -417,11 +417,11 @@
     "./fp/getISODay": "./src/fp/getISODay/index.ts",
     "./fp/getISODayWithOptions": "./src/fp/getISODayWithOptions/index.ts",
     "./fp/getISOWeek": "./src/fp/getISOWeek/index.ts",
+    "./fp/getISOWeeksInYear": "./src/fp/getISOWeeksInYear/index.ts",
+    "./fp/getISOWeeksInYearWithOptions": "./src/fp/getISOWeeksInYearWithOptions/index.ts",
     "./fp/getISOWeekWithOptions": "./src/fp/getISOWeekWithOptions/index.ts",
     "./fp/getISOWeekYear": "./src/fp/getISOWeekYear/index.ts",
     "./fp/getISOWeekYearWithOptions": "./src/fp/getISOWeekYearWithOptions/index.ts",
-    "./fp/getISOWeeksInYear": "./src/fp/getISOWeeksInYear/index.ts",
-    "./fp/getISOWeeksInYearWithOptions": "./src/fp/getISOWeeksInYearWithOptions/index.ts",
     "./fp/getMilliseconds": "./src/fp/getMilliseconds/index.ts",
     "./fp/getMinutes": "./src/fp/getMinutes/index.ts",
     "./fp/getMinutesWithOptions": "./src/fp/getMinutesWithOptions/index.ts",
@@ -436,11 +436,11 @@
     "./fp/getWeek": "./src/fp/getWeek/index.ts",
     "./fp/getWeekOfMonth": "./src/fp/getWeekOfMonth/index.ts",
     "./fp/getWeekOfMonthWithOptions": "./src/fp/getWeekOfMonthWithOptions/index.ts",
+    "./fp/getWeeksInMonth": "./src/fp/getWeeksInMonth/index.ts",
+    "./fp/getWeeksInMonthWithOptions": "./src/fp/getWeeksInMonthWithOptions/index.ts",
     "./fp/getWeekWithOptions": "./src/fp/getWeekWithOptions/index.ts",
     "./fp/getWeekYear": "./src/fp/getWeekYear/index.ts",
     "./fp/getWeekYearWithOptions": "./src/fp/getWeekYearWithOptions/index.ts",
-    "./fp/getWeeksInMonth": "./src/fp/getWeeksInMonth/index.ts",
-    "./fp/getWeeksInMonthWithOptions": "./src/fp/getWeeksInMonthWithOptions/index.ts",
     "./fp/getYear": "./src/fp/getYear/index.ts",
     "./fp/getYearWithOptions": "./src/fp/getYearWithOptions/index.ts",
     "./fp/hoursToMilliseconds": "./src/fp/hoursToMilliseconds/index.ts",
@@ -525,10 +525,10 @@
     "./fp/millisecondsToMinutes": "./src/fp/millisecondsToMinutes/index.ts",
     "./fp/millisecondsToSeconds": "./src/fp/millisecondsToSeconds/index.ts",
     "./fp/min": "./src/fp/min/index.ts",
-    "./fp/minWithOptions": "./src/fp/minWithOptions/index.ts",
     "./fp/minutesToHours": "./src/fp/minutesToHours/index.ts",
     "./fp/minutesToMilliseconds": "./src/fp/minutesToMilliseconds/index.ts",
     "./fp/minutesToSeconds": "./src/fp/minutesToSeconds/index.ts",
+    "./fp/minWithOptions": "./src/fp/minWithOptions/index.ts",
     "./fp/monthsToQuarters": "./src/fp/monthsToQuarters/index.ts",
     "./fp/monthsToYears": "./src/fp/monthsToYears/index.ts",
     "./fp/nextDay": "./src/fp/nextDay/index.ts",
@@ -723,6 +723,7 @@
     "./locale/km": "./src/locale/km/index.ts",
     "./locale/kn": "./src/locale/kn/index.ts",
     "./locale/ko": "./src/locale/ko/index.ts",
+    "./locale/ky": "./src/locale/ky/index.ts",
     "./locale/lb": "./src/locale/lb/index.ts",
     "./locale/lt": "./src/locale/lt/index.ts",
     "./locale/lv": "./src/locale/lv/index.ts",
@@ -1033,16 +1034,6 @@
           "default": "./differenceInCalendarDays.js"
         }
       },
-      "./differenceInCalendarISOWeekYears": {
-        "require": {
-          "types": "./differenceInCalendarISOWeekYears.d.cts",
-          "default": "./differenceInCalendarISOWeekYears.cjs"
-        },
-        "import": {
-          "types": "./differenceInCalendarISOWeekYears.d.ts",
-          "default": "./differenceInCalendarISOWeekYears.js"
-        }
-      },
       "./differenceInCalendarISOWeeks": {
         "require": {
           "types": "./differenceInCalendarISOWeeks.d.cts",
@@ -1051,6 +1042,16 @@
         "import": {
           "types": "./differenceInCalendarISOWeeks.d.ts",
           "default": "./differenceInCalendarISOWeeks.js"
+        }
+      },
+      "./differenceInCalendarISOWeekYears": {
+        "require": {
+          "types": "./differenceInCalendarISOWeekYears.d.cts",
+          "default": "./differenceInCalendarISOWeekYears.cjs"
+        },
+        "import": {
+          "types": "./differenceInCalendarISOWeekYears.d.ts",
+          "default": "./differenceInCalendarISOWeekYears.js"
         }
       },
       "./differenceInCalendarMonths": {
@@ -1243,16 +1244,6 @@
           "default": "./eachQuarterOfInterval.js"
         }
       },
-      "./eachWeekOfInterval": {
-        "require": {
-          "types": "./eachWeekOfInterval.d.cts",
-          "default": "./eachWeekOfInterval.cjs"
-        },
-        "import": {
-          "types": "./eachWeekOfInterval.d.ts",
-          "default": "./eachWeekOfInterval.js"
-        }
-      },
       "./eachWeekendOfInterval": {
         "require": {
           "types": "./eachWeekendOfInterval.d.cts",
@@ -1281,6 +1272,16 @@
         "import": {
           "types": "./eachWeekendOfYear.d.ts",
           "default": "./eachWeekendOfYear.js"
+        }
+      },
+      "./eachWeekOfInterval": {
+        "require": {
+          "types": "./eachWeekOfInterval.d.cts",
+          "default": "./eachWeekOfInterval.cjs"
+        },
+        "import": {
+          "types": "./eachWeekOfInterval.d.ts",
+          "default": "./eachWeekOfInterval.js"
         }
       },
       "./eachYearOfInterval": {
@@ -1523,6 +1524,16 @@
           "default": "./formatISODuration.js"
         }
       },
+      "./formatRelative": {
+        "require": {
+          "types": "./formatRelative.d.cts",
+          "default": "./formatRelative.cjs"
+        },
+        "import": {
+          "types": "./formatRelative.d.ts",
+          "default": "./formatRelative.js"
+        }
+      },
       "./formatRFC3339": {
         "require": {
           "types": "./formatRFC3339.d.cts",
@@ -1541,16 +1552,6 @@
         "import": {
           "types": "./formatRFC7231.d.ts",
           "default": "./formatRFC7231.js"
-        }
-      },
-      "./formatRelative": {
-        "require": {
-          "types": "./formatRelative.d.cts",
-          "default": "./formatRelative.cjs"
-        },
-        "import": {
-          "types": "./formatRelative.d.ts",
-          "default": "./formatRelative.js"
         }
       },
       "./fromUnixTime": {
@@ -1663,16 +1664,6 @@
           "default": "./getISOWeek.js"
         }
       },
-      "./getISOWeekYear": {
-        "require": {
-          "types": "./getISOWeekYear.d.cts",
-          "default": "./getISOWeekYear.cjs"
-        },
-        "import": {
-          "types": "./getISOWeekYear.d.ts",
-          "default": "./getISOWeekYear.js"
-        }
-      },
       "./getISOWeeksInYear": {
         "require": {
           "types": "./getISOWeeksInYear.d.cts",
@@ -1681,6 +1672,16 @@
         "import": {
           "types": "./getISOWeeksInYear.d.ts",
           "default": "./getISOWeeksInYear.js"
+        }
+      },
+      "./getISOWeekYear": {
+        "require": {
+          "types": "./getISOWeekYear.d.cts",
+          "default": "./getISOWeekYear.cjs"
+        },
+        "import": {
+          "types": "./getISOWeekYear.d.ts",
+          "default": "./getISOWeekYear.js"
         }
       },
       "./getMilliseconds": {
@@ -1783,16 +1784,6 @@
           "default": "./getWeekOfMonth.js"
         }
       },
-      "./getWeekYear": {
-        "require": {
-          "types": "./getWeekYear.d.cts",
-          "default": "./getWeekYear.cjs"
-        },
-        "import": {
-          "types": "./getWeekYear.d.ts",
-          "default": "./getWeekYear.js"
-        }
-      },
       "./getWeeksInMonth": {
         "require": {
           "types": "./getWeeksInMonth.d.cts",
@@ -1801,6 +1792,16 @@
         "import": {
           "types": "./getWeeksInMonth.d.ts",
           "default": "./getWeeksInMonth.js"
+        }
+      },
+      "./getWeekYear": {
+        "require": {
+          "types": "./getWeekYear.d.cts",
+          "default": "./getWeekYear.cjs"
+        },
+        "import": {
+          "types": "./getWeekYear.d.ts",
+          "default": "./getWeekYear.js"
         }
       },
       "./getYear": {
@@ -3643,26 +3644,6 @@
           "default": "./fp/differenceInCalendarDaysWithOptions.js"
         }
       },
-      "./fp/differenceInCalendarISOWeekYears": {
-        "require": {
-          "types": "./fp/differenceInCalendarISOWeekYears.d.cts",
-          "default": "./fp/differenceInCalendarISOWeekYears.cjs"
-        },
-        "import": {
-          "types": "./fp/differenceInCalendarISOWeekYears.d.ts",
-          "default": "./fp/differenceInCalendarISOWeekYears.js"
-        }
-      },
-      "./fp/differenceInCalendarISOWeekYearsWithOptions": {
-        "require": {
-          "types": "./fp/differenceInCalendarISOWeekYearsWithOptions.d.cts",
-          "default": "./fp/differenceInCalendarISOWeekYearsWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/differenceInCalendarISOWeekYearsWithOptions.d.ts",
-          "default": "./fp/differenceInCalendarISOWeekYearsWithOptions.js"
-        }
-      },
       "./fp/differenceInCalendarISOWeeks": {
         "require": {
           "types": "./fp/differenceInCalendarISOWeeks.d.cts",
@@ -3681,6 +3662,26 @@
         "import": {
           "types": "./fp/differenceInCalendarISOWeeksWithOptions.d.ts",
           "default": "./fp/differenceInCalendarISOWeeksWithOptions.js"
+        }
+      },
+      "./fp/differenceInCalendarISOWeekYears": {
+        "require": {
+          "types": "./fp/differenceInCalendarISOWeekYears.d.cts",
+          "default": "./fp/differenceInCalendarISOWeekYears.cjs"
+        },
+        "import": {
+          "types": "./fp/differenceInCalendarISOWeekYears.d.ts",
+          "default": "./fp/differenceInCalendarISOWeekYears.js"
+        }
+      },
+      "./fp/differenceInCalendarISOWeekYearsWithOptions": {
+        "require": {
+          "types": "./fp/differenceInCalendarISOWeekYearsWithOptions.d.cts",
+          "default": "./fp/differenceInCalendarISOWeekYearsWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/differenceInCalendarISOWeekYearsWithOptions.d.ts",
+          "default": "./fp/differenceInCalendarISOWeekYearsWithOptions.js"
         }
       },
       "./fp/differenceInCalendarMonths": {
@@ -4053,26 +4054,6 @@
           "default": "./fp/eachQuarterOfIntervalWithOptions.js"
         }
       },
-      "./fp/eachWeekOfInterval": {
-        "require": {
-          "types": "./fp/eachWeekOfInterval.d.cts",
-          "default": "./fp/eachWeekOfInterval.cjs"
-        },
-        "import": {
-          "types": "./fp/eachWeekOfInterval.d.ts",
-          "default": "./fp/eachWeekOfInterval.js"
-        }
-      },
-      "./fp/eachWeekOfIntervalWithOptions": {
-        "require": {
-          "types": "./fp/eachWeekOfIntervalWithOptions.d.cts",
-          "default": "./fp/eachWeekOfIntervalWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/eachWeekOfIntervalWithOptions.d.ts",
-          "default": "./fp/eachWeekOfIntervalWithOptions.js"
-        }
-      },
       "./fp/eachWeekendOfInterval": {
         "require": {
           "types": "./fp/eachWeekendOfInterval.d.cts",
@@ -4131,6 +4112,26 @@
         "import": {
           "types": "./fp/eachWeekendOfYearWithOptions.d.ts",
           "default": "./fp/eachWeekendOfYearWithOptions.js"
+        }
+      },
+      "./fp/eachWeekOfInterval": {
+        "require": {
+          "types": "./fp/eachWeekOfInterval.d.cts",
+          "default": "./fp/eachWeekOfInterval.cjs"
+        },
+        "import": {
+          "types": "./fp/eachWeekOfInterval.d.ts",
+          "default": "./fp/eachWeekOfInterval.js"
+        }
+      },
+      "./fp/eachWeekOfIntervalWithOptions": {
+        "require": {
+          "types": "./fp/eachWeekOfIntervalWithOptions.d.cts",
+          "default": "./fp/eachWeekOfIntervalWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/eachWeekOfIntervalWithOptions.d.ts",
+          "default": "./fp/eachWeekOfIntervalWithOptions.js"
         }
       },
       "./fp/eachYearOfInterval": {
@@ -4493,6 +4494,26 @@
           "default": "./fp/formatISOWithOptions.js"
         }
       },
+      "./fp/formatRelative": {
+        "require": {
+          "types": "./fp/formatRelative.d.cts",
+          "default": "./fp/formatRelative.cjs"
+        },
+        "import": {
+          "types": "./fp/formatRelative.d.ts",
+          "default": "./fp/formatRelative.js"
+        }
+      },
+      "./fp/formatRelativeWithOptions": {
+        "require": {
+          "types": "./fp/formatRelativeWithOptions.d.cts",
+          "default": "./fp/formatRelativeWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/formatRelativeWithOptions.d.ts",
+          "default": "./fp/formatRelativeWithOptions.js"
+        }
+      },
       "./fp/formatRFC3339": {
         "require": {
           "types": "./fp/formatRFC3339.d.cts",
@@ -4521,26 +4542,6 @@
         "import": {
           "types": "./fp/formatRFC7231.d.ts",
           "default": "./fp/formatRFC7231.js"
-        }
-      },
-      "./fp/formatRelative": {
-        "require": {
-          "types": "./fp/formatRelative.d.cts",
-          "default": "./fp/formatRelative.cjs"
-        },
-        "import": {
-          "types": "./fp/formatRelative.d.ts",
-          "default": "./fp/formatRelative.js"
-        }
-      },
-      "./fp/formatRelativeWithOptions": {
-        "require": {
-          "types": "./fp/formatRelativeWithOptions.d.cts",
-          "default": "./fp/formatRelativeWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/formatRelativeWithOptions.d.ts",
-          "default": "./fp/formatRelativeWithOptions.js"
         }
       },
       "./fp/formatWithOptions": {
@@ -4623,16 +4624,6 @@
           "default": "./fp/getDayOfYearWithOptions.js"
         }
       },
-      "./fp/getDayWithOptions": {
-        "require": {
-          "types": "./fp/getDayWithOptions.d.cts",
-          "default": "./fp/getDayWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/getDayWithOptions.d.ts",
-          "default": "./fp/getDayWithOptions.js"
-        }
-      },
       "./fp/getDaysInMonth": {
         "require": {
           "types": "./fp/getDaysInMonth.d.cts",
@@ -4671,6 +4662,16 @@
         "import": {
           "types": "./fp/getDaysInYearWithOptions.d.ts",
           "default": "./fp/getDaysInYearWithOptions.js"
+        }
+      },
+      "./fp/getDayWithOptions": {
+        "require": {
+          "types": "./fp/getDayWithOptions.d.cts",
+          "default": "./fp/getDayWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/getDayWithOptions.d.ts",
+          "default": "./fp/getDayWithOptions.js"
         }
       },
       "./fp/getDecade": {
@@ -4743,6 +4744,26 @@
           "default": "./fp/getISOWeek.js"
         }
       },
+      "./fp/getISOWeeksInYear": {
+        "require": {
+          "types": "./fp/getISOWeeksInYear.d.cts",
+          "default": "./fp/getISOWeeksInYear.cjs"
+        },
+        "import": {
+          "types": "./fp/getISOWeeksInYear.d.ts",
+          "default": "./fp/getISOWeeksInYear.js"
+        }
+      },
+      "./fp/getISOWeeksInYearWithOptions": {
+        "require": {
+          "types": "./fp/getISOWeeksInYearWithOptions.d.cts",
+          "default": "./fp/getISOWeeksInYearWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/getISOWeeksInYearWithOptions.d.ts",
+          "default": "./fp/getISOWeeksInYearWithOptions.js"
+        }
+      },
       "./fp/getISOWeekWithOptions": {
         "require": {
           "types": "./fp/getISOWeekWithOptions.d.cts",
@@ -4771,26 +4792,6 @@
         "import": {
           "types": "./fp/getISOWeekYearWithOptions.d.ts",
           "default": "./fp/getISOWeekYearWithOptions.js"
-        }
-      },
-      "./fp/getISOWeeksInYear": {
-        "require": {
-          "types": "./fp/getISOWeeksInYear.d.cts",
-          "default": "./fp/getISOWeeksInYear.cjs"
-        },
-        "import": {
-          "types": "./fp/getISOWeeksInYear.d.ts",
-          "default": "./fp/getISOWeeksInYear.js"
-        }
-      },
-      "./fp/getISOWeeksInYearWithOptions": {
-        "require": {
-          "types": "./fp/getISOWeeksInYearWithOptions.d.cts",
-          "default": "./fp/getISOWeeksInYearWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/getISOWeeksInYearWithOptions.d.ts",
-          "default": "./fp/getISOWeeksInYearWithOptions.js"
         }
       },
       "./fp/getMilliseconds": {
@@ -4933,6 +4934,26 @@
           "default": "./fp/getWeekOfMonthWithOptions.js"
         }
       },
+      "./fp/getWeeksInMonth": {
+        "require": {
+          "types": "./fp/getWeeksInMonth.d.cts",
+          "default": "./fp/getWeeksInMonth.cjs"
+        },
+        "import": {
+          "types": "./fp/getWeeksInMonth.d.ts",
+          "default": "./fp/getWeeksInMonth.js"
+        }
+      },
+      "./fp/getWeeksInMonthWithOptions": {
+        "require": {
+          "types": "./fp/getWeeksInMonthWithOptions.d.cts",
+          "default": "./fp/getWeeksInMonthWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/getWeeksInMonthWithOptions.d.ts",
+          "default": "./fp/getWeeksInMonthWithOptions.js"
+        }
+      },
       "./fp/getWeekWithOptions": {
         "require": {
           "types": "./fp/getWeekWithOptions.d.cts",
@@ -4961,26 +4982,6 @@
         "import": {
           "types": "./fp/getWeekYearWithOptions.d.ts",
           "default": "./fp/getWeekYearWithOptions.js"
-        }
-      },
-      "./fp/getWeeksInMonth": {
-        "require": {
-          "types": "./fp/getWeeksInMonth.d.cts",
-          "default": "./fp/getWeeksInMonth.cjs"
-        },
-        "import": {
-          "types": "./fp/getWeeksInMonth.d.ts",
-          "default": "./fp/getWeeksInMonth.js"
-        }
-      },
-      "./fp/getWeeksInMonthWithOptions": {
-        "require": {
-          "types": "./fp/getWeeksInMonthWithOptions.d.cts",
-          "default": "./fp/getWeeksInMonthWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/getWeeksInMonthWithOptions.d.ts",
-          "default": "./fp/getWeeksInMonthWithOptions.js"
         }
       },
       "./fp/getYear": {
@@ -5823,16 +5824,6 @@
           "default": "./fp/min.js"
         }
       },
-      "./fp/minWithOptions": {
-        "require": {
-          "types": "./fp/minWithOptions.d.cts",
-          "default": "./fp/minWithOptions.cjs"
-        },
-        "import": {
-          "types": "./fp/minWithOptions.d.ts",
-          "default": "./fp/minWithOptions.js"
-        }
-      },
       "./fp/minutesToHours": {
         "require": {
           "types": "./fp/minutesToHours.d.cts",
@@ -5861,6 +5852,16 @@
         "import": {
           "types": "./fp/minutesToSeconds.d.ts",
           "default": "./fp/minutesToSeconds.js"
+        }
+      },
+      "./fp/minWithOptions": {
+        "require": {
+          "types": "./fp/minWithOptions.d.cts",
+          "default": "./fp/minWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/minWithOptions.d.ts",
+          "default": "./fp/minWithOptions.js"
         }
       },
       "./fp/monthsToQuarters": {
@@ -7801,6 +7802,16 @@
         "import": {
           "types": "./locale/ko.d.ts",
           "default": "./locale/ko.js"
+        }
+      },
+      "./locale/ky": {
+        "require": {
+          "types": "./locale/ky.d.cts",
+          "default": "./locale/ky.cjs"
+        },
+        "import": {
+          "types": "./locale/ky.d.ts",
+          "default": "./locale/ky.js"
         }
       },
       "./locale/lb": {
