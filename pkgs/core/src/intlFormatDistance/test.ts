@@ -1,9 +1,27 @@
 import { TZDate, tz } from "@date-fns/tz";
 import { describe, expect, it } from "vitest";
-import { intlFormatDistance } from "./index.ts";
+import { intlFormatDistance as formatIntlDistance } from "./index.ts";
+
+// Keep English expectations independent of the test runner's locale.
+const intlFormatDistance: typeof formatIntlDistance = (
+  later,
+  earlier,
+  options,
+) => formatIntlDistance(later, earlier, { locale: "en-US", ...options });
 
 describe("intlFormatDistance", () => {
-  describe("with default values", () => {
+  it("uses the runtime locale when no locale is supplied", () => {
+    const later = new Date("1986-04-04T10:30:01Z");
+    const earlier = new Date("1986-04-04T10:30:00Z");
+    const formatter = new Intl.RelativeTimeFormat(undefined, {
+      numeric: "auto",
+    });
+    expect(formatIntlDistance(later, earlier)).toBe(
+      formatter.format(1, "second"),
+    );
+  });
+
+  describe("with default formatting options", () => {
     describe("works with same dates", () => {
       it("outputs `now`", () => {
         const result = intlFormatDistance(
