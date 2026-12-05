@@ -24,9 +24,9 @@ describe("eachWeekendOfMonth", () => {
     expect(result).toEqual([]);
   });
 
-  it("returns 9 weekends when the month starts and ends on a weekend", () => {
-    // November 2020 starts on Sunday and ends on Sunday, so it contains
-    // five Saturdays and four Sundays instead of the usual four and four.
+  it("returns 9 weekend days when a 30-day month starts on Sunday", () => {
+    // November 2020 starts on Sunday and ends on Monday (Nov 30), so it
+    // contains four Saturdays and five Sundays instead of four and four.
     const result = eachWeekendOfMonth(new Date(2020, 10 /* Nov */, 1));
     expect(result.length).toBe(9);
     expect(result[0]).toEqual(new Date(2020, 10 /* Nov */, 1));

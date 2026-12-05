@@ -14,9 +14,9 @@ describe("eachWeekendOfYear", () => {
     expect(result[103]).toEqual(new Date(2020, 11, 27));
   });
 
-  it("returns 105 weekends when the year starts and ends on a weekend", () => {
-    // 2022 starts on Saturday and ends on Saturday, so both boundary days
-    // are weekends and the year contains 53 full weekend pairs.
+  it("returns 105 weekend days when year starts and ends on Saturday", () => {
+    // 2022 starts and ends on Saturday, so it contains 53 Saturdays and
+    // 52 Sundays (105 weekend days) instead of 104.
     const result = eachWeekendOfYear(new Date(2022, 0, 1));
     expect(result.length).toBe(105);
     expect(result.every((date) => isWeekend(date))).toBe(true);
