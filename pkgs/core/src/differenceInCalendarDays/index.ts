@@ -17,6 +17,7 @@ export interface DifferenceInCalendarDaysOptions extends ContextOptions<Date> {}
  * @description
  * Get the number of calendar days between the given dates. This means that the times are removed
  * from the dates and then the difference in days is calculated.
+ * If `laterDate` is before `earlierDate`, the result is negative.
  *
  * **You don't need date-fns\***:
  *
@@ -28,7 +29,7 @@ export interface DifferenceInCalendarDaysOptions extends ContextOptions<Date> {}
  * @param earlierDate - The earlier date
  * @param options - The options object
  *
- * @returns The number of calendar days
+ * @returns The number of calendar days, negative if `laterDate` is before `earlierDate`
  *
  * @example
  * // How many calendar days are between
@@ -45,6 +46,14 @@ export interface DifferenceInCalendarDaysOptions extends ContextOptions<Date> {}
  *   new Date(2011, 6, 2, 23, 59)
  * )
  * //=> 1
+ *
+ * @example
+ * // The result is negative when the dates are swapped:
+ * const result = differenceInCalendarDays(
+ *   new Date(2011, 6, 2),
+ *   new Date(2012, 6, 2)
+ * )
+ * //=> -366
  *
  * @example
  * // Using Temporal:
