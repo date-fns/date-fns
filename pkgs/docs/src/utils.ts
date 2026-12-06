@@ -16,7 +16,7 @@ import { DateFnsDocsReflectionKind } from "./types.ts";
  */
 export function findCategory(ref: ContainerReflection, id: number) {
   const category = ref.categories?.find((category) =>
-    // TODO: Fix the type error if TypeDoc becomes more eloborate
+    // TODO: Fix the type error if TypeDoc becomes more elaborate
     (category.children as unknown as number[]).includes(id),
   );
   return category?.title;
