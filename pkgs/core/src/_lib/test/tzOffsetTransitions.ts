@@ -77,7 +77,7 @@ function previousTickTimezoneOffset(date: Date): number {
  * propeerties:
  * - `date` - a `Date` representing the first instant
  *   when the new timezone offset is effective.
- * - `type` - either `forward` for skippnig time like
+ * - `type` - either `forward` for skipping time like
  *   the Spring transition to DST.
  * - `before` - the timezone offset before the transition.
  *   For example, the UTC-0400 offset will return -240.
