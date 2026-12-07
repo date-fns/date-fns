@@ -21,7 +21,7 @@ const matchQuarterPatterns = {
   wide: /الربع (الأول|الثاني|الثالث|الرابع)/,
 };
 const parseQuarterPatterns = {
-  any: [/1/i, /2/i, /3/i, /4/i] as const,
+  any: [/1|الأول/, /2|الثاني/, /3|الثالث/, /4|الرابع/] as const,
 };
 
 const matchMonthPatterns = {
