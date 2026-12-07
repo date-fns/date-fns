@@ -33,8 +33,8 @@ const parseQuarterPatterns = {
 
 const matchMonthPatterns = {
   narrow: /^[oşmnhtaek]/i,
-  abbreviated: /^(oca|şub|mar|nis|may|haz|tem|ağu|eyl|eki|kas|ara)/i,
-  wide: /^(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)/i,
+  abbreviated: /^(oca|şub|mar|n[iİ]s|may|haz|tem|ağu|eyl|ek[iİ]|kas|ara)/i,
+  wide: /^(ocak|şubat|mart|n[iİ]san|may[ıI]s|haz[iİ]ran|temmuz|ağustos|eylül|ek[iİ]m|kas[ıI]m|aral[ıI]k)/i,
 };
 const parseMonthPatterns = {
   narrow: [
