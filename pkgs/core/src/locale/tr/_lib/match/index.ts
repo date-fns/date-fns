@@ -33,8 +33,8 @@ const parseQuarterPatterns = {
 
 const matchMonthPatterns = {
   narrow: /^[oşmnhtaek]/i,
-  abbreviated: /^(oca|şub|mar|nis|may|haz|tem|ağu|eyl|eki|kas|ara)/i,
-  wide: /^(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)/i,
+  abbreviated: /^(oca|şub|mar|n[iİ]s|may|haz|tem|ağu|eyl|ek[iİ]|kas|ara)/i,
+  wide: /^(ocak|şubat|mart|n[iİ]san|may[ıI]s|haz[iİ]ran|temmuz|ağustos|eylül|ek[iİ]m|kas[ıI]m|aral[ıI]k)/i,
 };
 const parseMonthPatterns = {
   narrow: [
@@ -71,31 +71,31 @@ const matchDayPatterns = {
   narrow: /^[psçc]/i,
   short: /^(pz|pt|sa|ça|pe|cu|ct)/i,
   abbreviated: /^(paz|pzt|sal|çar|per|cum|cts)/i,
-  wide: /^(pazar(?!tesi)|pazartesi|salı|çarşamba|perşembe|cuma(?!rtesi)|cumartesi)/i,
+  wide: /^(pazartes[iİ]|pazar|sal[ıI]|çarşamba|perşembe|cumartes[iİ]|cuma)/i,
 };
 const parseDayPatterns = {
   narrow: [/^p/i, /^p/i, /^s/i, /^ç/i, /^p/i, /^c/i, /^c/i] as const,
   any: [/^pz/i, /^pt/i, /^sa/i, /^ça/i, /^pe/i, /^cu/i, /^ct/i] as const,
   wide: [
-    /^pazar(?!tesi)/i,
-    /^pazartesi/i,
-    /^salı/i,
+    /^pazar$/i,
+    /^pazart/i,
+    /^sal/i,
     /^çarşamba/i,
     /^perşembe/i,
-    /^cuma(?!rtesi)/i,
-    /^cumartesi/i,
+    /^cuma$/i,
+    /^cumart/i,
   ] as const,
 };
 
 const matchDayPeriodPatterns = {
   narrow: /^(öö|ös|gy|ö|sa|ös|ak|ge)/i,
-  any: /^(ö\.?\s?[ös]\.?|öğleden sonra|gece yarısı|öğle|(sabah|öğ|akşam|gece)(leyin))/i,
+  any: /^(ö\.?\s?[ös]\.?|öğleden sonra|gece yar[ıI]s[ıI]|öğle|(sabah|öğ|akşam|gece)(ley[iİ]n))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^ö\.?ö\.?/i,
     pm: /^ö\.?s\.?/i,
-    midnight: /^(gy|gece yarısı)/i,
+    midnight: /^(gy|gece yar[ıI]s[ıI])/i,
     noon: /^öğ/i,
     morning: /^sa/i,
     afternoon: /^öğleden sonra/i,
