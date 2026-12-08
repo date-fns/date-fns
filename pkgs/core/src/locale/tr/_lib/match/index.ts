@@ -89,13 +89,13 @@ const parseDayPatterns = {
 
 const matchDayPeriodPatterns = {
   narrow: /^(öö|ös|gy|ö|sa|ös|ak|ge)/i,
-  any: /^(ö\.?\s?[ös]\.?|öğleden sonra|gece yarısı|öğle|(sabah|öğ|akşam|gece)(leyin))/i,
+  any: /^(ö\.?\s?[ös]\.?|öğleden sonra|gece yar[ıI]s[ıI]|öğle|(sabah|öğ|akşam|gece)(ley[iİ]n))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^ö\.?ö\.?/i,
     pm: /^ö\.?s\.?/i,
-    midnight: /^(gy|gece yarısı)/i,
+    midnight: /^(gy|gece yar[ıI]s[ıI])/i,
     noon: /^öğ/i,
     morning: /^sa/i,
     afternoon: /^öğleden sonra/i,

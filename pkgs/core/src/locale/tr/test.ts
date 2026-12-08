@@ -36,4 +36,22 @@ describe("tr locale", () => {
       }
     },
   );
+
+  it.each([
+    ["GECE YARISI", "midnight", 0],
+    ["SABAHLEYİN", "morning", 4],
+    ["AKŞAMLEYİN", "evening", 17],
+    ["GECELEYİN", "night", 0],
+  ] as const)(
+    "parses the uppercase Turkish day period %s",
+    (input, period, hour) => {
+      expect(tr.match.dayPeriod(input, { width: "wide" })).toEqual({
+        value: period,
+        rest: "",
+      });
+      expect(
+        parse(input, "BBBB", new Date(2024, 0, 1), { locale: tr }),
+      ).toEqual(new Date(2024, 0, 1, hour));
+    },
+  );
 });
