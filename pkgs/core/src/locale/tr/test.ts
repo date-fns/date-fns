@@ -20,4 +20,20 @@ describe("tr locale", () => {
       }
     },
   );
+
+  it.each(["EEEE", "eeee", "cccc", "iiii", "PPPP"])(
+    "parses uppercase Turkish weekdays with %s",
+    (pattern) => {
+      const options = { locale: tr };
+      const referenceDate = new Date(2024, 4, 15);
+
+      for (let day = 13; day <= 19; day++) {
+        const date = new Date(2024, 4, day);
+        const input = format(date, pattern, options).toLocaleUpperCase("tr");
+        expect(parse(input, pattern, referenceDate, options), input).toEqual(
+          date,
+        );
+      }
+    },
+  );
 });

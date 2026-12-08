@@ -71,19 +71,19 @@ const matchDayPatterns = {
   narrow: /^[psçc]/i,
   short: /^(pz|pt|sa|ça|pe|cu|ct)/i,
   abbreviated: /^(paz|pzt|sal|çar|per|cum|cts)/i,
-  wide: /^(pazar(?!tesi)|pazartesi|salı|çarşamba|perşembe|cuma(?!rtesi)|cumartesi)/i,
+  wide: /^(pazartes[iİ]|pazar|sal[ıI]|çarşamba|perşembe|cumartes[iİ]|cuma)/i,
 };
 const parseDayPatterns = {
   narrow: [/^p/i, /^p/i, /^s/i, /^ç/i, /^p/i, /^c/i, /^c/i] as const,
   any: [/^pz/i, /^pt/i, /^sa/i, /^ça/i, /^pe/i, /^cu/i, /^ct/i] as const,
   wide: [
-    /^pazar(?!tesi)/i,
-    /^pazartesi/i,
-    /^salı/i,
+    /^pazar$/i,
+    /^pazart/i,
+    /^sal/i,
     /^çarşamba/i,
     /^perşembe/i,
-    /^cuma(?!rtesi)/i,
-    /^cumartesi/i,
+    /^cuma$/i,
+    /^cumart/i,
   ] as const,
 };
 
