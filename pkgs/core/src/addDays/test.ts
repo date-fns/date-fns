@@ -11,6 +11,16 @@ describe("addDays", () => {
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 11));
   });
 
+  it("truncates fractional amounts before adding days", () => {
+    const first = new Date(2014, 8, 1, 12);
+    const second = new Date(2014, 8, 2, 12);
+
+    expect(addDays(first, 1.5)).toEqual(second);
+    expect(addDays(second, -1.5)).toEqual(first);
+    expect(addDays(first, -1.5)).toEqual(new Date(2014, 7, 31, 12));
+    expect(addDays(first, -0.5)).toEqual(first);
+  });
+
   it("accepts a timestamp", () => {
     const result = addDays(new Date(2014, 8 /* Sep */, 1).getTime(), 10);
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 11));
