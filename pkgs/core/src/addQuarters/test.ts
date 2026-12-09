@@ -10,6 +10,13 @@ describe("addQuarters", () => {
     expect(result).toEqual(new Date(2014, 11 /* Dec */, 1));
   });
 
+  it("truncates fractional months after converting quarters", () => {
+    const date = new Date(2014, 8 /* Sep */, 15, 12);
+
+    expect(addQuarters(date, 1.5)).toEqual(new Date(2015, 0 /* Jan */, 15, 12));
+    expect(addQuarters(date, -1.5)).toEqual(new Date(2014, 4 /* May */, 15, 12));
+  });
+
   it("accepts a timestamp", () => {
     const result = addQuarters(new Date(2014, 8 /* Sep */, 1).getTime(), 4);
     expect(result).toEqual(new Date(2015, 8 /* Sep */, 1));

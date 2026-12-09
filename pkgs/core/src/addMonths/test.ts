@@ -11,6 +11,14 @@ describe("addMonths", () => {
     expect(result).toEqual(new Date(2015, 1 /* Feb */, 1));
   });
 
+  it("truncates fractional amounts before adding months", () => {
+    const date = new Date(2014, 8 /* Sep */, 15, 12);
+
+    expect(addMonths(date, 1.5)).toEqual(new Date(2014, 9 /* Oct */, 15, 12));
+    expect(addMonths(date, -1.5)).toEqual(new Date(2014, 7 /* Aug */, 15, 12));
+    expect(addMonths(date, -0.5)).toEqual(date);
+  });
+
   it("accepts a timestamp", () => {
     const result = addMonths(new Date(2014, 8 /* Sep */, 1).getTime(), 12);
     expect(result).toEqual(new Date(2015, 8 /* Sep */, 1));
@@ -140,11 +148,12 @@ describe("addMonths", () => {
   );
 
   dstOnly(
-    `doesn't mutate if zero increment is used: ${tzName || "(unknown)"}`,
+    `preserves the instant when the increment truncates to zero: ${tzName || "(unknown)"}`,
     () => {
       const date = new Date(dstTransitions.end!);
-      const result = addMonths(date, 0);
-      expect(result).toEqual(date);
+      expect(addMonths(date, 0)).toEqual(date);
+      expect(addMonths(date, 0.5)).toEqual(date);
+      expect(addMonths(date, -0.5)).toEqual(date);
     },
   );
 

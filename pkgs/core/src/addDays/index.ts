@@ -34,7 +34,7 @@ export interface AddDaysOptions<
  * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
  *
  * @param date - The date to be changed
- * @param amount - The amount of days to be added.
+ * @param amount - The amount of days to be added. Fractional amounts are truncated toward zero.
  * @param options - An object with options
  *
  * @returns The new date with the days added
@@ -61,9 +61,11 @@ export function addDays<
   const _date = toDate(date, options?.in);
   if (isNaN(amount)) return constructFrom(options?.in || date, NaN);
 
-  // If 0 days, no-op to avoid changing times in the hour before end of DST
-  if (!amount) return _date;
+  const days = Math.trunc(amount);
 
-  _date.setDate(_date.getDate() + amount);
+  // If 0 days, no-op to avoid changing times in the hour before end of DST
+  if (!days) return _date;
+
+  _date.setDate(_date.getDate() + days);
   return _date;
 }
