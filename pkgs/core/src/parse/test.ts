@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
 import { assertType } from "../_lib/test/index.ts";
+import { format } from "../format/index.ts";
+import { hi } from "../locale/hi/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
 
@@ -31,6 +33,18 @@ describe("parse", () => {
   });
 
   describe("era", () => {
+    it("round-trips Hindi era names", () => {
+      const options = { locale: hi };
+
+      for (const year of [-42, 2024]) {
+        const date = new Date(year, 0, 1);
+        for (const token of ["G", "GG", "GGG", "GGGG", "GGGGG"]) {
+          const pattern = `y ${token}`;
+          const formatted = format(date, pattern, options);
+          expect(parse(formatted, pattern, referenceDate, options)).toEqual(date);
+        }
+      }
+    });
     it("abbreviated", () => {
       const result = parse("10000 BC", "yyyyy G", referenceDate);
       expect(result).toEqual(new Date(-9999, 0 /* Jan */, 1));
