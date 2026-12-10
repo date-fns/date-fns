@@ -308,8 +308,10 @@ const unescapedLatinCharacterRegExp = /[a-zA-Z]/;
  * Values will be assigned to the date in the descending order of its unit's priority.
  * Units of an equal priority overwrite each other in the order of appearance.
  *
- * If no values of higher priority are parsed (e.g. when parsing string 'January 1st' without a year),
- * the values will be taken from 3rd argument `referenceDate` which works as a context of parsing.
+ * Parsing starts from the third argument `referenceDate`. Parsed units may reset lower-priority units,
+ * so an omitted unit does not necessarily retain its value from the reference date.
+ * For example, parsing only a month retains the reference year but resets the day to 1 and the time to midnight.
+ * Parsing only a year also resets the month to January.
  *
  * `referenceDate` must be passed for correct work of the function.
  * If you're not sure which `referenceDate` to supply, create a new instance of Date:
@@ -331,7 +333,7 @@ const unescapedLatinCharacterRegExp = /[a-zA-Z]/;
  *
  * @param dateStr - The string to parse
  * @param formatStr - The string of tokens
- * @param referenceDate - defines values missing from the parsed dateString
+ * @param referenceDate - The date that provides the starting context for parsing
  * @param options - An object with options.
  *   see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
  *   see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
@@ -357,6 +359,14 @@ const unescapedLatinCharacterRegExp = /[a-zA-Z]/;
  *   locale: eo
  * })
  * //=> Sun Feb 28 2010 00:00:00
+ *
+ * @example
+ * // Parse a year or month in the context of a reference date:
+ * var referenceDate = new Date(1980, 8, 7, 6, 55, 44, 333)
+ * parse('2000', 'yyyy', referenceDate)
+ * //=> Sat Jan 01 2000 00:00:00
+ * parse('4', 'M', referenceDate)
+ * //=> Tue Apr 01 1980 00:00:00
  */
 export function parse<
   DateType extends Date,
