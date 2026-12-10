@@ -9,12 +9,12 @@ const parseOrdinalNumberPattern = /^[०१२३४५६७८९]+/i;
 
 const matchEraPatterns = {
   narrow: /^(ईसा-पूर्व|ईस्वी)/i,
-  abbreviated: /^(ईसा\.?\s?पूर्व\.?|ईसा\.?)/i,
+  abbreviated: /^(ईसा-पूर्व|ईसा\.?\s?पूर्व\.?|ईस्वी|ईसा\.?)/i,
   wide: /^(ईसा-पूर्व|ईसवी पूर्व|ईसवी सन|ईसवी)/i,
 };
 
 const parseEraPatterns = {
-  any: [/^b/i, /^(a|c)/i] as const,
+  any: [/^(ईसा[-. ]*पूर्व|ईसवी पूर्व)/i, /^(ईस्वी|ईसवी|ईसा)/i] as const,
 };
 
 const matchQuarterPatterns = {
