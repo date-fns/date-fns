@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { UTCDate } from "./index.js";
+import { UTCDateMini } from "./mini.js";
 
 describe("UTCDate", () => {
   it("creates date in UTC", () => {
@@ -78,6 +79,22 @@ describe("UTCDate", () => {
   describe("getTimezoneOffset", () => {
     it("returns 0", () => {
       expect(new UTCDate(1999, 11, 31, 23).getTimezoneOffset()).toBe(0);
+    });
+  });
+
+  describe("timeZone", () => {
+    it("is UTC", () => {
+      expect(new UTCDate(1999, 11, 31, 23).timeZone).toBe("UTC");
+    });
+
+    it("is UTC for UTCDateMini", () => {
+      expect(new UTCDateMini(1999, 11, 31, 23).timeZone).toBe("UTC");
+    });
+
+    it("is preserved when cloned via the constructor", () => {
+      const date = new UTCDate("2024-12-30T00:00:00Z");
+      const clone = new (date.constructor as typeof UTCDate)(+date);
+      expect(clone.timeZone).toBe("UTC");
     });
   });
 
