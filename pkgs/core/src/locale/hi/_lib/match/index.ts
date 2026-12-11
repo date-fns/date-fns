@@ -14,7 +14,7 @@ const matchEraPatterns = {
 };
 
 const parseEraPatterns = {
-  any: [/^(ईसा[-. ]*पूर्व|ईसवी पूर्व)/i, /^(ईस्वी|ईसवी|ईसा)/i] as const,
+  any: [/^(ईसा(?:-|\.?\s?)पूर्व|ईसवी पूर्व)/i, /^(ईस्वी|ईसवी|ईसा)/i] as const,
 };
 
 const matchQuarterPatterns = {
