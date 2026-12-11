@@ -84,8 +84,8 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(पू|अ|म|द.\?|सु|दो|शा|रा)/i,
-  any: /^(पूर्वाह्न|अपराह्न|म|द.\?|सु|दो|शा|रा)/i,
+  narrow: /^(पू|अ|मध्यरात्रि|म|द.\?|सु|दोपहर|दो|शा|रा)/i,
+  any: /^(पूर्वाह्न|अपराह्न|मध्यरात्रि|म|द.\?|सु|दोपहर|दो|शा|रा)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
