@@ -132,10 +132,10 @@ export interface FormatOptions
  * |                                 | LLLL    | January, February, ..., December  | 2     |
  * |                                 | LLLLL   | J, F, ..., D                      |       |
  * | Local week of year              | w       | 1, 2, ..., 53                     |       |
- * |                                 | wo      | 1st, 2nd, ..., 53th               | 7     |
+ * |                                 | wo      | 1st, 2nd, ..., 53rd               | 7     |
  * |                                 | ww      | 01, 02, ..., 53                   |       |
  * | ISO week of year                | I       | 1, 2, ..., 53                     | 7     |
- * |                                 | Io      | 1st, 2nd, ..., 53th               | 7     |
+ * |                                 | Io      | 1st, 2nd, ..., 53rd               | 7     |
  * |                                 | II      | 01, 02, ..., 53                   | 7     |
  * | Day of month                    | d       | 1, 2, ..., 31                     |       |
  * |                                 | do      | 1st, 2nd, ..., 31st               | 7     |
