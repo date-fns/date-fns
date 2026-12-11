@@ -17,6 +17,10 @@ export class UTCDateMini extends Date {
   getTimezoneOffset() {
     return 0;
   }
+
+  get timeZone() {
+    return "UTC";
+  }
 }
 
 // Replace getter and setter functions with UTC counterparts

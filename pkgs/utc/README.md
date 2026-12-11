@@ -65,6 +65,15 @@ Even though `UTCDate` has a complete API, developers rarely use the formatter fu
 
 `UTCDate` mirrors all the `Date` API, so refer to the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) for the full list of methods and properties.
 
+#### `timeZone`
+
+The readonly `timeZone` property returns the time zone of the instance, which is always UTC:
+
+```ts
+new UTCDate(2022, 2, 13).timeZone;
+// "UTC"
+```
+
 ### `utc`
 
 The `utc` function allows to specify the context for the [date-fns] functions (**starting from date-fns@4**):

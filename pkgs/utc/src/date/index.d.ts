@@ -14,4 +14,9 @@
  */
 export class UTCDate extends Date {
   getTimezoneOffset(): 0;
+
+  /**
+   * The time zone of the date, always UTC.
+   */
+  readonly timeZone: "UTC";
 }
