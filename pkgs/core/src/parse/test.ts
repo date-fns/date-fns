@@ -41,10 +41,20 @@ describe("parse", () => {
         for (const token of ["G", "GG", "GGG", "GGGG", "GGGGG"]) {
           const pattern = `y ${token}`;
           const formatted = format(date, pattern, options);
-          expect(parse(formatted, pattern, referenceDate, options)).toEqual(date);
+          expect(parse(formatted, pattern, referenceDate, options)).toEqual(
+            date,
+          );
         }
       }
     });
+
+    it("parses Hindi BCE with a non-breaking space", () => {
+      const result = parse("43 ईसा\u00a0पूर्व", "y G", referenceDate, {
+        locale: hi,
+      });
+      expect(result).toEqual(new Date(-42, 0, 1));
+    });
+
     it("abbreviated", () => {
       const result = parse("10000 BC", "yyyyy G", referenceDate);
       expect(result).toEqual(new Date(-9999, 0 /* Jan */, 1));
