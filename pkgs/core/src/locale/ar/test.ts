@@ -14,4 +14,11 @@ describe("ar locale", () => {
       }
     }
   });
+
+  it("rejects leading characters before a wide quarter name", () => {
+    const result = parse("xالربع الأول", "QQQQ'ل'", new Date(2024, 0, 1), {
+      locale: ar,
+    });
+    expect(result.getTime()).toBeNaN();
+  });
 });
