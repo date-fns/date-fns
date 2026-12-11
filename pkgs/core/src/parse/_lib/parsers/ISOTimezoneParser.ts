@@ -10,6 +10,10 @@ export class ISOTimezoneParser extends Parser<number> {
   priority = 10;
 
   parse(dateString: string, token: string): ParseResult<number> {
+    if (dateString[0] === "Z") {
+      return null;
+    }
+
     switch (token) {
       case "x":
         return parseTimezonePattern(

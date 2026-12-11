@@ -1634,6 +1634,26 @@ describe("parse", () => {
         );
         expect(result).toEqual(new Date("2016-11-25T16:38:38.123Z"));
       });
+
+      it("rejects trailing literal Z when timezone is missing", () => {
+        const result = parse(
+          "2026-12-11 ! UTC_Z",
+          "yyyy-MM-dd XXX 'UTC_Z'",
+          referenceDate,
+        );
+        expect(isNaN(result.getTime())).toBe(true);
+      });
+
+      it("rejects out-of-range offset hours and minutes", () => {
+        for (const input of [
+          "2026-12-11 +25:00",
+          "2026-12-11 +00:60",
+          "2026-12-11 +99:99",
+        ]) {
+          const result = parse(input, "yyyy-MM-dd XXX", referenceDate);
+          expect(isNaN(result.getTime())).toBe(true);
+        }
+      });
     });
 
     describe("XXXX", () => {
@@ -1782,6 +1802,15 @@ describe("parse", () => {
           referenceDate,
         );
         expect(result).toEqual(new Date("2016-11-25T16:38:38.123Z"));
+      });
+
+      it("rejects Z for lowercase x tokens", () => {
+        const result = parse(
+          "2016-11-25T16:38:38.123Z",
+          "yyyy-MM-dd'T'HH:mm:ss.SSSxxx",
+          referenceDate,
+        );
+        expect(isNaN(result.getTime())).toBe(true);
       });
     });
 
