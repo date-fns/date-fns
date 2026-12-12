@@ -221,11 +221,40 @@ function adjustToSystemTZ(date, constructorArgs) {
   const expectedInternalTime = Array.isArray(constructorArgs)
     ? constructorArgsToInternalTime(constructorArgs)
     : +date.internal;
+
+  const day = 24 * 60 * 60 * 1000;
+  const offsetBefore = tzOffset(
+    date.timeZone,
+    new Date(expectedInternalTime - day),
+  );
+  const offsetAfter = tzOffset(
+    date.timeZone,
+    new Date(expectedInternalTime + day),
+  );
+  if (offsetBefore > offsetAfter) {
+    const earlierTime =
+      expectedInternalTime - Math.round(offsetBefore * 60) * 1000;
+    const laterTime =
+      expectedInternalTime - Math.round(offsetAfter * 60) * 1000;
+    const useEarlier =
+      targetInternalTime(date, earlierTime) === expectedInternalTime;
+    const isOverlap =
+      useEarlier &&
+      targetInternalTime(date, laterTime) === expectedInternalTime;
+    const selectedOffset = useEarlier ? offsetBefore : offsetAfter;
+    if (isOverlap || constructorArgs || Number.isInteger(selectedOffset)) {
+      Date.prototype.setTime.call(date, useEarlier ? earlierTime : laterTime);
+      syncToInternal(date);
+      return;
+    }
+  }
+
   //#region Initial offset calculation
 
   // Current target time zone offset at the native timestamp. It may include
   // historical offset seconds, which we preserve for the seconds adjustment.
-  const offsetWithSeconds = tzOffset(date.timeZone, date);
+  const stableOffset = offsetBefore === offsetAfter ? offsetBefore : undefined;
+  const offsetWithSeconds = stableOffset ?? tzOffset(date.timeZone, date);
 
   // Minute-precision target offset used by minute-based timestamp adjustments.
   // Historical offsets can contain seconds, so we strip the fractional minute
@@ -366,7 +395,8 @@ function adjustToSystemTZ(date, constructorArgs) {
       : (systemDate.getSeconds() - 60) % 60;
 
   // Seconds part contributed by the target time zone offset.
-  const secondsOffset = Math.round(-(tzOffset(date.timeZone, date) * 60)) % 60;
+  const adjustedOffset = stableOffset ?? tzOffset(date.timeZone, date);
+  const secondsOffset = Math.round(-adjustedOffset * 60) % 60;
 
   if (secondsOffset || systemSecondsOffset)
     // Apply the remaining second-level system-target difference to external.
@@ -396,9 +426,7 @@ function adjustToSystemTZ(date, constructorArgs) {
   // with the move that would be calculated at the new timestamp, then apply the
   // difference to external.
 
-  // Target offset at the current external timestamp, including historical
-  // seconds for the later seconds adjustment.
-  const postOffsetWithSeconds = tzOffset(date.timeZone, date);
+  const postOffsetWithSeconds = stableOffset ?? tzOffset(date.timeZone, date);
 
   // Minute-precision target offset at the current external timestamp.
   const postOffset =
@@ -429,8 +457,6 @@ function adjustToSystemTZ(date, constructorArgs) {
   // requested wall-clock fields, the requested time is inside a target DST gap.
   const postOffsetCandidate = expectedInternalTime - postOffset * 60 * 1000;
 
-  // Only positive target offset shifts are spring-forward gaps. Negative shifts
-  // are fall-back overlaps and still need the regular post-adjustment path.
   const normalizedTargetDSTGap =
     targetDSTShift > 0 &&
     targetInternalTime(date) - expectedInternalTime ===

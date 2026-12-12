@@ -2107,6 +2107,60 @@ describe("TZDate", () => {
   });
 
   describe("DST", () => {
+    describe("DST end", () => {
+      it("keeps the last millisecond before the repeated hour", () => {
+        const date = new TZDate(2026, 9, 25, 2, 59, 59, 999, "Europe/Athens");
+        expect(date.toISOString()).toBe("2026-10-25T02:59:59.999+03:00");
+      });
+
+      it("uses the earlier offset only during the repeated hour", () => {
+        const start = "2025-10-26T00:00:00.000+02:00";
+        const date = new TZDate(start, "Europe/Paris");
+        const after = new TZDate(start, "Europe/Paris");
+
+        date.setSeconds(2 * 60 * 60);
+        after.setSeconds(3 * 60 * 60);
+
+        expect(date.toISOString()).toBe("2025-10-26T02:00:00.000+02:00");
+        expect(after.toISOString()).toBe("2025-10-26T03:00:00.000+01:00");
+      });
+
+      it("preserves the later instant until a local setter is used", () => {
+        const date = new TZDate("2025-10-26T02:30:00+01:00", "Europe/Paris");
+
+        date.setUTCMinutes(45);
+        expect(date.toISOString()).toBe("2025-10-26T02:45:00.000+01:00");
+
+        date.setMinutes(45);
+        expect(date.toISOString()).toBe("2025-10-26T02:45:00.000+02:00");
+      });
+
+      it("uses the requested time even when the system skips it", () => {
+        const date = new TZDate(2007, 9, 28, 2, 0, "Europe/Paris");
+        expect(date.toISOString()).toBe("2007-10-28T02:00:00.000+02:00");
+      });
+
+      it("resolves a half-hour overlap", () => {
+        const date = new TZDate(2021, 3, 4, 1, 45, "Australia/Lord_Howe");
+        expect(date.toISOString()).toBe("2021-04-04T01:45:00.000+11:00");
+      });
+
+      it("resolves the last hour of a three-hour overlap", () => {
+        const date = new TZDate(2021, 2, 13, 0, "Antarctica/Casey");
+        date.setHours(23, 45, 0, 123);
+        expect(date.toISOString()).toBe("2021-03-13T23:45:00.123+11:00");
+      });
+
+      it("preserves historical setter precision outside the overlap", () => {
+        const date = new TZDate(1911, 2, 10, 12, "Europe/Paris");
+        date.setSeconds(56);
+        expect(date.toISOString()).toBe("1911-03-10T12:00:35.000+00:09");
+
+        date.setHours(23, 55);
+        expect(utcStr(date)).toBe("1911-03-10T23:46:14.000Z");
+      });
+    });
+
     describe("setting the DST time", () => {
       describe("DST start", () => {
         describe("default methods", () => {

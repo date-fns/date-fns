@@ -36,6 +36,8 @@ addHours(tzDate, 2).toString();
 //=> 'Sun Mar 13 2022 02:00:00 GMT+0800 (Singapore Standard Time)'
 ```
 
+When clocks move back and a local time occurs twice, constructing a date from calendar fields or using a local setter selects the earlier occurrence, just like native `Date`. To select the later occurrence, pass a timestamp or a date string with an explicit offset.
+
 ### Accepted time zone formats
 
 You can pass IANA time zone name ("Asia/Singapore", "America/New_York", etc.) or UTC offset ("+01:00", "-2359", or "+23"):
