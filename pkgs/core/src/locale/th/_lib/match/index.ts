@@ -10,10 +10,13 @@ const matchEraPatterns = {
   narrow: /^([bB]|[aA]|คศ)/i,
   abbreviated:
     /^([bB]\.?\s?[cC]\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?|ค\.?ศ\.?)/i,
-  wide: /^(ก่อนคริสตกาล|คริสต์ศักราช|คริสตกาล)/i,
+  wide: /^(?:ปีก่อนคริสตกาล|ก่อนคริสตกาล|คริสต์ศักราช|คริสตกาล)/i,
 };
 const parseEraPatterns = {
-  any: [/^[bB]/i, /^(^[aA]|ค\.?ศ\.?|คริสตกาล|คริสต์ศักราช|)/i] as const,
+  any: [
+    /^(?:b|(?:ปี)?ก่อนคริสตกาล)/i,
+    /^(^[aA]|ค\.?ศ\.?|คริสตกาล|คริสต์ศักราช|)/i,
+  ] as const,
 };
 
 const matchQuarterPatterns = {
