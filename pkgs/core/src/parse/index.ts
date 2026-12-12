@@ -496,23 +496,21 @@ export function parse<
     return invalidDate();
   }
 
-  const uniquePrioritySetters = setters
-    .map((setter) => setter.priority)
-    .sort((a, b) => b - a)
-    .filter((priority, index, array) => array.indexOf(priority) === index)
-    .map((priority) =>
-      setters
-        .filter((setter) => setter.priority === priority)
-        .sort((a, b) => b.subPriority - a.subPriority),
-    )
-    .map((setterArray) => setterArray[0]);
-
   let date = toDate(referenceDate, options?.in);
 
   if (isNaN(+date)) return invalidDate();
 
+  // Apply just the highest subpriority in each group, keeping input order on ties.
+  setters.sort(
+    (a, b) => b.priority - a.priority || b.subPriority - a.subPriority,
+  );
+
   const flags: ParseFlags = {};
-  for (const setter of uniquePrioritySetters) {
+  let previousPriority: number | undefined;
+  for (const setter of setters) {
+    if (setter.priority === previousPriority) continue;
+    previousPriority = setter.priority;
+
     if (!setter.validate(date, subFnOptions)) {
       return invalidDate();
     }
