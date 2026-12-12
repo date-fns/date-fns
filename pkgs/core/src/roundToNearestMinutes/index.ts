@@ -24,8 +24,14 @@ export interface RoundToNearestMinutesOptions<DateType extends Date = Date>
  * @summary Rounds the given date to the nearest minute
  *
  * @description
- * Rounds the given date to the nearest minute (or number of minutes).
- * Rounds up when the given date is exactly between the nearest round minutes.
+ * Rounds the minutes within the hour to a multiple of `nearestTo` (1 by default).
+ * The `roundingMethod` option determines which multiple to use.
+ *
+ * - `round` (default) chooses the nearest multiple, rounding ties up.
+ * - `ceil` rounds up.
+ * - `floor` rounds down.
+ * - `trunc` rounds toward zero. Since minutes within the hour are nonnegative,
+ *   `trunc` gives the same result as `floor`, even for dates before 1970.
  *
  * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
  * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
