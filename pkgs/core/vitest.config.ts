@@ -3,6 +3,8 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    name: "core",
+
     projects: [
       {
         test: {
@@ -13,17 +15,28 @@ export default defineConfig({
 
           // Speed up tests
           isolate: false,
-          pool: "threads",
+          pool: "forks",
           sequence: { concurrent: true },
+        },
+      },
+
+      {
+        test: {
+          name: "browser",
+
+          include: ["src/**/test.ts"],
+
+          // Speed up tests
+          isolate: false,
 
           browser: {
-            // Enable it via --browser
-            // enabled: true,
+            enabled: true,
             provider: playwright(),
             instances: [{ browser: "chromium" }],
           },
         },
       },
+
       {
         test: {
           name: "temporarily",
@@ -33,7 +46,7 @@ export default defineConfig({
 
           // Speed up tests
           isolate: false,
-          pool: "threads",
+          pool: "forks",
           sequence: { concurrent: true },
 
           browser: {
@@ -46,8 +59,6 @@ export default defineConfig({
       },
     ],
 
-    experimental: {
-      fsModuleCache: true,
-    },
+    fsModuleCache: true,
   },
 });

@@ -19,6 +19,7 @@ export interface AddBusinessDaysOptions<
  *
  * @description
  * Add the specified number of business days (mon - fri) to the given date, ignoring weekends.
+ * Returns `Invalid Date` if `amount` is `NaN` or is not a number.
  *
  * **You don't need date-fns\***:
  *

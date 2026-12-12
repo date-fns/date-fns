@@ -59,6 +59,11 @@ describe("addBusinessDays", () => {
     expect(date).toEqual(new Date(2014, 8 /* Sep */, 1));
   });
 
+  it("keeps a weekend date unchanged when adding zero business days", () => {
+    const result = addBusinessDays(new Date(2019, 7, 17), 0);
+    expect(result).toEqual(new Date(2019, 7, 17));
+  });
+
   it("returns `Invalid Date` if the given date is invalid", () => {
     const result = addBusinessDays(new Date(NaN), 10);
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
@@ -71,7 +76,7 @@ describe("addBusinessDays", () => {
 
   it("returns `Invalid Date` if the given amount is a numeric string", () => {
     // @ts-expect-error - We're testing an invalid amount
-    const result = addBusinessDays(new Date(2014, 8 /* Sep */, 1), "10");
+    const result = addBusinessDays(new Date(2019, 7, 17), "0");
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
   });
 

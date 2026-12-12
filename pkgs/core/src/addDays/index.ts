@@ -16,6 +16,7 @@ export interface AddDaysOptions<
  *
  * @description
  * Add the specified number of days to the given date.
+ * Returns `Invalid Date` if `amount` is `NaN` or is not a number.
  *
  * **You don't need date-fns\***:
  *
