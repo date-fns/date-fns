@@ -114,17 +114,17 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|mn|md|(del|de la) (matí|tarda|vespre|nit))/i,
+  narrow: /^(a|p|mn|md|(?:de la )?mitjanit|(?:del )?migdia|(del|de la) (matí|tarda|vespre|nit))/i,
   abbreviated:
-    /^([ap]\.?\s?m\.?|mitjanit|migdia|(del|de la) (matí|tarda|vespre|nit))/i,
-  wide: /^(ante meridiem|post meridiem|mitjanit|migdia|(del|de la) (matí|tarda|vespre|nit))/i,
+    /^([ap]\.?\s?m\.?|(?:de la )?mitjanit|(?:del )?migdia|(del|de la) (matí|tarda|vespre|nit))/i,
+  wide: /^(ante meridiem|post meridiem|(?:de la )?mitjanit|(?:del )?migdia|(del|de la) (matí|tarda|vespre|nit))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^a/i,
     pm: /^p/i,
-    midnight: /^mitjanit/i,
-    noon: /^migdia/i,
+    midnight: /^(?:mn|(?:de la )?mitjanit)$/i,
+    noon: /^(?:md|(?:del )?migdia)$/i,
     morning: /matí/i,
     afternoon: /tarda/i,
     evening: /vespre/i,
