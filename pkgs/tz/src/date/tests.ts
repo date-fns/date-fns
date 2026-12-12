@@ -1357,55 +1357,6 @@ describe("TZDate", () => {
         }
       });
 
-      it("resolves a wall time made ambiguous by a DST fall-back to the earlier occurrence regardless of the system time zone", () => {
-        // https://github.com/date-fns/date-fns/issues/4124
-        // Europe/Paris falls back from +02:00 to +01:00 on 2025-10-26 at 03:00,
-        // so the wall time 02:00 occurs twice. Native `Date` resolves such
-        // times to the earlier occurrence, and so must `TZDate` no matter
-        // which system time zone the process runs in.
-        const date = new TZDate(
-          "2025-10-26T00:00:00.000+02:00",
-          "Europe/Paris",
-        );
-        date.setSeconds(2 * 60 * 60);
-        expect(date.toISOString()).toBe("2025-10-26T02:00:00.000+02:00");
-
-        const other = new TZDate(
-          "2025-10-26T00:00:00.000+02:00",
-          "Europe/Paris",
-        );
-        other.setSeconds(3 * 60 * 60);
-        expect(other.toISOString()).toBe("2025-10-26T03:00:00.000+01:00");
-      });
-
-      it("resolves an ambiguous wall time in the constructor to the earlier occurrence regardless of the system time zone", () => {
-        const date = new TZDate(2025, 9, 26, 2, 0, 0, 0, "Europe/Paris");
-        expect(date.toISOString()).toBe("2025-10-26T02:00:00.000+02:00");
-        expect(date.getTimezoneOffset()).toBe(-120);
-      });
-
-      it("resolves an ambiguous wall time after setHours to the earlier occurrence regardless of the system time zone", () => {
-        const date = new TZDate(
-          "2025-10-26T00:00:00.000+02:00",
-          "Europe/Paris",
-        );
-        date.setHours(2, 30, 0, 0);
-        expect(date.toISOString()).toBe("2025-10-26T02:30:00.000+02:00");
-      });
-
-      it("resolves the second hour of a two hour fall-back to the earlier occurrence", () => {
-        // Antarctica/Troll falls back from +02:00 straight to +00:00 on
-        // 2025-10-26, so the wall times 01:00 to 02:59 occur twice. Native
-        // `Date` resolves even the second of those hours to the earlier
-        // occurrence.
-        const date = new TZDate(
-          "2025-10-26T00:00:00.000+02:00",
-          "Antarctica/Troll",
-        );
-        date.setHours(2, 30, 0, 0);
-        expect(date.toISOString()).toBe("2025-10-26T02:30:00.000+02:00");
-      });
-
       it("returns the timestamp after setting", () => {
         const date = new TZDate(defaultDateStr, "America/New_York");
         expect(date.setSeconds(56)).toBe(+date);
@@ -2156,6 +2107,60 @@ describe("TZDate", () => {
   });
 
   describe("DST", () => {
+    describe("DST end", () => {
+      it("keeps the last millisecond before the repeated hour", () => {
+        const date = new TZDate(2026, 9, 25, 2, 59, 59, 999, "Europe/Athens");
+        expect(date.toISOString()).toBe("2026-10-25T02:59:59.999+03:00");
+      });
+
+      it("uses the earlier offset only during the repeated hour", () => {
+        const start = "2025-10-26T00:00:00.000+02:00";
+        const date = new TZDate(start, "Europe/Paris");
+        const after = new TZDate(start, "Europe/Paris");
+
+        date.setSeconds(2 * 60 * 60);
+        after.setSeconds(3 * 60 * 60);
+
+        expect(date.toISOString()).toBe("2025-10-26T02:00:00.000+02:00");
+        expect(after.toISOString()).toBe("2025-10-26T03:00:00.000+01:00");
+      });
+
+      it("preserves the later instant until a local setter is used", () => {
+        const date = new TZDate("2025-10-26T02:30:00+01:00", "Europe/Paris");
+
+        date.setUTCMinutes(45);
+        expect(date.toISOString()).toBe("2025-10-26T02:45:00.000+01:00");
+
+        date.setMinutes(45);
+        expect(date.toISOString()).toBe("2025-10-26T02:45:00.000+02:00");
+      });
+
+      it("uses the requested time even when the system skips it", () => {
+        const date = new TZDate(2007, 9, 28, 2, 0, "Europe/Paris");
+        expect(date.toISOString()).toBe("2007-10-28T02:00:00.000+02:00");
+      });
+
+      it("resolves a half-hour overlap", () => {
+        const date = new TZDate(2021, 3, 4, 1, 45, "Australia/Lord_Howe");
+        expect(date.toISOString()).toBe("2021-04-04T01:45:00.000+11:00");
+      });
+
+      it("resolves the last hour of a three-hour overlap", () => {
+        const date = new TZDate(2021, 2, 13, 0, "Antarctica/Casey");
+        date.setHours(23, 45, 0, 123);
+        expect(date.toISOString()).toBe("2021-03-13T23:45:00.123+11:00");
+      });
+
+      it("preserves historical setter precision outside the overlap", () => {
+        const date = new TZDate(1911, 2, 10, 12, "Europe/Paris");
+        date.setSeconds(56);
+        expect(date.toISOString()).toBe("1911-03-10T12:00:35.000+00:09");
+
+        date.setHours(23, 55);
+        expect(utcStr(date)).toBe("1911-03-10T23:46:14.000Z");
+      });
+    });
+
     describe("setting the DST time", () => {
       describe("DST start", () => {
         describe("default methods", () => {
