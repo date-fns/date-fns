@@ -116,4 +116,28 @@ describe("tzScan", () => {
       },
     ]);
   });
+
+  it("returns no changes when the time zone is unknown", () => {
+    expect(
+      tzScan("Etc/Invalid", {
+        start: new Date("2023-01-01T00:00:00Z"),
+        end: new Date("2023-02-01T00:00:00Z"),
+      }),
+    ).toEqual([]);
+  });
+
+  it("scans for changes when the initial offset is zero", () => {
+    expect(
+      tzScan("Europe/London", {
+        start: new Date("2023-01-01T00:00:00Z"),
+        end: new Date("2023-04-01T00:00:00Z"),
+      }),
+    ).toEqual([
+      {
+        date: new Date("2023-03-26T01:00:00Z"),
+        change: 60,
+        offset: 60,
+      },
+    ]);
+  });
 });

@@ -28,7 +28,8 @@ export interface TZChange {
  * @param timeZone - Time zone name (IANA or UTC offset)
  * @param interval - Time interval to scan for changes
  *
- * @returns Array of time zone changes
+ * @returns Array of time zone changes, or an empty array if the starting
+ * offset cannot be determined.
  */
 export function tzScan(
   timeZone: string,
@@ -44,6 +45,8 @@ export function tzScan(
 
   const endMonthTime = +endDate;
   let lastOffset = tzOffset(timeZone, monthDate);
+  if (Number.isNaN(lastOffset)) return changes;
+
   while (+monthDate < endMonthTime) {
     // Month forward
     monthDate.setUTCMonth(monthDate.getUTCMonth() + 1);
