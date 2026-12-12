@@ -18,7 +18,7 @@ export function tpyAddBusinessDays<
   if (!temporal || isNaN(amount)) return invalidDate;
 
   const startedOnWeekend = tpIsWeekend(temporal);
-  const hours = temporal.hour;
+  const { hour, minute } = temporal;
   const sign = amount < 0 ? -1 : 1;
   const fullWeeks = Math.trunc(amount / 5);
 
@@ -45,8 +45,8 @@ export function tpyAddBusinessDays<
       temporal = temporal.add({ days: sign < 0 ? 1 : -2 });
   }
 
-  // Restore hours to avoid DST lag
-  temporal = temporal.with({ hour: hours });
+  // A DST gap on a skipped weekend can shift the minutes as well as the hour.
+  temporal = temporal.with({ hour, minute });
 
   return constructFrom(options?.in || date, temporal.epochMilliseconds);
 }

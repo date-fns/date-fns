@@ -119,6 +119,16 @@ describe("addBusinessDays", () => {
       ).toBe("2024-08-26T00:00:00.000-04:00");
     });
 
+    it("preserves the time of day across a half-hour DST gap", () => {
+      // On Sunday, the clocks jump from 02:00 to 02:30.
+      const context = { in: tz("Australia/Lord_Howe") };
+      const friday = "2024-10-04T02:15:30.123+10:30";
+      const monday = "2024-10-07T02:15:30.123+11:00";
+
+      expect(addBusinessDays(friday, 1, context).toISOString()).toBe(monday);
+      expect(addBusinessDays(monday, -1, context).toISOString()).toBe(friday);
+    });
+
     it("resolves the context date type", () => {
       const date = new Date("2014-09-01T00:00:00Z");
       const result = addBusinessDays(date, 1, {

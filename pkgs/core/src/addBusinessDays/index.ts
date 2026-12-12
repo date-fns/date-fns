@@ -19,6 +19,7 @@ export interface AddBusinessDaysOptions<
  *
  * @description
  * Add the specified number of business days (mon - fri) to the given date, ignoring weekends.
+ * The local time of day is preserved across weekend daylight saving time changes.
  *
  * **You don't need date-fns\***:
  *
@@ -54,6 +55,7 @@ export function addBusinessDays<
   if (isNaN(amount)) return constructFrom(options?.in, NaN);
 
   const hours = _date.getHours();
+  const minutes = _date.getMinutes();
   const sign = amount < 0 ? -1 : 1;
   const fullWeeks = Math.trunc(amount / 5);
 
@@ -80,8 +82,8 @@ export function addBusinessDays<
       _date.setDate(_date.getDate() + (sign < 0 ? 1 : -2));
   }
 
-  // Restore hours to avoid DST lag
-  _date.setHours(hours);
+  // A DST gap on a skipped weekend can shift the minutes as well as the hour.
+  _date.setHours(hours, minutes);
 
   return _date;
 }
