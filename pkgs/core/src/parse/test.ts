@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { format } from "../format/index.ts";
+import { th } from "../locale/th/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -31,6 +33,33 @@ describe("parse", () => {
   });
 
   describe("era", () => {
+    it("round-trips a Thai year before the common era", () => {
+      const date = new Date(-43, 2, 15);
+      const pattern = "GGGG y-MM-dd";
+      const input = format(date, pattern, { locale: th });
+
+      expect(input).toEqual("ปีก่อนคริสตกาล 44-03-15");
+      expect(parse(input, pattern, referenceDate, { locale: th })).toEqual(
+        date,
+      );
+    });
+
+    it("parses the shorter Thai era name as a year before the common era", () => {
+      expect(
+        parse("ก่อนคริสตกาล 44-03-15", "GGGG y-MM-dd", referenceDate, {
+          locale: th,
+        }),
+      ).toEqual(new Date(-43, 2, 15));
+    });
+
+    it("still parses the Thai common era", () => {
+      expect(
+        parse("คริสต์ศักราช 2026-12-12", "GGGG y-MM-dd", referenceDate, {
+          locale: th,
+        }),
+      ).toEqual(new Date(2026, 11, 12));
+    });
+
     it("abbreviated", () => {
       const result = parse("10000 BC", "yyyyy G", referenceDate);
       expect(result).toEqual(new Date(-9999, 0 /* Jan */, 1));
