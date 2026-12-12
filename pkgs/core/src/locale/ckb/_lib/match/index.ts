@@ -9,10 +9,10 @@ const parseOrdinalNumberPattern = /\d+/i;
 const matchEraPatterns = {
   narrow: /^(پ|د)/i,
   abbreviated: /^(پ-ز|د.ز)/i,
-  wide: /^(پێش زاین| دوای زاین)/i,
+  wide: /^(پێش زاین|دوای زاین)/i,
 };
 const parseEraPatterns = {
-  any: [/^د/g, /^پ/g] as const,
+  any: [/^پ/, /^د/] as const,
 };
 
 const matchQuarterPatterns = {

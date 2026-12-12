@@ -938,6 +938,11 @@ var parseDayPatterns = {
 
 but only the bare minimum to parse the value.
 
+Keep `parsePatterns` regular expressions free of the `g` and `y` flags.
+The matcher reuses each expression with `RegExp.test()`, so those flags can
+change the result when parsing the same label twice. For eras, put the BC
+pattern first and the AD pattern second, in the same order as `localize.era`.
+
 Also note that all patterns have "case-insensitive" flags
 to match as much arbitrary user input as possible. For the same reason, try to match
 any variation of diacritical marks:
