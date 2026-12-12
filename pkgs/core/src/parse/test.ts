@@ -1970,6 +1970,16 @@ describe("parse", () => {
   });
 
   describe("priority", () => {
+    it("prefers the day of the month to a conflicting weekday in either order", () => {
+      const expected = new Date(2014, 6 /* Jul */, 2);
+      expect(parse("Mon 2014-07-02", "EEE yyyy-MM-dd", referenceDate)).toEqual(
+        expected,
+      );
+      expect(parse("2014-07-02 Mon", "yyyy-MM-dd EEE", referenceDate)).toEqual(
+        expected,
+      );
+    });
+
     it("units of lower priority don't overwrite values of higher priority", () => {
       const dateString = "+06:00 123 15 30 05 02 07 2014";
       const formatString = "xxx SSS ss mm HH dd MM yyyy";
