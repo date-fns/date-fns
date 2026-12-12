@@ -9,7 +9,14 @@ import {
   vi,
 } from "vitest";
 import type { FormatPart } from "../types.ts";
+import { fr } from "../locale/fr/index.ts";
 import { format, formatDate } from "./index.ts";
+
+function getTimeZoneName(date: Date, timeZoneName: "short" | "long") {
+  return new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZoneName })
+    .formatToParts(date)
+    .find((part) => part.type === "timeZoneName")?.value;
+}
 
 describe("format", { concurrent: false }, () => {
   const date = new Date(1986, 3 /* Apr */, 4, 10, 32, 55, 123);
@@ -38,6 +45,8 @@ describe("format", { concurrent: false }, () => {
       ? "GMT" + sign + hours
       : "GMT" + sign + hours + ":" + minutesLeadingZero + minutes;
   const timezoneGMT = "GMT" + timezone;
+  const timezoneName = getTimeZoneName(date, "short");
+  const timezoneNameLong = getTimeZoneName(date, "long");
 
   const timestamp = date.getTime().toString();
   const secondsTimestamp = Math.trunc(date.getTime() / 1000).toString();
@@ -639,15 +648,58 @@ describe("format", { concurrent: false }, () => {
       getTimezoneOffsetStub.mockRestore();
     });
 
-    it("Specific non-location", () => {
+    it.each([
+      ["America/Los_Angeles", "-0800 -0800 -0800 GMT-08:00 -08:00"],
+      ["Asia/Kolkata", "+0530 +0530 +0530 GMT+05:30 +05:30"],
+      ["UTC", "+0000 +0000 +0000 GMT+00:00 Z"],
+    ])("formats the Z aliases in %s", (zone, expected) => {
+      const date = new Date("2024-01-15T12:00:00Z");
+      expect(format(date, "Z ZZ ZZZ ZZZZ ZZZZZ", { in: tz(zone) })).toBe(
+        expected,
+      );
+    });
+
+    it("formats specific non-location names in the system time zone", () => {
       const result = format(date, "z zz zzz zzzz");
       const expectedResult = [
-        timezoneGMTShort,
-        timezoneGMTShort,
-        timezoneGMTShort,
-        timezoneGMT,
+        timezoneName,
+        timezoneName,
+        timezoneName,
+        timezoneNameLong,
       ].join(" ");
       expect(result).toBe(expectedResult);
+    });
+
+    it("formats standard and daylight names in a time zone context", () => {
+      const options = { in: tz("America/Los_Angeles") };
+      const summer = new Date("2024-07-15T12:00:00Z");
+      const winter = new Date("2024-01-15T12:00:00Z");
+
+      expect(format(summer, "z zz zzz zzzz", options)).toBe(
+        "PDT PDT PDT Pacific Daylight Time",
+      );
+      expect(format(winter, "z zz zzz zzzz", options)).toBe(
+        "PST PST PST Pacific Standard Time",
+      );
+    });
+
+    it("formats a localized time zone name", () => {
+      const date = new Date("2024-07-15T12:00:00Z");
+      expect(
+        format(date, "zzzz", { in: tz("America/Los_Angeles"), locale: fr }),
+      ).toBe("heure d’été du Pacifique nord-américain");
+    });
+
+    it("falls back to GMT for an offset-only Date subclass", () => {
+      class OffsetDate extends Date {
+        override getTimezoneOffset() {
+          return -330;
+        }
+      }
+
+      expect(format(new OffsetDate(+date), "z zz zzz zzzz")).toBe(
+        "GMT+5:30 GMT+5:30 GMT+5:30 GMT+05:30",
+      );
     });
   });
 
@@ -701,12 +753,12 @@ describe("format", { concurrent: false }, () => {
 
     it("long time", () => {
       const result = format(date, "ppp");
-      expect(result).toBe("10:32:55 AM " + timezoneGMTShort);
+      expect(result).toBe("10:32:55 AM " + timezoneName);
     });
 
     it("full time", () => {
       const result = format(date, "pppp");
-      expect(result).toBe("10:32:55 AM " + timezoneGMT);
+      expect(result).toBe("10:32:55 AM " + timezoneNameLong);
     });
 
     it("short date + time", () => {
@@ -721,19 +773,19 @@ describe("format", { concurrent: false }, () => {
 
     it("long date + time", () => {
       const result = format(date, "PPPppp");
-      expect(result).toBe("April 4th, 1986 at 10:32:55 AM " + timezoneGMTShort);
+      expect(result).toBe("April 4th, 1986 at 10:32:55 AM " + timezoneName);
     });
 
     it("full date + time", () => {
       const result = format(date, "PPPPpppp");
       expect(result).toBe(
-        "Friday, April 4th, 1986 at 10:32:55 AM " + timezoneGMT,
+        "Friday, April 4th, 1986 at 10:32:55 AM " + timezoneNameLong,
       );
     });
 
     it("allows arbitrary combination of date and time", () => {
       const result = format(date, "Ppppp");
-      expect(result).toBe("04/04/1986, 10:32:55 AM " + timezoneGMT);
+      expect(result).toBe("04/04/1986, 10:32:55 AM " + timezoneNameLong);
     });
   });
 

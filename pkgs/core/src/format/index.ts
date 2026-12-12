@@ -8,6 +8,7 @@ import {
   warnOrThrowProtectedError,
 } from "../_lib/protectedTokens/index.ts";
 import { isValid } from "../isValid/index.ts";
+import type { Locale } from "../locale/types.ts";
 import { toDate } from "../toDate/index.ts";
 import type {
   AdditionalTokensOptions,
@@ -15,7 +16,6 @@ import type {
   DateArg,
   FirstWeekContainsDateOptions,
   FormatPart,
-  LocalizedOptions,
   WeekOptions,
 } from "../types.ts";
 
@@ -53,11 +53,15 @@ export type { FormatOptions as FormatDateOptions };
  */
 export interface FormatOptions
   extends
-    LocalizedOptions<"options" | "localize" | "formatLong">,
     WeekOptions,
     FirstWeekContainsDateOptions,
     AdditionalTokensOptions,
-    ContextOptions<Date> {}
+    ContextOptions<Date> {
+  /** The locale to use for formatting, optionally with a time zone name locale code. */
+  locale?: Pick<Locale, "options" | "localize" | "formatLong"> & {
+    code?: string;
+  };
+}
 
 /**
  * @name format
@@ -215,8 +219,11 @@ export interface FormatOptions
  * |                                 | xxxxx   | -08:00, +05:30, +00:00, +12:34:56 |       |
  * | Timezone (GMT)                  | O...OOO | GMT-8, GMT+5:30, GMT+0            |       |
  * |                                 | OOOO    | GMT-08:00, GMT+05:30, GMT+00:00   | 2     |
- * | Timezone (specific non-locat.)  | z...zzz | GMT-8, GMT+5:30, GMT+0            | 6     |
- * |                                 | zzzz    | GMT-08:00, GMT+05:30, GMT+00:00   | 2,6   |
+ * | Timezone (aliases)              | Z...ZZZ | -0800, +0530, +0000               |       |
+ * |                                 | ZZZZ    | GMT-08:00, GMT+05:30, GMT+00:00   |       |
+ * |                                 | ZZZZZ   | -08:00, +05:30, Z                 | 2     |
+ * | Timezone (specific non-locat.)  | z...zzz | PST, PDT, GMT+5:30                | 6     |
+ * |                                 | zzzz    | Pacific Daylight Time            | 2,6   |
  * | Seconds timestamp               | t       | 512969520                         | 7     |
  * |                                 | tt      | ...                               | 3,7   |
  * | Milliseconds timestamp          | T       | 512969520900                      | 7     |
@@ -227,8 +234,8 @@ export interface FormatOptions
  * |                                 | PPPP    | Friday, April 29th, 1453          | 2,7   |
  * | Long localized time             | p       | 12:00 AM                          | 7     |
  * |                                 | pp      | 12:00:00 AM                       | 7     |
- * |                                 | ppp     | 12:00:00 AM GMT+2                 | 7     |
- * |                                 | pppp    | 12:00:00 AM GMT+02:00             | 2,7   |
+ * |                                 | ppp     | 12:00:00 AM PDT                   | 7     |
+ * |                                 | pppp    | 12:00:00 AM Pacific Daylight Time | 2,7   |
  * | Combination of date and time    | Pp      | 04/29/1453, 12:00 AM              | 7     |
  * |                                 | PPpp    | Apr 29, 1453, 12:00:00 AM         | 7     |
  * |                                 | PPPppp  | April 29th, 1453 at ...           | 7     |
@@ -291,8 +298,8 @@ export interface FormatOptions
  *    and `options.firstWeekContainsDate` (compare [getISOWeekYear](https://date-fns.org/docs/getISOWeekYear)
  *    and [getWeekYear](https://date-fns.org/docs/getWeekYear)).
  *
- * 6. Specific non-location timezones are currently unavailable in `date-fns`,
- *    so right now these tokens fall back to GMT timezones.
+ * 6. Timezone names depend on the locale and the runtime's `Intl` data.
+ *    When a name is unavailable, these tokens fall back to GMT offsets.
  *
  * 7. These patterns are not in the Unicode Technical Standard #35:
  *    - `i`: ISO day of week
