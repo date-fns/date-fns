@@ -73,8 +73,8 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|મ\.?|સ|બ|સાં|રા)/i,
-  any: /^(a|p|મ\.?|સ|બ|સાં|રા)/i,
+  narrow: /^([ap]m?|મ\.?|સ|બ|સાં|રા)/i,
+  any: /^([ap]m?|મ\.?|સ|બ|સાં|રા)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
