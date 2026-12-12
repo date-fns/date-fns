@@ -45,6 +45,9 @@ const escapedStringRegExp = /^'([^]*?)'?$/;
 const doubleQuoteRegExp = /''/g;
 const unescapedLatinCharacterRegExp = /[a-zA-Z]/;
 
+const FORMAT_PARTS_CACHE_LIMIT = 500;
+const formatPartsCache = new Map<string, FormatPart[]>();
+
 export { format as formatDate };
 export type { FormatOptions as FormatDateOptions };
 
@@ -351,6 +354,19 @@ export function format(
   const defaultOptions = getDefaultOptions();
   const locale = options?.locale ?? defaultOptions.locale ?? defaultLocale;
 
+  const originalDate = toDate(date, options?.in);
+
+  if (!isValid(originalDate)) {
+    throw new RangeError("Invalid time value");
+  }
+
+  if (!locale.localize.preprocessor) {
+    const fastResult = formatCommonPattern(originalDate, formatStr);
+    if (fastResult !== undefined) {
+      return fastResult;
+    }
+  }
+
   const firstWeekContainsDate =
     options?.firstWeekContainsDate ??
     options?.locale?.options?.firstWeekContainsDate ??
@@ -365,13 +381,104 @@ export function format(
     defaultOptions.locale?.options?.weekStartsOn ??
     0;
 
-  const originalDate = toDate(date, options?.in);
+  let parts = parseFormatParts(formatStr, locale);
 
-  if (!isValid(originalDate)) {
-    throw new RangeError("Invalid time value");
+  // invoke localize preprocessor (only for french locales at the moment)
+  if (locale.localize.preprocessor) {
+    parts = locale.localize.preprocessor(originalDate, parts.slice());
   }
 
-  let parts: FormatPart[] = formatStr
+  const formatterOptions = {
+    firstWeekContainsDate,
+    weekStartsOn,
+    locale,
+  };
+
+  let result = "";
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part.isToken) {
+      result += part.value;
+      continue;
+    }
+
+    const token = part.value;
+
+    if (
+      (!options?.useAdditionalWeekYearTokens &&
+        isProtectedWeekYearToken(token)) ||
+      (!options?.useAdditionalDayOfYearTokens &&
+        isProtectedDayOfYearToken(token))
+    ) {
+      warnOrThrowProtectedError(token, formatStr, String(date));
+    }
+
+    const formatter = formatters[token[0]];
+    result += formatter(originalDate, token, locale.localize, formatterOptions);
+  }
+
+  return result;
+}
+
+function pad2(value: number): string {
+  return value < 10 ? "0" + value : String(value);
+}
+
+function formatYear4(date: Date): string {
+  const signedYear = date.getFullYear();
+  // Returns 1 for 1 BC (which is year 0 in JavaScript)
+  const year = signedYear > 0 ? signedYear : 1 - signedYear;
+  if (year >= 1000) return String(year);
+  if (year >= 100) return "0" + year;
+  if (year >= 10) return "00" + year;
+  return "000" + year;
+}
+
+function formatCommonPattern(
+  date: Date,
+  formatStr: string,
+): string | undefined {
+  switch (formatStr) {
+    case "yyyy-MM-dd":
+      return `${formatYear4(date)}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+    case "yyyy-MM-dd'T'HH:mm:ss":
+      return `${formatYear4(date)}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}T${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`;
+    case "yyyy-MM-dd HH:mm:ss":
+      return `${formatYear4(date)}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`;
+    case "MM/dd/yyyy":
+      return `${pad2(date.getMonth() + 1)}/${pad2(date.getDate())}/${formatYear4(date)}`;
+    case "dd/MM/yyyy":
+      return `${pad2(date.getDate())}/${pad2(date.getMonth() + 1)}/${formatYear4(date)}`;
+    case "HH:mm:ss":
+      return `${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`;
+    case "HH:mm":
+      return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+    default:
+      return undefined;
+  }
+}
+
+function parseFormatParts(
+  formatStr: string,
+  locale: NonNullable<FormatOptions["locale"]>,
+): FormatPart[] {
+  // Format strings without P/p do not depend on locale.formatLong and can be cached safely.
+  if (!formatStr.includes("P") && !formatStr.includes("p")) {
+    const cached = formatPartsCache.get(formatStr);
+    if (cached) return cached;
+
+    const parts = tokenizeFormat(formatStr);
+    if (formatPartsCache.size >= FORMAT_PARTS_CACHE_LIMIT) {
+      const oldestKey = formatPartsCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        formatPartsCache.delete(oldestKey);
+      }
+    }
+    formatPartsCache.set(formatStr, parts);
+    return parts;
+  }
+
+  const expanded = formatStr
     .match(longFormattingTokensRegExp)!
     .map((substring) => {
       const firstCharacter = substring[0];
@@ -381,64 +488,37 @@ export function format(
       }
       return substring;
     })
-    .join("")
-    .match(formattingTokensRegExp)!
-    .map((substring) => {
-      // Replace two single quote characters with one single quote character
-      if (substring === "''") {
-        return { isToken: false, value: "'" };
-      }
-
-      const firstCharacter = substring[0];
-      if (firstCharacter === "'") {
-        return { isToken: false, value: cleanEscapedString(substring) };
-      }
-
-      if (formatters[firstCharacter]) {
-        return { isToken: true, value: substring };
-      }
-
-      if (firstCharacter.match(unescapedLatinCharacterRegExp)) {
-        throw new RangeError(
-          "Format string contains an unescaped latin alphabet character `" +
-            firstCharacter +
-            "`",
-        );
-      }
-
-      return { isToken: false, value: substring };
-    });
-
-  // invoke localize preprocessor (only for french locales at the moment)
-  if (locale.localize.preprocessor) {
-    parts = locale.localize.preprocessor(originalDate, parts);
-  }
-
-  const formatterOptions = {
-    firstWeekContainsDate,
-    weekStartsOn,
-    locale,
-  };
-
-  return parts
-    .map((part) => {
-      if (!part.isToken) return part.value;
-
-      const token = part.value;
-
-      if (
-        (!options?.useAdditionalWeekYearTokens &&
-          isProtectedWeekYearToken(token)) ||
-        (!options?.useAdditionalDayOfYearTokens &&
-          isProtectedDayOfYearToken(token))
-      ) {
-        warnOrThrowProtectedError(token, formatStr, String(date));
-      }
-
-      const formatter = formatters[token[0]];
-      return formatter(originalDate, token, locale.localize, formatterOptions);
-    })
     .join("");
+
+  return tokenizeFormat(expanded);
+}
+
+function tokenizeFormat(formatStr: string): FormatPart[] {
+  return formatStr.match(formattingTokensRegExp)!.map((substring) => {
+    // Replace two single quote characters with one single quote character
+    if (substring === "''") {
+      return { isToken: false, value: "'" };
+    }
+
+    const firstCharacter = substring[0];
+    if (firstCharacter === "'") {
+      return { isToken: false, value: cleanEscapedString(substring) };
+    }
+
+    if (formatters[firstCharacter]) {
+      return { isToken: true, value: substring };
+    }
+
+    if (firstCharacter.match(unescapedLatinCharacterRegExp)) {
+      throw new RangeError(
+        "Format string contains an unescaped latin alphabet character `" +
+          firstCharacter +
+          "`",
+      );
+    }
+
+    return { isToken: false, value: substring };
+  });
 }
 
 function cleanEscapedString(input: string): string {
