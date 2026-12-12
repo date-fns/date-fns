@@ -1,4 +1,5 @@
-import { tz } from "@date-fns/tz";
+import { tz, TZDate } from "@date-fns/tz";
+import { UTCDate } from "@date-fns/utc";
 import {
   afterEach,
   beforeEach,
@@ -8,6 +9,8 @@ import {
   type MockInstance,
   vi,
 } from "vitest";
+import { es } from "../locale/es/index.ts";
+import { fr } from "../locale/fr/index.ts";
 import type { FormatPart } from "../types.ts";
 import { format, formatDate } from "./index.ts";
 
@@ -1017,6 +1020,84 @@ describe("format", { concurrent: false }, () => {
           in: tz("Pacific/Kiritimati"), // UTC+14:00
         }),
       ).toBe("2024-09-18");
+    });
+  });
+
+  describe("common patterns and format cache", () => {
+    it("formats all common fast-path patterns across boundary dates", () => {
+      const leap = new Date(2024, 1 /* Feb */, 29, 4, 5, 6);
+      expect(format(leap, "yyyy-MM-dd")).toBe("2024-02-29");
+      expect(format(leap, "yyyy-MM-dd'T'HH:mm:ss")).toBe("2024-02-29T04:05:06");
+      expect(format(leap, "yyyy-MM-dd HH:mm:ss")).toBe("2024-02-29 04:05:06");
+      expect(format(leap, "MM/dd/yyyy")).toBe("02/29/2024");
+      expect(format(leap, "dd/MM/yyyy")).toBe("29/02/2024");
+      expect(format(leap, "HH:mm:ss")).toBe("04:05:06");
+      expect(format(leap, "HH:mm")).toBe("04:05");
+
+      const early = new Date(0);
+      early.setFullYear(44, 0 /* Jan */, 2);
+      early.setHours(9, 8, 7, 0);
+      expect(format(early, "yyyy-MM-dd")).toBe("0044-01-02");
+
+      const bc1 = new Date(0);
+      bc1.setFullYear(0, 6 /* Jul */, 4);
+      expect(format(bc1, "yyyy-MM-dd")).toBe("0001-07-04");
+
+      const bc2 = new Date(0);
+      bc2.setFullYear(-1, 6 /* Jul */, 4);
+      expect(format(bc2, "yyyy-MM-dd")).toBe("0002-07-04");
+
+      const farFuture = new Date(0);
+      farFuture.setFullYear(12345, 11 /* Dec */, 31);
+      expect(format(farFuture, "yyyy-MM-dd")).toBe("12345-12-31");
+    });
+
+    it("preserves TZDate, UTCDate, invalid dates, and preprocessors on fast-path patterns", () => {
+      const utcDate = new UTCDate("2024-09-17T23:30:00Z");
+      expect(format(utcDate, "yyyy-MM-dd HH:mm:ss")).toBe(
+        "2024-09-17 23:30:00",
+      );
+
+      const tzDate = new TZDate("2024-09-17T23:30:00Z", "Asia/Tokyo");
+      expect(format(tzDate, "yyyy-MM-dd HH:mm:ss")).toBe("2024-09-18 08:30:00");
+
+      expect(() => format(new Date(NaN), "yyyy-MM-dd")).toThrow(RangeError);
+
+      const customLocale = {
+        localize: {
+          preprocessor: (_d: Date, parts: FormatPart[]) =>
+            parts.map((part) =>
+              part.isToken && part.value === "yyyy"
+                ? { isToken: false, value: "CUSTOM" }
+                : part,
+            ),
+        },
+      };
+      expect(
+        format(new Date(2024, 0, 1), "yyyy-MM-dd", {
+          // @ts-expect-error - Partial locale for preprocessor test
+          locale: customLocale,
+        }),
+      ).toBe("CUSTOM-01-01");
+    });
+
+    it("shares token cache safely across locales, errors, and eviction", () => {
+      const d1 = new Date(2024, 0 /* Jan */, 1);
+      const d2 = new Date(2024, 0 /* Jan */, 2);
+
+      expect(format(d1, "MMMM d, yyyy")).toBe("January 1, 2024");
+      expect(format(d1, "MMMM d, yyyy", { locale: es })).toBe("enero 1, 2024");
+      expect(format(d1, "do MMMM", { locale: fr })).toBe("1er janvier");
+      expect(format(d2, "do MMMM", { locale: fr })).toBe("2 janvier");
+
+      expect(() => format(d1, "yyyy-MM-dd-nnnn")).toThrow(RangeError);
+      expect(() => format(d1, "yyyy-MM-dd-nnnn")).toThrow(RangeError);
+
+      // Exceed cache limit (500) to exercise bounded eviction
+      for (let i = 0; i < 550; i++) {
+        expect(format(d1, `yyyy '${i}'`)).toBe(`2024 ${i}`);
+      }
+      expect(format(d1, "MMMM d, yyyy")).toBe("January 1, 2024");
     });
   });
 });
