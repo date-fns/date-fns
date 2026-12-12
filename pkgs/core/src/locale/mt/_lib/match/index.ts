@@ -81,8 +81,8 @@ const parseDayPatterns = {
 
 const matchDayPeriodPatterns = {
   narrow:
-    /^(a|p|f'nofsillejl|f'nofsinhar|(ta') (għodwa|wara nofsinhar|filgħaxija|lejl))/i,
-  any: /^([ap]\.?\s?m\.?|f'nofsillejl|f'nofsinhar|(ta') (għodwa|wara nofsinhar|filgħaxija|lejl))/i,
+    /^(a|p|f'nofsillejl|f'nofsinhar|(?:ta' )?(?:għodwa|filgħodu|wara nofsinhar|filgħaxija|billejl|lejl))/i,
+  any: /^([ap]\.?\s?m\.?|f'nofsillejl|f'nofsinhar|(?:ta' )?(?:għodwa|filgħodu|wara nofsinhar|filgħaxija|billejl|lejl))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
@@ -90,7 +90,7 @@ const parseDayPeriodPatterns = {
     pm: /^p/i,
     midnight: /^f'nofsillejl/i,
     noon: /^f'nofsinhar/i,
-    morning: /għodwa/i,
+    morning: /għodwa|filgħodu/i,
     afternoon: /wara(\s.*)nofsinhar/i,
     evening: /filgħaxija/i,
     night: /lejl/i,
