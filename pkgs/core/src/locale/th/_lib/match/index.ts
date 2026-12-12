@@ -75,7 +75,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^(ก่อนเที่ยง|หลังเที่ยง|เที่ยงคืน|เที่ยง|(ตอน.*?)?.*(เที่ยง|เช้า|บ่าย|เย็น|กลางคืน))/i,
+  any: /^(ก่อนเที่ยง|หลังเที่ยง|เที่ยงคืน|เที่ยง|(ตอน.*?)?.*(เที่ยง|เช้า|บ่าย|กลางวัน|เย็น|กลางคืน))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
@@ -84,7 +84,7 @@ const parseDayPeriodPatterns = {
     midnight: /^เที่ยงคืน/i,
     noon: /^เที่ยง/i,
     morning: /เช้า/i,
-    afternoon: /บ่าย/i,
+    afternoon: /บ่าย|กลางวัน/i,
     evening: /เย็น/i,
     night: /กลางคืน/i,
   },
