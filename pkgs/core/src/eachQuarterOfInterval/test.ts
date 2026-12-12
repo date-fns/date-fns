@@ -17,6 +17,19 @@ describe("eachQuarterOfInterval", () => {
     ]);
   });
 
+  it("includes the last quarter when an earlier quarter starts after midnight", () => {
+    const result = eachQuarterOfInterval({
+      start: new TZDate(2023, 7, 15, "America/Asuncion"),
+      end: new TZDate(2024, 1, 15, "America/Asuncion"),
+    });
+
+    expect(result.map((date) => date.toISOString())).toEqual([
+      "2023-07-01T00:00:00.000-04:00",
+      "2023-10-01T01:00:00.000-03:00",
+      "2024-01-01T00:00:00.000-03:00",
+    ]);
+  });
+
   it("accepts timestamps", () => {
     const result = eachQuarterOfInterval({
       start: new Date(2014, 2 /* Mar */, 6).getTime(),
