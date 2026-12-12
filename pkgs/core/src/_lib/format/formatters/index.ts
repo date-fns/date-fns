@@ -3,12 +3,15 @@ import { getISOWeek } from "../../../getISOWeek/index.ts";
 import { getISOWeekYear } from "../../../getISOWeekYear/index.ts";
 import { getWeek } from "../../../getWeek/index.ts";
 import { getWeekYear } from "../../../getWeekYear/index.ts";
-import type { LocaleDayPeriod, Localize } from "../../../locale/types.ts";
+import type {
+  LocaleDayPeriod,
+  LocaleOptions,
+  Localize,
+} from "../../../locale/types.ts";
 import type {
   Day,
   Era,
   FirstWeekContainsDateOptions,
-  LocalizedOptions,
   Month,
   Quarter,
   WeekOptions,
@@ -31,9 +34,9 @@ type Formatter = (
   date: Date,
   token: string,
   localize: Localize,
-  options: Required<
-    LocalizedOptions<"options"> & WeekOptions & FirstWeekContainsDateOptions
-  >,
+  options: Required<WeekOptions & FirstWeekContainsDateOptions> & {
+    locale: { code?: string; options?: LocaleOptions };
+  },
 ) => string;
 
 /*
@@ -64,7 +67,7 @@ type Formatter = (
  * |  w  | Local week of year             |  W* | Week of month                  |
  * |  x  | Timezone (ISO-8601 w/o Z)      |  X  | Timezone (ISO-8601)            |
  * |  y  | Year (abs)                     |  Y  | Local week-numbering year      |
- * |  z  | Timezone (specific non-locat.) |  Z* | Timezone (aliases)             |
+ * |  z  | Timezone (specific non-locat.) |  Z  | Timezone (aliases)             |
  *
  * Letters marked by * are not implemented but reserved by Unicode standard.
  *
@@ -738,19 +741,25 @@ export const formatters: { [token: string]: Formatter } = {
   },
 
   // Timezone (specific non-location)
-  z: function (date, token, _localize) {
-    const timezoneOffset = date.getTimezoneOffset();
+  z: function (date, token, localize, options) {
+    const short = token.length <= 3;
+    return (
+      getTimezoneName(date, options.locale.code, short ? "short" : "long") ??
+      formatters.O(date, short ? "O" : "OOOO", localize, options)
+    );
+  },
 
+  // Timezone aliases
+  Z: function (date, token, localize, options) {
     switch (token) {
-      // Short
-      case "z":
-      case "zz":
-      case "zzz":
-        return "GMT" + formatTimezoneShort(timezoneOffset, ":");
-      // Long
-      case "zzzz":
+      case "Z":
+      case "ZZ":
+      case "ZZZ":
+        return formatters.x(date, "xxxx", localize, options);
+      case "ZZZZ":
+        return formatters.O(date, "OOOO", localize, options);
       default:
-        return "GMT" + formatTimezone(timezoneOffset, ":");
+        return formatters.X(date, "XXXXX", localize, options);
     }
   },
 
@@ -765,6 +774,44 @@ export const formatters: { [token: string]: Formatter } = {
     return addLeadingZeros(+date, token.length);
   },
 };
+
+function getTimezoneName(
+  date: Date,
+  locale: string | undefined,
+  timeZoneName: "short" | "long",
+): string | undefined {
+  if (
+    typeof Intl === "undefined" ||
+    typeof Intl.DateTimeFormat !== "function"
+  ) {
+    return;
+  }
+
+  const timeZone =
+    "timeZone" in date && typeof date.timeZone === "string"
+      ? date.timeZone
+      : undefined;
+
+  // An offset-only Date extension may represent a different zone from the host.
+  if (
+    !timeZone &&
+    date.getTimezoneOffset !== Date.prototype.getTimezoneOffset
+  ) {
+    return;
+  }
+
+  try {
+    return new Intl.DateTimeFormat(locale ?? "en-US", {
+      hour: "numeric",
+      timeZone,
+      timeZoneName,
+    })
+      .formatToParts?.(date)
+      .find((part) => part.type === "timeZoneName")?.value;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+  }
+}
 
 function formatTimezoneShort(offset: number, delimiter: string = ""): string {
   const sign = offset > 0 ? "-" : "+";

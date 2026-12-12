@@ -1,3 +1,4 @@
+import { UTCDate } from "@date-fns/utc";
 import { format } from "../../../../src/format/index.ts";
 import { isValid } from "../../../../src/isValid/index.ts";
 import { parse } from "../../../../src/parse/index.ts";
@@ -17,8 +18,9 @@ ${formatParseTokens
         return dates
           .map((date, dateIndex) => {
             const dateString = toDate(date).toISOString();
+            // Keep the snapshots independent of the runtime's time zone names.
             const formatResult = format(
-              date,
+              new UTCDate(dateString),
               token,
               Object.assign({ locale }, options),
             );
