@@ -17,14 +17,14 @@ const parseEraPatterns = {
 
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
-  abbreviated: /^م[1234]چ/i,
-  wide: /^(یەکەم|دووەم|سێیەم| چوارەم) (چارەگی)? quarter/i,
+  abbreviated: /^چ[1234]م/,
+  wide: /^چارەگی (یەکەم|دووەم|سێیەم|چوارەم)/,
 };
 const parseQuarterPatterns = {
   wide: [
     /چارەگی یەکەم/,
     /چارەگی دووەم/,
-    /چارەگی سيیەم/,
+    /چارەگی سێیەم/,
     /چارەگی چوارەم/,
   ] as const,
   any: [/1/i, /2/i, /3/i, /4/i] as const,
