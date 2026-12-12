@@ -16,6 +16,7 @@ export interface AddMonthsOptions<
  *
  * @description
  * Add the specified number of months to the given date.
+ * Returns `Invalid Date` if `amount` is `NaN` or is not a number.
  *
  * **You don't need date-fns\***:
  *
@@ -61,7 +62,8 @@ export function addMonths<
   options?: AddMonthsOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  if (isNaN(amount)) return constructFrom(options?.in || date, NaN);
+  if (typeof amount !== "number" || isNaN(amount))
+    return constructFrom(options?.in || date, NaN);
   if (!amount) {
     // If 0 months, no-op to avoid changing times in the hour before end of DST
     return _date;

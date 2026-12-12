@@ -11,7 +11,8 @@ export function tpyAddMonths<
   options?: AddMonthsOptions<ResultDate> | undefined,
 ): ResultDate {
   const [temporal, invalidDate] = toTpInstant(date, options);
-  if (!temporal || isNaN(amount)) return invalidDate;
+  if (!temporal || typeof amount !== "number" || isNaN(amount))
+    return invalidDate;
 
   const result = temporal.add({ months: amount });
 

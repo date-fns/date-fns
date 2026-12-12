@@ -16,6 +16,7 @@ export interface AddDaysOptions<
  *
  * @description
  * Add the specified number of days to the given date.
+ * Returns `Invalid Date` if `amount` is `NaN` or is not a number.
  *
  * **You don't need date-fns\***:
  *
@@ -59,7 +60,8 @@ export function addDays<
   options?: AddDaysOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  if (isNaN(amount)) return constructFrom(options?.in || date, NaN);
+  if (typeof amount !== "number" || isNaN(amount))
+    return constructFrom(options?.in || date, NaN);
 
   // If 0 days, no-op to avoid changing times in the hour before end of DST
   if (!amount) return _date;

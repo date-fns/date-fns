@@ -19,6 +19,7 @@ export interface AddBusinessDaysOptions<
  *
  * @description
  * Add the specified number of business days (mon - fri) to the given date, ignoring weekends.
+ * Returns `Invalid Date` if `amount` is `NaN` or is not a number.
  *
  * **You don't need date-fns\***:
  *
@@ -51,7 +52,8 @@ export function addBusinessDays<
   const _date = toDate(date, options?.in);
   const startedOnWeekend = isWeekend(_date, options);
 
-  if (isNaN(amount)) return constructFrom(options?.in, NaN);
+  if (typeof amount !== "number" || isNaN(amount))
+    return constructFrom(options?.in, NaN);
 
   const hours = _date.getHours();
   const sign = amount < 0 ? -1 : 1;
