@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(قبل الميلاد|بعد الميلاد)/g,
 };
 const parseEraPatterns = {
-  any: [/^ق/g, /^ب/g] as const,
+  any: [/^ق/, /^ب/] as const,
 };
 const matchQuarterPatterns = {
   narrow: /^[1234]/,

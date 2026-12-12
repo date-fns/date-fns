@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
 import { assertType } from "../_lib/test/index.ts";
+import { format } from "../format/index.ts";
+import { arEG } from "../locale/ar-EG/index.ts";
+import { ckb } from "../locale/ckb/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
 
@@ -31,6 +34,21 @@ describe("parse", () => {
   });
 
   describe("era", () => {
+    it.each([arEG, ckb])(
+      "consistently parses formatted $code eras",
+      (locale) => {
+        for (const year of [2025, -2024]) {
+          const date = new Date(year, 0 /* Jan */, 1);
+          for (const pattern of ["yyyy G", "yyyy GGGG", "yyyy GGGGG"]) {
+            const text = format(date, pattern, { locale });
+            const parseYear = () =>
+              parse(text, pattern, referenceDate, { locale }).getFullYear();
+            expect([parseYear(), parseYear()]).toEqual([year, year]);
+          }
+        }
+      },
+    );
+
     it("abbreviated", () => {
       const result = parse("10000 BC", "yyyyy G", referenceDate);
       expect(result).toEqual(new Date(-9999, 0 /* Jan */, 1));
