@@ -88,6 +88,8 @@ export function eachQuarterOfInterval<
   while (+date <= endTime) {
     dates.push(constructFrom(start, date));
     date = addQuarters(date, step);
+    // A skipped midnight in one quarter must not shift subsequent quarters.
+    date.setHours(0, 0, 0, 0);
   }
 
   return reversed ? dates.reverse() : dates;
