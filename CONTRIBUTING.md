@@ -89,19 +89,20 @@ pnpm vitest watch --browser
 
 ### REPL
 
-To test functions in a REPL, use `tsx`:
+To test functions in a REPL, use a Node.js version with TypeScript type stripping.
+Start the REPL from the repository root:
 
 ```sh
-pnpm tsx
+node --experimental-strip-types
 ```
 
-...and then require individual functions:
+Then import individual functions from the package sources:
 
 ```sh
-> const toDate = require('./src/toDate').default
+> const { toDate } = await import('./pkgs/core/src/toDate/index.ts')
 undefined
-> toDate(1392098430000).toString()
-'Tue Feb 11 2014 14:00:30 GMT+0800 (Singapore Standard Time)'
+> toDate(1392098430000).toISOString()
+'2014-02-11T06:00:30.000Z'
 >
 ```
 
