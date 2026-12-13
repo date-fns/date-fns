@@ -23,10 +23,15 @@ const parseEraPatterns = {
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
   abbreviated: /^T[1234]/i,
-  wide: /^trimestrul [1234]/i,
+  wide: /^(primul trimestru|al (doilea|treilea|patrulea) trimestru|trimestrul [1234])/i,
 };
 const parseQuarterPatterns = {
-  any: [/1/i, /2/i, /3/i, /4/i] as const,
+  any: [
+    /1|^primul trimestru/i,
+    /2|^al doilea trimestru/i,
+    /3|^al treilea trimestru/i,
+    /4|^al patrulea trimestru/i,
+  ] as const,
 };
 
 const matchMonthPatterns = {
