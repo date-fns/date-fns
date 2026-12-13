@@ -68,14 +68,13 @@ const parseMonthPatterns = {
 };
 
 const matchDayPatterns = {
-  narrow: /^(ش|ی|د|س|چ|پ|هە)/i,
-  short: /^(یە-شە|دوو-شە|سێ-شە|چو-شە|پێ-شە|هە|شە)/i,
-  abbreviated: /^(یەک-شەم|دوو-شەم|سێ-شەم|چوار-شەم|پێنخ-شەم|هەینی|شەمە)/i,
+  narrow: /^([یدسچپ]-ش|هە|ش)/i,
+  short: /^(یە-شە|دوو-شە|سێ-شە|چو-شە|پێ-شە|هەی|شە)/i,
+  abbreviated: /^(یەک-شەم|دوو-شەم|سێ-شەم|چوار-شەم|پێنج-شەم|هەینی|شەمە)/i,
   wide: /^(یەک شەمە|دوو شەمە|سێ شەمە|چوار شەمە|پێنج شەمە|هەینی|شەمە)/i,
 };
 const parseDayPatterns = {
-  narrow: [/^s/i, /^m/i, /^t/i, /^w/i, /^t/i, /^f/i, /^s/i] as const,
-  any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i] as const,
+  any: [/^ی/i, /^د/i, /^س/i, /^چ/i, /^پ/i, /^ه/i, /^ش/i] as const,
 };
 
 const matchDayPeriodPatterns = {
