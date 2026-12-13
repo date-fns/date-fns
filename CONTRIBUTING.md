@@ -89,7 +89,7 @@ pnpm vitest watch --browser
 
 ### REPL
 
-To test functions in a REPL, use a Node.js version with TypeScript type stripping.
+To test functions in a REPL, use Node.js 22.6.0 or greater (for `--experimental-strip-types`).
 Start the REPL from the repository root:
 
 ```sh
