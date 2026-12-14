@@ -68,7 +68,15 @@ const matchDayPatterns = {
 };
 const parseDayPatterns = {
   narrow: [/^s/i, /^m/i, /^t/i, /^w/i, /^t/i, /^f/i, /^s/i] as const,
-  any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i] as const,
+  any: [
+    /^ned/i,
+    /^pon/i,
+    /^uto/i,
+    /^sr/i,
+    /^[čc]et/i,
+    /^pet/i,
+    /^sub/i,
+  ] as const,
 };
 
 const matchDayPeriodPatterns = {
