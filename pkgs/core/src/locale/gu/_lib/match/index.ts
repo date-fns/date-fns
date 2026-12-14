@@ -73,8 +73,8 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|મ\.?|સ|બ|સાં|રા)/i,
-  any: /^(a|p|મ\.?|સ|બ|સાં|રા)/i,
+  narrow: /^(a|p|મ\.?|સવારે|બપોરે|સાંજે|રાત્રે|સાં|સ|બ|રા)/i,
+  any: /^(a|p|મ\.?|સવારે|બપોરે|સાંજે|રાત્રે|સાં|સ|બ|રા)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
@@ -82,9 +82,9 @@ const parseDayPeriodPatterns = {
     pm: /^p/i,
     midnight: /^મ\.?/i,
     noon: /^બ/i,
-    morning: /સ/i,
+    evening: /^સાં/i,
+    morning: /^સ/i,
     afternoon: /બ/i,
-    evening: /સાં/i,
     night: /રા/i,
   },
 };
