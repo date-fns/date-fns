@@ -24,9 +24,10 @@ export interface TZChange {
 
 /**
  * The function scans the time zone for changes in the given interval.
+ * Changes that cancel between daily probes can go undetected.
  *
  * @param timeZone - Time zone name (IANA or UTC offset)
- * @param interval - Time interval to scan for changes
+ * @param interval - Time interval, exclusive of start and inclusive of end
  *
  * @returns Array of time zone changes
  */
@@ -36,64 +37,37 @@ export function tzScan(
 ): TZChange[] {
   const changes: TZChange[] = [];
 
-  const monthDate = new Date(interval.start);
-  monthDate.setUTCSeconds(0, 0);
+  const start = +interval.start;
+  const end = +interval.end;
+  if (!(start < end)) return changes;
 
-  const endDate = new Date(interval.end);
-  endDate.setUTCSeconds(0, 0);
+  const probeOrigin = new Date(start);
+  probeOrigin.setUTCSeconds(0, 0);
+  let day = +probeOrigin;
+  let offset = tzOffset(timeZone, new Date(start));
 
-  const endMonthTime = +endDate;
-  let lastOffset = tzOffset(timeZone, monthDate);
-  while (+monthDate < endMonthTime) {
-    // Month forward
-    monthDate.setUTCMonth(monthDate.getUTCMonth() + 1);
-
-    // Find the month where the offset changes
-    const offset = tzOffset(timeZone, monthDate);
-    if (offset != lastOffset) {
-      // Rewind a month back to find the day where the offset changes
-      const dayDate = new Date(monthDate);
-      dayDate.setUTCMonth(dayDate.getUTCMonth() - 1);
-
-      const endDayTime = +monthDate;
-      lastOffset = tzOffset(timeZone, dayDate);
-      while (+dayDate < endDayTime) {
-        // Day forward
-        dayDate.setUTCDate(dayDate.getUTCDate() + 1);
-
-        // Find the day where the offset changes
-        const offset = tzOffset(timeZone, dayDate);
-        if (offset != lastOffset) {
-          // Rewind a day back to find the time where the offset changes
-          const hourDate = new Date(dayDate);
-          hourDate.setUTCDate(hourDate.getUTCDate() - 1);
-
-          const endHourTime = +dayDate;
-          lastOffset = tzOffset(timeZone, hourDate);
-          while (+hourDate < endHourTime) {
-            // Hour forward
-            hourDate.setUTCHours(hourDate.getUTCHours() + 1);
-
-            // Find the hour where the offset changes
-            const hourOffset = tzOffset(timeZone, hourDate);
-            if (hourOffset !== lastOffset) {
-              changes.push({
-                date: new Date(hourDate),
-                change: hourOffset - lastOffset,
-                offset: hourOffset,
-              });
-            }
-
-            lastOffset = hourOffset;
-          }
+  while (day < end) {
+    const next = Math.min(day + 86_400_000, end);
+    const nextOffset = tzOffset(timeZone, new Date(next));
+    if (nextOffset !== offset) {
+      let hour = day;
+      while (hour < next) {
+        hour = Math.min(hour + 3_600_000, next);
+        const date = new Date(hour);
+        const hourOffset =
+          hour === next ? nextOffset : tzOffset(timeZone, date);
+        if (hourOffset !== offset) {
+          changes.push({
+            date,
+            change: hourOffset - offset,
+            offset: hourOffset,
+          });
         }
-
-        lastOffset = offset;
+        offset = hourOffset;
       }
     }
-
-    lastOffset = offset;
+    day = next;
+    offset = nextOffset;
   }
-
   return changes;
 }

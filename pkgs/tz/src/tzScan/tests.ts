@@ -2,6 +2,36 @@ import { describe, expect, it } from "vitest";
 import { tzScan } from "./index.ts";
 
 describe("tzScan", () => {
+  it("detects two changes that cancel within a month", () => {
+    const changes = tzScan("America/Boa_Vista", {
+      start: new Date("2000-10-01T00:00Z"),
+      end: new Date("2000-10-20T00:00Z"),
+    });
+    expect(changes).toEqual([
+      { date: new Date("2000-10-08T04:00Z"), change: 60, offset: -180 },
+      { date: new Date("2000-10-15T03:00Z"), change: -60, offset: -240 },
+    ]);
+  });
+
+  it("does not include a change later in the month", () => {
+    const changes = tzScan("America/New_York", {
+      start: new Date("2024-03-01T00:00:00Z"),
+      end: new Date("2024-03-02T00:00:00Z"),
+    });
+    expect(changes).toEqual([]);
+  });
+
+  it("excludes changes at the start and includes changes at the end", () => {
+    const date = new Date("2024-03-10T07:00:00Z");
+    const start = new Date("2024-03-10T06:15:00Z");
+    const zone = "America/New_York";
+    expect(tzScan(zone, { start, end: new Date(+date - 1) })).toEqual([]);
+    expect(tzScan(zone, { start, end: date })).toEqual([
+      { date, change: 60, offset: -240 },
+    ]);
+    expect(tzScan(zone, { start: date, end: new Date(+date + 1) })).toEqual([]);
+  });
+
   it("searches for DST changes in the given period", () => {
     const changes = tzScan("America/New_York", {
       start: new Date("2020-01-01T00:00:00Z"),
