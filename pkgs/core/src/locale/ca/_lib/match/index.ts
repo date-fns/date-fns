@@ -114,7 +114,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|mn|md|(del|de la) (matí|tarda|vespre|nit))/i,
+  narrow: /^((a|p)m?|mn|md|(del|de la) (matí|tarda|vespre|nit))/i,
   abbreviated:
     /^([ap]\.?\s?m\.?|mitjanit|migdia|(del|de la) (matí|tarda|vespre|nit))/i,
   wide: /^(ante meridiem|post meridiem|mitjanit|migdia|(del|de la) (matí|tarda|vespre|nit))/i,
