@@ -62,7 +62,7 @@ const parseMonthPatterns = {
 
 const matchDayPatterns = {
   narrow: /^[dlmgvs]/i,
-  short: /^(do|lu|ma|me|gi|ve|sa)/i,
+  short: /^(dom?|lun?|mar?|mer?|gio?|ven?|sab?)/i,
   abbreviated: /^(dom|lun|mar|mer|gio|ven|sab)/i,
   wide: /^(domenica|luned[i|ì]|marted[i|ì]|mercoled[i|ì]|gioved[i|ì]|venerd[i|ì]|sabato)/i,
 };
