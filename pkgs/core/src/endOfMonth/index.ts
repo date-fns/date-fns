@@ -45,8 +45,18 @@ export function endOfMonth<
   options?: EndOfMonthOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
+  const year = _date.getFullYear();
   const month = _date.getMonth();
-  _date.setFullYear(_date.getFullYear(), month + 1, 0);
+  _date.setFullYear(year, month + 1, 0);
   _date.setHours(23, 59, 59, 999);
+  // If the last civil day (or 23:59:59.999 on it) was skipped by the zone
+  // (e.g. Pacific/Kanton 1994-12-31 or Asia/Singapore 1981-12-31 23:30->00:00),
+  // setting day 0 / 23:59:59.999 rolls into the next month; step back to the
+  // last instant before the 1st of the next month.
+  if (!isNaN(+_date) && _date.getMonth() !== month) {
+    _date.setFullYear(year, month + 1, 1);
+    _date.setHours(0, 0, 0, 0);
+    _date.setTime(+_date - 1);
+  }
   return _date;
 }

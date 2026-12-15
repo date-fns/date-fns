@@ -76,5 +76,29 @@ describe("endOfMonth", () => {
       expect(result).toBeInstanceOf(TZDate);
       assertType<assertType.Equal<TZDate, typeof result>>(true);
     });
+
+    it("stays inside the month when the last civil day or midnight was skipped", () => {
+      // Pacific/Kanton and Pacific/Kiritimati skipped 1994-12-31
+      expect(
+        endOfMonth(new TZDate(1994, 11, 8, 12, "Pacific/Kanton")).toISOString(),
+      ).toBe("1994-12-30T23:59:59.999-11:00");
+      expect(
+        endOfMonth(
+          new TZDate(1994, 11, 8, 12, "Pacific/Kiritimati"),
+        ).toISOString(),
+      ).toBe("1994-12-30T23:59:59.999-10:00");
+
+      // Asia/Singapore jumped 1981-12-31 23:30 (+07:30) -> 1982-01-01 00:00 (+08:00)
+      expect(
+        endOfMonth(
+          new TZDate(1981, 11, 15, 12, 0, "Asia/Singapore"),
+        ).toISOString(),
+      ).toBe("1981-12-31T23:29:59.999+07:30");
+      expect(
+        endOfMonth(
+          new TZDate(1981, 11, 15, 23, 45, "Asia/Singapore"),
+        ).toISOString(),
+      ).toBe("1981-12-31T23:29:59.999+07:30");
+    });
   });
 });
