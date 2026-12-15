@@ -20,3 +20,16 @@ describe("ar-TN locale", () => {
     },
   );
 });
+
+it.each(["QQQ", "qqq"])(
+  "rejects characters before the abbreviated quarter with %s",
+  (token) => {
+    const reference = new Date(2024, 0, 1);
+    for (const digit of ["1", "2", "3", "4"]) {
+      const result = parse(`xر${digit}`, `${token}'${digit}'`, reference, {
+        locale: arTN,
+      });
+      expect(result.getTime()).toBeNaN();
+    }
+  },
+);
