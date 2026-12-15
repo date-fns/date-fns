@@ -17,10 +17,15 @@ const parseEraPatterns = {
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
   abbreviated: /^چ[1234]/i,
-  wide: /^چارەك [1234]/i,
+  wide: /^(?:(?:بىرىنجى|ئىككىنجى|ئۈچىنجى|تۆتىنجى) چارەك|چارەك [1234])/i,
 };
 const parseQuarterPatterns = {
-  any: [/1/i, /2/i, /3/i, /4/i] as const,
+  any: [
+    /^(?:(?:چ|چارەك )?1|بىرىنجى)/i,
+    /^(?:(?:چ|چارەك )?2|ئىككىنجى)/i,
+    /^(?:(?:چ|چارەك )?3|ئۈچىنجى)/i,
+    /^(?:(?:چ|چارەك )?4|تۆتىنجى)/i,
+  ] as const,
 };
 
 const matchMonthPatterns = {
