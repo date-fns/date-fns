@@ -73,8 +73,8 @@ const parseDayPatterns = {
 
 const matchDayPeriodPatterns = {
   narrow:
-    /^(gaskaidja|gaskabeaivvi|(på) (iđđes|maŋŋel gaskabeaivvi|eahkes|ihkku)|[ap])/i,
-  any: /^([ap]\.?\s?m\.?|gaskaidja|gaskabeaivvi|(på) (iđđes|maŋŋel gaskabeaivvi|eahkes|ihkku))/i,
+    /^(gaskaidja|gaskabea(ivvi|ivi|vvi)|(?:på )?(iđđes|maŋŋel gaska(beaivvi|bea\.|\.)|eahkes|ihkku)|[ap])/i,
+  any: /^([ap]\.?\s?m\.?|gaskaidja|gaskabea(ivvi|ivi|vvi)|(?:på )?(iđđes|maŋŋel gaska(beaivvi|bea\.|\.)|eahkes|ihkku))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
@@ -83,7 +83,7 @@ const parseDayPeriodPatterns = {
     midnight: /^gaskai/i,
     noon: /^gaskab/i,
     morning: /iđđes/i,
-    afternoon: /maŋŋel gaskabeaivvi/i,
+    afternoon: /maŋŋel gaska/i,
     evening: /eahkes/i,
     night: /ihkku/i,
   },
