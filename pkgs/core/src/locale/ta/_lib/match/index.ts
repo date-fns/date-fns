@@ -78,7 +78,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(மு.ப|பி.ப|நள்|நண்|காலை|மதியம்|மாலை|இரவு)/i,
+  narrow: /^(மு.ப|பி.ப|நள்\.?|நண்\.?|காலை|கா\.|மதியம்|மதி\.|மாலை|மா\.|இரவு|இர\.)/i,
   any: /^(மு.ப|பி.ப|முற்பகல்|பிற்பகல்|நள்ளிரவு|நண்பகல்|காலை|மதியம்|மாலை|இரவு)/i,
 };
 const parseDayPeriodPatterns = {
@@ -87,10 +87,10 @@ const parseDayPeriodPatterns = {
     pm: /^பி/i,
     midnight: /^நள்/i,
     noon: /^நண்/i,
-    morning: /காலை/i,
-    afternoon: /மதியம்/i,
-    evening: /மாலை/i,
-    night: /இரவு/i,
+    morning: /(காலை|கா\.)/i,
+    afternoon: /(மதியம்|மதி\.)/i,
+    evening: /(மாலை|மா\.)/i,
+    night: /(இரவு|இர\.)/i,
   },
 };
 
