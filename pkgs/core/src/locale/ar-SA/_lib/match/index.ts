@@ -18,9 +18,15 @@ const parseEraPatterns = {
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
   abbreviated: /^ر[1234]/i,
-  wide: /^الربع [1234]/i,
+  wide: /^الربع (الأول|الثاني|الثالث|الرابع|[1234])/,
 };
 const parseQuarterPatterns = {
+  wide: [
+    /(?:الأول|1)$/,
+    /(?:الثاني|2)$/,
+    /(?:الثالث|3)$/,
+    /(?:الرابع|4)$/,
+  ] as const,
   any: [/1/i, /2/i, /3/i, /4/i] as const,
 };
 
