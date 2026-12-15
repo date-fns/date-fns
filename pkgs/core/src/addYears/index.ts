@@ -31,7 +31,7 @@ export interface AddYearsOptions<
  * @typeParam ResultDate - The result `Date` type.
  *
  * @param date - The date to be changed
- * @param amount - The amount of years to be added.
+ * @param amount - The amount of years to be added. The amount is converted to months, then truncated toward zero.
  * @param options - The options
  *
  * @returns The new date with the years added

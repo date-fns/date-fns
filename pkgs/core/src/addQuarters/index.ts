@@ -31,7 +31,7 @@ export interface AddQuartersOptions<
  * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
  *
  * @param date - The date to be changed
- * @param amount - The amount of quarters to be added.
+ * @param amount - The amount of quarters to be added. The amount is converted to months, then truncated toward zero.
  * @param options - An object with options
  *
  * @returns The new date with the quarters added

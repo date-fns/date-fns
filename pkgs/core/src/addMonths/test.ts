@@ -11,6 +11,40 @@ describe("addMonths", () => {
     expect(result).toEqual(new Date(2015, 1 /* Feb */, 1));
   });
 
+  it("truncates fractional amounts before adding months", () => {
+    const date = new Date(2014, 8 /* Sep */, 15, 12);
+
+    expect(addMonths(date, 1.5)).toEqual(new Date(2014, 9 /* Oct */, 15, 12));
+    expect(addMonths(date, -1.5)).toEqual(new Date(2014, 7 /* Aug */, 15, 12));
+    expect(addMonths(date, -0.5)).toEqual(date);
+  });
+
+  it("keeps a DST fold instant when the amount truncates to zero", () => {
+    // 06:30Z is the second 01:30 on the New York fall-back day
+    const newYork = new TZDate(
+      Date.parse("2024-11-03T06:30:00Z"),
+      "America/New_York",
+    );
+    expect(addMonths(newYork, 0.5).toISOString()).toBe(
+      "2024-11-03T01:30:00.000-05:00",
+    );
+    expect(addMonths(newYork, -0.5).toISOString()).toBe(
+      "2024-11-03T01:30:00.000-05:00",
+    );
+
+    // Lord Howe falls back by 30 minutes, so 15:15Z is the second 01:45
+    const lordHowe = new TZDate(
+      Date.parse("2024-04-06T15:15:00Z"),
+      "Australia/Lord_Howe",
+    );
+    expect(addMonths(lordHowe, 0.5).toISOString()).toBe(
+      "2024-04-07T01:45:00.000+10:30",
+    );
+    expect(addMonths(lordHowe, -0.5).toISOString()).toBe(
+      "2024-04-07T01:45:00.000+10:30",
+    );
+  });
+
   it("accepts a timestamp", () => {
     const result = addMonths(new Date(2014, 8 /* Sep */, 1).getTime(), 12);
     expect(result).toEqual(new Date(2015, 8 /* Sep */, 1));
@@ -140,11 +174,12 @@ describe("addMonths", () => {
   );
 
   dstOnly(
-    `doesn't mutate if zero increment is used: ${tzName || "(unknown)"}`,
+    `preserves the instant when the increment truncates to zero: ${tzName || "(unknown)"}`,
     () => {
       const date = new Date(dstTransitions.end!);
-      const result = addMonths(date, 0);
-      expect(result).toEqual(date);
+      expect(addMonths(date, 0)).toEqual(date);
+      expect(addMonths(date, 0.5)).toEqual(date);
+      expect(addMonths(date, -0.5)).toEqual(date);
     },
   );
 

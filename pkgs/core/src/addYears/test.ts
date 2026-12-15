@@ -10,6 +10,13 @@ describe("addYears", () => {
     expect(result).toEqual(new Date(2019, 8 /* Sep */, 1));
   });
 
+  it("truncates fractional months after converting years", () => {
+    const date = new Date(2014, 8 /* Sep */, 15, 12);
+
+    expect(addYears(date, 0.125)).toEqual(new Date(2014, 9 /* Oct */, 15, 12));
+    expect(addYears(date, -0.125)).toEqual(new Date(2014, 7 /* Aug */, 15, 12));
+  });
+
   it("accepts a timestamp", () => {
     const result = addYears(new Date(2014, 8 /* Sep */, 1).getTime(), 12);
     expect(result).toEqual(new Date(2026, 8 /* Sep */, 1));
