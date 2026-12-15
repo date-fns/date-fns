@@ -5,6 +5,20 @@ import { buildMatchPatternFn } from "../../../_lib/buildMatchPatternFn/index.ts"
 
 const matchOrdinalNumberPattern = /^(\d+)/i;
 const parseOrdinalNumberPattern = /\d+/i;
+const romanQuarterPattern = /^(IV|III|II|I)/i;
+const romanQuarters = ["I", "II", "III", "IV"];
+
+const matchNumericOrdinal = buildMatchPatternFn({
+  matchPattern: matchOrdinalNumberPattern,
+  parsePattern: parseOrdinalNumberPattern,
+  valueCallback: (value) => parseInt(value, 10),
+});
+
+const matchRomanQuarterOrdinal = buildMatchPatternFn({
+  matchPattern: romanQuarterPattern,
+  parsePattern: romanQuarterPattern,
+  valueCallback: (value) => romanQuarters.indexOf(value.toUpperCase()) + 1,
+});
 
 const matchEraPatterns = {
   narrow: /^(tcn|scn)/i,
@@ -118,11 +132,10 @@ const parseDayPeriodPatterns = {
 };
 
 export const match: Match = {
-  ordinalNumber: buildMatchPatternFn({
-    matchPattern: matchOrdinalNumberPattern,
-    parsePattern: parseOrdinalNumberPattern,
-    valueCallback: (value) => parseInt(value, 10),
-  }),
+  ordinalNumber: (string, options) =>
+    (options?.unit === "quarter"
+      ? matchRomanQuarterOrdinal(string, options)
+      : null) ?? matchNumericOrdinal(string, options),
 
   era: buildMatchFn({
     matchPatterns: matchEraPatterns,
