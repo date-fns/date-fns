@@ -66,18 +66,18 @@ const parseMonthPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^(претп|попл|полноќ|утро|пладне|вечер|ноќ)/i,
+  any: /^(претп(?:ладне)?|попл(?:адне)?|полноќ|(?:на)?(?:утро|пладне|вечер)|ноќе?)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /претпладне/i,
-    pm: /попладне/i,
+    am: /^претп/i,
+    pm: /^попл/i,
     midnight: /полноќ/i,
-    noon: /напладне/i,
-    morning: /наутро/i,
+    noon: /^(?:на)?пладне/i,
+    morning: /^(?:на)?утро/i,
     afternoon: /попладне/i,
-    evening: /навечер/i,
-    night: /ноќе/i,
+    evening: /^(?:на)?вечер/i,
+    night: /^ноќ/i,
   },
 };
 
