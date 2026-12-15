@@ -499,7 +499,11 @@ function adjustToSystemTZ(date, constructorArgs) {
     : expectedInternalTime + secondsOffset * 1000;
   const drift = expectedTime - +date.internal;
 
-  if (drift && Math.abs(drift) < 30 * 60 * 1000) {
+  if (
+    drift &&
+    Math.abs(drift) < 30 * 60 * 1000 &&
+    (drift > 0 || targetInternalTime(date, +date + drift) === expectedTime)
+  ) {
     Date.prototype.setTime.call(date, +date + drift);
     syncToInternal(date);
   }
