@@ -21,6 +21,32 @@ describe("addDays", () => {
     expect(addDays(first, -0.5)).toEqual(first);
   });
 
+  it("keeps a DST fold instant when the amount truncates to zero", () => {
+    // 06:30Z is the second 01:30 on the New York fall-back day
+    const newYork = new TZDate(
+      Date.parse("2024-11-03T06:30:00Z"),
+      "America/New_York",
+    );
+    expect(addDays(newYork, 0.5).toISOString()).toBe(
+      "2024-11-03T01:30:00.000-05:00",
+    );
+    expect(addDays(newYork, -0.5).toISOString()).toBe(
+      "2024-11-03T01:30:00.000-05:00",
+    );
+
+    // Lord Howe falls back by 30 minutes, so 15:15Z is the second 01:45
+    const lordHowe = new TZDate(
+      Date.parse("2024-04-06T15:15:00Z"),
+      "Australia/Lord_Howe",
+    );
+    expect(addDays(lordHowe, 0.5).toISOString()).toBe(
+      "2024-04-07T01:45:00.000+10:30",
+    );
+    expect(addDays(lordHowe, -0.5).toISOString()).toBe(
+      "2024-04-07T01:45:00.000+10:30",
+    );
+  });
+
   it("accepts a timestamp", () => {
     const result = addDays(new Date(2014, 8 /* Sep */, 1).getTime(), 10);
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 11));
