@@ -35,7 +35,7 @@ const parseMonthPatterns = {
     /^f/i,
     /^ma[r?]|MÇ/i,
     /^ab/i,
-    /^ma[i?]/i,
+    /^ma(?:i|$)/i,
     /^ju[n?]|JN/i,
     /^ju[l?]|JL/i,
     /^ag/i,
