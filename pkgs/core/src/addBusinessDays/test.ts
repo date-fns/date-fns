@@ -127,6 +127,24 @@ describe("addBusinessDays", () => {
       expect(result).toBeInstanceOf(TZDate);
       assertType<assertType.Equal<TZDate, typeof result>>(true);
     });
+
+    it("does not loop forever when stepping backwards across a skipped calendar day", () => {
+      // Pacific/Apia skipped Friday 2011-12-30
+      expect(
+        addBusinessDays(
+          new TZDate(2012, 0, 2, 0, 0, "Pacific/Apia"),
+          -2,
+        ).toISOString(),
+      ).toBe("2011-12-28T00:00:00.000-10:00");
+
+      // Pacific/Kwajalein skipped Saturday 1993-08-21
+      expect(
+        addBusinessDays(
+          new TZDate(745936351419, "Pacific/Kwajalein"),
+          -2,
+        ).toISOString(),
+      ).toBe("1993-08-19T00:32:31.419-12:00");
+    });
   });
 
   const dstTransitions = getDstTransitions(2017);

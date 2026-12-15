@@ -64,7 +64,20 @@ export function addBusinessDays<
 
   // Loops over remaining days
   while (restDays > 0) {
-    _date.setDate(_date.getDate() + sign);
+    const prevTime = +_date;
+    let delta = sign;
+    _date.setDate(_date.getDate() + delta);
+    // If a skipped calendar day (e.g. Pacific/Apia 2011-12-30) normalizes back
+    // onto the same instant when stepping backwards, step past it.
+    while (
+      !isNaN(+_date) &&
+      (sign < 0 ? +_date >= prevTime : +_date <= prevTime)
+    ) {
+      delta += sign;
+      _date.setTime(prevTime);
+      _date.setDate(_date.getDate() + delta);
+    }
+    if (isNaN(+_date)) break;
     if (!isWeekend(_date, options)) restDays -= 1;
   }
 
