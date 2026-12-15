@@ -256,5 +256,41 @@ describe("eachDayOfInterval", () => {
       expect(result[0]).toBeInstanceOf(TZDate);
       assertType<assertType.Equal<TZDate[], typeof result>>(true);
     });
+
+    it("does not loop forever across short midnight gaps or sub-minute LMT offsets", () => {
+      // Asia/Kathmandu jumped 1986-01-01 00:00 (+05:30) -> 00:15 (+05:45)
+      expect(
+        eachDayOfInterval({
+          start: new TZDate(1985, 11, 30, "Asia/Kathmandu"),
+          end: new TZDate(1986, 0, 2, "Asia/Kathmandu"),
+        }).map((d) => d.toISOString()),
+      ).toEqual([
+        "1985-12-30T00:00:00.000+05:30",
+        "1985-12-31T00:00:00.000+05:30",
+        "1986-01-01T00:15:00.000+05:45",
+        "1986-01-02T00:00:00.000+05:45",
+      ]);
+
+      // Asia/Kolkata had a sub-minute LMT offset (+05:53:20) before 1906;
+      // TZDate's minute-precision setHours(0) still drifts by 10 s, so assert
+      // termination and length here rather than exact timestamps.
+      const kolkata = eachDayOfInterval({
+        start: new TZDate(1905, 11, 28, "Asia/Kolkata"),
+        end: new TZDate(1905, 11, 30, "Asia/Kolkata"),
+      });
+      expect(kolkata).toHaveLength(3);
+
+      // Pacific/Apia skipped 2011-12-30; must not duplicate 2011-12-31
+      expect(
+        eachDayOfInterval({
+          start: new TZDate(2011, 11, 29, "Pacific/Apia"),
+          end: new TZDate(2012, 0, 1, "Pacific/Apia"),
+        }).map((d) => d.toISOString()),
+      ).toEqual([
+        "2011-12-29T00:00:00.000-10:00",
+        "2011-12-31T00:00:00.000+14:00",
+        "2012-01-01T00:00:00.000+14:00",
+      ]);
+    });
   });
 });

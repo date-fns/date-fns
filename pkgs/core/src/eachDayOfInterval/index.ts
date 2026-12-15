@@ -75,9 +75,12 @@ export function eachDayOfInterval<
   let reversed = +start > +end;
   const endTime = reversed ? +start : +end;
   const date = reversed ? end : start;
+  const startYear = date.getFullYear();
+  const startMonth = date.getMonth();
+  const startDate = date.getDate();
   date.setHours(0, 0, 0, 0);
 
-  let step = options?.step ?? 1;
+  let step = Math.trunc(options?.step ?? 1);
   if (!step) return [];
   if (step < 0) {
     step = -step;
@@ -86,9 +89,11 @@ export function eachDayOfInterval<
 
   const dates: EachDayOfIntervalResult<IntervalType, Options> = [];
 
-  while (+date <= endTime) {
-    dates.push(constructFrom(start, date));
-    date.setDate(date.getDate() + step);
+  for (let offset = 0; +date <= endTime; offset += step) {
+    if (!dates.length || +dates[dates.length - 1] !== +date) {
+      dates.push(constructFrom(start, date));
+    }
+    date.setFullYear(startYear, startMonth, startDate + offset + step);
     date.setHours(0, 0, 0, 0);
   }
 

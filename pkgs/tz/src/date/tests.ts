@@ -2354,6 +2354,13 @@ describe("TZDate", () => {
             });
           });
         });
+
+        it("resolves sub-30-minute forward gaps forward (Asia/Kathmandu 1986-01-01)", () => {
+          // Asia/Kathmandu jumped 1986-01-01 00:00 (+05:30) -> 00:15 (+05:45)
+          const date = new TZDate(1986, 0, 1, 0, 0, "Asia/Kathmandu");
+          expect(date.toISOString()).toBe("1986-01-01T00:15:00.000+05:45");
+          expect(utcStr(date)).toBe("1985-12-31T18:30:00.000Z");
+        });
       });
     });
   });
