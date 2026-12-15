@@ -172,5 +172,21 @@ describe("differenceInBusinessDays", () => {
       const result = differenceInBusinessDays(new Date(NaN), new Date(NaN));
       expect(isNaN(result)).toBe(true);
     });
+
+    it("does not loop forever across midnight-crossing DST gaps or skipped days", () => {
+      // Asia/Pyongyang jumped 2018-05-04 23:30 -> 2018-05-05 00:00
+      expect(
+        differenceInBusinessDays(
+          new TZDate(1525369771867, "Asia/Pyongyang"),
+          new TZDate(1525188599999, "Asia/Pyongyang"),
+        ),
+      ).toBe(3);
+
+      // Pacific/Kiritimati skipped Saturday 1994-12-31
+      const dec30 = new TZDate(1994, 11, 30, 12, "Pacific/Kiritimati");
+      const jan02 = new TZDate(1995, 0, 2, 12, "Pacific/Kiritimati");
+      expect(differenceInBusinessDays(jan02, dec30)).toBe(1);
+      expect(differenceInBusinessDays(dec30, jan02)).toBe(-1);
+    });
   });
 });
