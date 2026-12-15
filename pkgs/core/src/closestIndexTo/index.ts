@@ -42,19 +42,23 @@ export function closestIndexTo(
 
   if (isNaN(timeToCompare)) return NaN;
 
+  const target = BigInt(timeToCompare);
   let result: number | undefined;
-  let minDistance: number;
+  let minDistance: bigint | undefined;
   dates.forEach((date, index) => {
-    const date_ = toDate(date);
+    const time = +toDate(date);
 
-    if (isNaN(+date_)) {
+    if (isNaN(time)) {
       result = NaN;
-      minDistance = NaN;
+      minDistance = undefined;
       return;
     }
 
-    const distance = Math.abs(timeToCompare - +date_);
-    if (result == null || distance < minDistance) {
+    if (typeof result === "number" && isNaN(result)) return;
+
+    const diff = target - BigInt(time);
+    const distance = diff < 0n ? -diff : diff;
+    if (result == null || distance < minDistance!) {
       result = index;
       minDistance = distance;
     }

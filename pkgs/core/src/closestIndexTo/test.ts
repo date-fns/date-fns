@@ -54,4 +54,12 @@ describe("closestIndexTo", () => {
     ]);
     expect(result != null && isNaN(result)).toBe(true);
   });
+
+  it("keeps 1 ms precision across opposite Date limits", () => {
+    const result = closestIndexTo(new Date(-8639999999999841), [
+      new Date(8640000000000000),
+      new Date(8639999999999999),
+    ]);
+    expect(result).toBe(1);
+  });
 });
