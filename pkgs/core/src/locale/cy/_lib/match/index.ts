@@ -26,24 +26,24 @@ const parseQuarterPatterns = {
 };
 
 const matchMonthPatterns = {
-  narrow: /^(i|ch|m|e|g|a|h|t|rh)/i,
+  narrow: /^(i|ch|ma|e|mi|me|g|a|md|m|h|t|rh)/i,
   abbreviated: /^(ion|chwe|maw|ebr|mai|meh|gor|aws|med|hyd|tach|rhag)/i,
   wide: /^(ionawr|chwefror|mawrth|ebrill|mai|mehefin|gorffennaf|awst|medi|hydref|tachwedd|rhagfyr)/i,
 };
 const parseMonthPatterns = {
   narrow: [
-    /^i/i,
-    /^ch/i,
-    /^m/i,
-    /^e/i,
-    /^m/i,
-    /^m/i,
-    /^g/i,
-    /^a/i,
-    /^m/i,
-    /^h/i,
-    /^t/i,
-    /^rh/i,
+    /^i$/i,
+    /^ch$/i,
+    /^m(?:a)?$/i,
+    /^e$/i,
+    /^mi$/i,
+    /^me$/i,
+    /^g$/i,
+    /^a$/i,
+    /^md$/i,
+    /^h$/i,
+    /^t$/i,
+    /^rh$/i,
   ] as const,
   any: [
     /^io/i,
