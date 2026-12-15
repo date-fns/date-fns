@@ -45,7 +45,7 @@ const parseMonthPatterns = {
     /^с/i,
     /^о/i,
     /^н/i,
-    /^я/i,
+    /^д/i,
   ] as const,
   any: [
     /^я/i,
