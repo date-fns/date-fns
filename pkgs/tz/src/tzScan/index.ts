@@ -23,7 +23,8 @@ export interface TZChange {
 }
 
 /**
- * The function scans the time zone for changes in the given interval.
+ * The function scans daily for time zone changes and locates each detected
+ * change to the millisecond.
  * Changes that cancel between daily probes can go undetected.
  *
  * @param timeZone - Time zone name (IANA or UTC offset)
@@ -41,33 +42,28 @@ export function tzScan(
   const end = +interval.end;
   if (!(start < end)) return changes;
 
-  const probeOrigin = new Date(start);
-  probeOrigin.setUTCSeconds(0, 0);
-  let day = +probeOrigin;
-  let offset = tzOffset(timeZone, new Date(start));
+  let previousProbe = new Date(start).setUTCSeconds(0, 0);
+  let offset = tzOffset(timeZone, interval.start);
 
-  while (day < end) {
-    const next = Math.min(day + 86_400_000, end);
-    const nextOffset = tzOffset(timeZone, new Date(next));
-    if (nextOffset !== offset) {
-      let hour = day;
-      while (hour < next) {
-        hour = Math.min(hour + 3_600_000, next);
-        const date = new Date(hour);
-        const hourOffset =
-          hour === next ? nextOffset : tzOffset(timeZone, date);
-        if (hourOffset !== offset) {
-          changes.push({
-            date,
-            change: hourOffset - offset,
-            offset: hourOffset,
-          });
-        }
-        offset = hourOffset;
+  while (previousProbe < end) {
+    const probe = Math.min(previousProbe + 86_400_000, end);
+    const probeOffset = tzOffset(timeZone, new Date(probe));
+    if (probeOffset !== offset) {
+      let low = Math.max(previousProbe, start);
+      let high = probe;
+      while (high - low > 1) {
+        const mid = low + Math.floor((high - low) / 2);
+        if (tzOffset(timeZone, new Date(mid)) === offset) low = mid;
+        else high = mid;
       }
+      changes.push({
+        date: new Date(high),
+        change: probeOffset - offset,
+        offset: probeOffset,
+      });
     }
-    day = next;
-    offset = nextOffset;
+    previousProbe = probe;
+    offset = probeOffset;
   }
   return changes;
 }
