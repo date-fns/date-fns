@@ -19,6 +19,22 @@ describe("add", () => {
     expect(result).toEqual(new Date(2017, 5 /* June */, 15, 15, 29, 20));
   });
 
+  it("combines years and months before clamping a leap day", () => {
+    const result = add(new Date(2024, 1 /* Feb */, 29), {
+      years: 1,
+      months: 1,
+    });
+    expect(result).toEqual(new Date(2025, 2 /* Mar */, 29));
+  });
+
+  it("adds days after clamping to the end of the month", () => {
+    const result = add(new Date(2023, 0 /* Jan */, 30), {
+      months: 1,
+      days: 1,
+    });
+    expect(result).toEqual(new Date(2023, 2 /* Mar */, 1));
+  });
+
   it("supports an undefined value in the duration object", () => {
     const result = add(new Date(2014, 8 /* Sep */, 1, 10, 19, 50), {
       years: undefined,
