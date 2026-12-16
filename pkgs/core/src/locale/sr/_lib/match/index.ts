@@ -16,7 +16,7 @@ const parseEraPatterns = {
 };
 
 const matchQuarterPatterns = {
-  narrow: /^[1234]/i,
+  narrow: /^[1234]\.?/i,
   abbreviated: /^[1234]\.\s?кв\.?/i,
   wide: /^[1234]\. квартал/i,
 };
