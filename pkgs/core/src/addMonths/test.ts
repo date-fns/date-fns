@@ -28,6 +28,25 @@ describe("addMonths", () => {
     expect(result).toEqual(new Date(2015, 1 /* Feb */, 28));
   });
 
+  it("uses the supplied day after clamping to a shorter month", () => {
+    const start = new Date(2024, 0 /* Jan */, 31, 12, 30);
+    const february = addMonths(start, 1);
+    expect(february).toEqual(new Date(2024, 1 /* Feb */, 29, 12, 30));
+    expect(addMonths(february, 1)).toEqual(
+      new Date(2024, 2 /* Mar */, 29, 12, 30),
+    );
+    expect(addMonths(start, 2)).toEqual(
+      new Date(2024, 2 /* Mar */, 31, 12, 30),
+    );
+  });
+
+  it("clamps a negative offset into a non-leap February", () => {
+    const march = new Date(2023, 2 /* Mar */, 31, 12, 30);
+    expect(addMonths(march, -1)).toEqual(
+      new Date(2023, 1 /* Feb */, 28, 12, 30),
+    );
+  });
+
   it("handles dates before 100 AD", () => {
     const initialDate = new Date(0);
     initialDate.setFullYear(0, 0 /* Jan */, 31);
