@@ -1,9 +1,32 @@
-import { eachDayOfInterval, eachHourOfInterval, parse } from "date-fns";
-import { describe, expect, it } from "vitest";
+import { eachDayOfInterval, eachHourOfInterval, format, parse } from "date-fns";
+import { describe, expect, it, vi } from "vitest";
 import { TZDate } from "./date/index.js";
 import { tz } from "./tz/index.ts";
 
 describe("date-fns integration", () => {
+  it(
+    "formats dates after the global Date constructor is replaced",
+    { concurrent: false },
+    () => {
+      class MockDate extends Date {
+        override setTime(time: number) {
+          expect(this).toBeInstanceOf(MockDate);
+          return super.setTime(time);
+        }
+      }
+      vi.stubGlobal("Date", MockDate);
+      try {
+        expect(
+          format("2020-01-01T15:30:00+02:00", "H.mm", {
+            in: tz("Europe/Helsinki"),
+          }),
+        ).toBe("15.30");
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    },
+  );
+
   describe("DST transitions", () => {
     it("skips the DST transitions", () => {
       // This test hours crafted to test the DST transitions.

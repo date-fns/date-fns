@@ -2048,6 +2048,15 @@ describe("TZDate", () => {
   });
 
   describe('[Symbol.for("constructDateFrom")]', () => {
+    it("preserves the timestamp of a Date with an overridden valueOf", () => {
+      const input = new Date("2020-01-01T00:00:00.000Z");
+      input.valueOf = () => 0;
+      const date = new TZDate(defaultDateStr, "Asia/Singapore");
+      expect(date[constructFromSymbol](input).toISOString()).toBe(
+        "2020-01-01T08:00:00.000+08:00",
+      );
+    });
+
     it("constructs a new date from value and the instance time zone", () => {
       const dateStr = "2020-01-01T00:00:00.000Z";
       const beforeGMTDateStr = "1880-01-01T00:00:00.000Z";

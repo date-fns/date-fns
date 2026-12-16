@@ -1,5 +1,7 @@
 import { tzOffset } from "../tzOffset/index.ts";
 
+const NativeDate = Date;
+
 // TZDate stores time in two `Date` objects because native `Date` can only
 // expose local fields in the system time zone.
 //
@@ -25,7 +27,7 @@ import { tzOffset } from "../tzOffset/index.ts";
 // The public TZDate value is the combination of both: external is the instant,
 // internal is the wall-clock view of that instant in `this.timeZone`.
 
-export class TZDateMini extends Date {
+export class TZDateMini extends NativeDate {
   //#region static
 
   constructor(...args) {
@@ -97,9 +99,9 @@ export class TZDateMini extends Date {
 
   //#region time
 
-  setTime(_time) {
-    // Use the native `setTime` to the external date time.
-    Date.prototype.setTime.apply(this, arguments);
+  setTime(time) {
+    // Set the external timestamp using the superclass.
+    super.setTime(time);
 
     // Then apply it to the internal date adjusting to the timezone offset.
     syncToInternal(this);
@@ -112,7 +114,7 @@ export class TZDateMini extends Date {
   //#region date-fns integration
 
   [Symbol.for("constructDateFrom")](date) {
-    return new TZDateMini(+new Date(date), this.timeZone);
+    return new TZDateMini(+new NativeDate(date), this.timeZone);
   }
 
   //#endregion
