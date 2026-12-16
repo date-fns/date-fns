@@ -18,7 +18,7 @@ const parseEraPatterns = {
 
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
-  abbreviated: /^[1234](-?[ыі]?)? кв.?/i,
+  abbreviated: /^[1234](-?[ыі]?)? кв\.?/i,
   wide: /^[1234](-?[ыі]?)? квартал/i,
 };
 const parseQuarterPatterns = {
@@ -65,7 +65,7 @@ const parseMonthPatterns = {
 const matchDayPatterns = {
   narrow: /^[нпасч]/i,
   short: /^(нд|ня|пн|па|аў|ат|ср|се|чц|ча|пт|пя|сб|су)\.?/i,
-  abbreviated: /^(нядз?|ндз|пнд|пан|аўт|срд|сер|чцьв|чаць|птн|пят|суб).?/i,
+  abbreviated: /^(нядз?|ндз|пнд|пан|аўт|срд|сер|чцьв|чаць|птн|пят|суб)\.?/i,
   wide: /^(нядзел[яі]|панядзел(ак|ка)|аўтор(ак|ка)|серад[аы]|чацьв(ер|ярга)|пятніц[аы]|субот[аы])/i,
 };
 const parseDayPatterns = {
