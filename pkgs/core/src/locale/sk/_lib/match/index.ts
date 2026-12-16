@@ -87,7 +87,7 @@ const parseDayPeriodPatterns = {
     morning: /^r[áa]no/i,
     afternoon: /^pop/i,
     evening: /^ve[čc]/i,
-    night: /^(noc|v n\.)/i,
+    night: /^(noc|v n)/i,
   },
 };
 

@@ -19,4 +19,14 @@ describe("sk locale", () => {
   it("still accepts the shorter afternoon abbreviation", () => {
     expect(parse("2 pop.", "h B", date, { locale: sk })).toEqual(date);
   });
+
+  it.each(["abbreviated", "wide"] as const)(
+    "matches the %s night period",
+    (width) => {
+      expect(sk.match.dayPeriod("v noci", { width })).toEqual({
+        value: "night",
+        rest: "",
+      });
+    },
+  );
 });
