@@ -9,10 +9,10 @@ const dateFormats = {
 };
 
 const timeFormats = {
-  full: "h:mm:ss a zzzz",
-  long: "h:mm:ss a z",
-  medium: "h:mm:ss a",
-  short: "h:mm a",
+  full: "h:mm:ss aaaa zzzz",
+  long: "h:mm:ss aaaa z",
+  medium: "h:mm:ss aaaa",
+  short: "h:mm aaaa",
 };
 
 const dateTimeFormats = {
