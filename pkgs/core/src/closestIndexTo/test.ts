@@ -56,10 +56,34 @@ describe("closestIndexTo", () => {
   });
 
   it("keeps 1 ms precision across opposite Date limits", () => {
-    const result = closestIndexTo(new Date(-8639999999999841), [
-      new Date(8640000000000000),
-      new Date(8639999999999999),
-    ]);
-    expect(result).toBe(1);
+    expect(
+      closestIndexTo(new Date(-8639999999999841), [
+        new Date(8640000000000000),
+        new Date(8639999999999999),
+      ]),
+    ).toBe(1);
+
+    expect(
+      closestIndexTo(new Date(8639999999999841), [
+        new Date(-8640000000000000),
+        new Date(-8639999999999999),
+      ]),
+    ).toBe(1);
+
+    // 2^53 + 1 and 2^53 both round to 2^53 as IEEE-754 numbers.
+    expect(
+      closestIndexTo(new Date(-4503599627370496), [
+        new Date(4503599627370497),
+        new Date(4503599627370496),
+      ]),
+    ).toBe(1);
+
+    // Exact ties beyond MAX_SAFE_INTEGER still keep the first candidate.
+    expect(
+      closestIndexTo(new Date(-8639999999999841), [
+        new Date(8639999999999999),
+        new Date(8639999999999999),
+      ]),
+    ).toBe(0);
   });
 });
