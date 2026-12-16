@@ -75,7 +75,7 @@ const matchDayPeriodPatterns = {
   narrow:
     /^(am|pm|(o )?poln\.?|(nap\.?|pol\.?)|r[áa]no|pop\.?|ve[čc]\.?|(v n\.?|noc))/i,
   abbreviated:
-    /^(am|pm|(o )?poln\.?|(napol\.?|pol\.?)|r[áa]no|pop\.?|ve[čc]er|(v )?noci?)/i,
+    /^(am|pm|(o )?poln\.?|(napol\.?|pol\.?)|r[áa]no|pop(ol)?\.?|ve[čc]er|(v )?noci?)/i,
   any: /^(am|pm|(o )?polnoci?|(na)?poludnie|r[áa]no|popoludn(ie|í|i)|ve[čc]er|(v )?noci?)/i,
 };
 const parseDayPeriodPatterns = {
@@ -87,7 +87,7 @@ const parseDayPeriodPatterns = {
     morning: /^r[áa]no/i,
     afternoon: /^pop/i,
     evening: /^ve[čc]/i,
-    night: /^(noc|v n\.)/i,
+    night: /^(noc|v n)/i,
   },
 };
 
