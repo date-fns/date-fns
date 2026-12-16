@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(ಕ್ರಿಸ್ತ ಪೂರ್ವ|ಕ್ರಿಸ್ತ ಶಕ|ಪ್ರಸಕ್ತ ಶಕ)/i,
 };
 const parseEraPatterns = {
-  any: [/^ಪೂ/i, /^(ಶ|ಪ್ರ)/i] as const,
+  any: [/ಪೂ/i, /ಶ/i] as const,
 };
 
 const matchQuarterPatterns = {
