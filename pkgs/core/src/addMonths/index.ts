@@ -79,6 +79,25 @@ export function addMonths<
   const endOfDesiredMonth = constructFrom(options?.in || date, _date.getTime());
   endOfDesiredMonth.setMonth(_date.getMonth() + amount + 1, 0);
   const daysInMonth = endOfDesiredMonth.getDate();
+
+  // If the last local day was skipped, the end probe can land on day 1
+  // of the following month. Calculate the calendar boundary in UTC, then
+  // set the resulting date in the original time zone.
+  if (daysInMonth === 1) {
+    const calendarMonthEnd = new Date(0);
+    calendarMonthEnd.setUTCFullYear(
+      _date.getFullYear(),
+      _date.getMonth() + amount + 1,
+      0,
+    );
+    _date.setFullYear(
+      calendarMonthEnd.getUTCFullYear(),
+      calendarMonthEnd.getUTCMonth(),
+      Math.min(dayOfMonth, calendarMonthEnd.getUTCDate()),
+    );
+    return _date;
+  }
+
   if (dayOfMonth >= daysInMonth) {
     // If we're already at the end of the month, then this is the correct date
     // and we're done.

@@ -28,6 +28,19 @@ describe("addMonths", () => {
     expect(result).toEqual(new Date(2015, 1 /* Feb */, 28));
   });
 
+  it.each(["Pacific/Kiritimati", "Pacific/Kanton"])(
+    "keeps the target month when its last day was skipped in %s",
+    (timeZone) => {
+      const november = new TZDate(1994, 10, 15, 12, timeZone);
+      const december = new TZDate(1994, 11, 15, 12, timeZone);
+      const january = new TZDate(1995, 0, 15, 12, timeZone);
+
+      expect(+addMonths(november, 1)).toBe(+december);
+      expect(+addMonths(january, -1)).toBe(+december);
+      expect(+addMonths(+november, 1, { in: tz(timeZone) })).toBe(+december);
+    },
+  );
+
   it("handles dates before 100 AD", () => {
     const initialDate = new Date(0);
     initialDate.setFullYear(0, 0 /* Jan */, 31);
