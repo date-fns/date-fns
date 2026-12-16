@@ -27,23 +27,22 @@ const parseQuarterPatterns = {
 };
 
 const matchMonthPatterns = {
-  // eslint-disable-next-line no-misleading-character-class
-  narrow: /^[जफ़माअप्मईजूनजुअगसिअक्तनदि]/i,
+  narrow: /^(जू|जु|ज|फ़|मा|मई|अक्[टत]ू|अग|अ|सि|न|दि)/i,
   abbreviated: /^(जन|फ़र|मार्च|अप्|मई|जून|जुल|अग|सित|अक्तू|नव|दिस)/i,
   wide: /^(जनवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्तूबर|नवंबर|दिसंबर)/i,
 };
 const parseMonthPatterns = {
   narrow: [
-    /^ज/i,
+    /^ज$/i,
     /^फ़/i,
     /^मा/i,
-    /^अप्/i,
+    /^अ$/i,
     /^मई/i,
     /^जू/i,
     /^जु/i,
     /^अग/i,
     /^सि/i,
-    /^अक्तू/i,
+    /^अक्[टत]ू/i,
     /^न/i,
     /^दि/i,
   ] as const,
