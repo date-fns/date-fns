@@ -64,23 +64,13 @@ const parseMonthPatterns = {
 };
 
 const matchDayPatterns = {
-  // eslint-disable-next-line no-misleading-character-class
-  narrow: /^[रविसोममंगलबुधगुरुशुक्रशनि]/i,
-  short: /^(रवि|सोम|मंगल|बुध|गुरु|शुक्र|शनि)/i,
+  narrow: /^(र|सो|मं|बु|गु|शु|श)/i,
+  short: /^(रवि|सोम|मंगल|बुध|गुरु|शुक्र|शनि|र|सो|मं|बु|गु|शु|श)/i,
   abbreviated: /^(रवि|सोम|मंगल|बुध|गुरु|शुक्र|शनि)/i,
   wide: /^(रविवार|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार)/i,
 };
 const parseDayPatterns = {
-  narrow: [
-    /^रवि/i,
-    /^सोम/i,
-    /^मंगल/i,
-    /^बुध/i,
-    /^गुरु/i,
-    /^शुक्र/i,
-    /^शनि/i,
-  ] as const,
-  any: [/^रवि/i, /^सोम/i, /^मंगल/i, /^बुध/i, /^गुरु/i, /^शुक्र/i, /^शनि/i] as const,
+  any: [/^र/i, /^सो/i, /^मं/i, /^बु/i, /^गु/i, /^शु/i, /^श/i] as const,
 };
 
 const matchDayPeriodPatterns = {
