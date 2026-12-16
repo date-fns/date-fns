@@ -17,6 +17,12 @@ export interface AddMonthsOptions<
  * @description
  * Add the specified number of months to the given date.
  *
+ * If the supplied day does not exist in the target month, the result falls
+ * on the last day of that month.
+ * For a monthly schedule tied to the original day of the month, calculate
+ * each occurrence from the original date. Chaining calls can shift the day
+ * after a shorter month.
+ *
  * **You don't need date-fns\***:
  *
  * Temporal has a built-in `add` method on its classes that support calendar units:
@@ -45,6 +51,15 @@ export interface AddMonthsOptions<
  * // Add one month to 30 January 2023:
  * const result = addMonths(new Date(2023, 0, 30), 1)
  * //=> Tue Feb 28 2023 00:00:00
+ *
+ * @example
+ * // Compare a monthly schedule with two consecutive additions:
+ * const start = new Date(2024, 0, 31)
+ * const february = addMonths(start, 1)
+ * addMonths(february, 1)
+ * //=> Fri Mar 29 2024 00:00:00
+ * addMonths(start, 2)
+ * //=> Sun Mar 31 2024 00:00:00
  *
  * @example
  * // Using Temporal:
