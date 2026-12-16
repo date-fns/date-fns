@@ -1,4 +1,3 @@
-import { constructFrom } from "../constructFrom/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -32,8 +31,14 @@ export function getDaysInMonth(
   const _date = toDate(date, options?.in);
   const year = _date.getFullYear();
   const monthIndex = _date.getMonth();
-  const lastDayOfMonth = constructFrom(_date, 0);
-  lastDayOfMonth.setFullYear(year, monthIndex + 1, 0);
-  lastDayOfMonth.setHours(0, 0, 0, 0);
-  return lastDayOfMonth.getDate();
+  if (isNaN(year) || isNaN(monthIndex)) return NaN;
+  if (monthIndex === 1) {
+    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28;
+  }
+  return monthIndex === 3 ||
+    monthIndex === 5 ||
+    monthIndex === 8 ||
+    monthIndex === 10
+    ? 30
+    : 31;
 }

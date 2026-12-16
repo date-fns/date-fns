@@ -1,4 +1,4 @@
-import { tz } from "@date-fns/tz";
+import { TZDate, tz } from "@date-fns/tz";
 import { describe, expect, it } from "vitest";
 import type { ContextOptions, DateArg } from "../types.ts";
 import { getDaysInMonth } from "./index.ts";
@@ -54,6 +54,16 @@ describe("getDaysInMonth", () => {
       ) {
         getDaysInMonth(arg, { in: options?.in });
       }
+    });
+
+    it("returns the Gregorian month length when the last day of the month was skipped", () => {
+      // Pacific/Kanton and Pacific/Kiritimati skipped 1994-12-31
+      expect(
+        getDaysInMonth(new TZDate(1994, 11, 8, 12, "Pacific/Kanton")),
+      ).toBe(31);
+      expect(
+        getDaysInMonth(new TZDate(1994, 11, 8, 12, "Pacific/Kiritimati")),
+      ).toBe(31);
     });
   });
 });
