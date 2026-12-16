@@ -44,19 +44,30 @@ export function closestIndexTo(
 
   let result: number | undefined;
   let minDistance: number;
+  let minTime: number;
   dates.forEach((date, index) => {
-    const date_ = toDate(date);
+    const time = +toDate(date);
 
-    if (isNaN(+date_)) {
+    if (isNaN(time)) {
       result = NaN;
       minDistance = NaN;
       return;
     }
 
-    const distance = Math.abs(timeToCompare - +date_);
-    if (result == null || distance < minDistance) {
+    const distance = Math.abs(timeToCompare - time);
+    if (
+      result == null ||
+      distance < minDistance ||
+      // The full Date span (17.28e15 ms) is less than 2 * 2^53, so two valid
+      // candidates at distance > Number.MAX_SAFE_INTEGER lie on the same side
+      // of timeToCompare and can be ordered directly by timestamp.
+      (distance === minDistance &&
+        distance > Number.MAX_SAFE_INTEGER &&
+        (time > timeToCompare ? time < minTime : time > minTime))
+    ) {
       result = index;
       minDistance = distance;
+      minTime = time;
     }
   });
 
