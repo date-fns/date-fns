@@ -6,6 +6,10 @@ import { add } from "./index.ts";
 import { getDstTransitions } from "../_lib/test/tzOffsetTransitions.ts";
 
 describe("add", () => {
+  it("adds milliseconds in a duration", () => {
+    expect(+add(new Date(0), { seconds: 2, milliseconds: 5 })).toBe(2005);
+  });
+
   it("adds the values from the given object", () => {
     const result = add(new Date(2014, 8 /* Sep */, 1, 10, 19, 50), {
       years: 2,

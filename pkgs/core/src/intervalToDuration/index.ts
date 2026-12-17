@@ -11,7 +11,10 @@ import type { ContextOptions, Duration, Interval } from "../types.ts";
 /**
  * The {@link intervalToDuration} function options.
  */
-export interface IntervalToDurationOptions extends ContextOptions<Date> {}
+export interface IntervalToDurationOptions extends ContextOptions<Date> {
+  /** Include the milliseconds left after calculating whole seconds. Defaults to false. */
+  includeMilliseconds?: boolean;
+}
 
 /**
  * @name intervalToDuration
@@ -63,6 +66,11 @@ export function intervalToDuration(
   const remainingSeconds = add(remainingMinutes, { minutes: duration.minutes });
   const seconds = differenceInSeconds(end, remainingSeconds);
   if (seconds) duration.seconds = seconds;
+
+  if (options?.includeMilliseconds) {
+    const milliseconds = +end - (+remainingSeconds + seconds * 1000);
+    if (milliseconds) duration.milliseconds = milliseconds;
+  }
 
   return duration;
 }

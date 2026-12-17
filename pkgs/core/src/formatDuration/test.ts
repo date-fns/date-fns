@@ -2,6 +2,13 @@ import { describe, expect, it } from "vitest";
 import { formatDuration } from "./index.ts";
 
 describe("formatDuration", () => {
+  it("formats durations with millisecond precision", () => {
+    const duration = { seconds: 2, milliseconds: 1 };
+    expect(formatDuration(duration)).toBe("2 seconds 1 millisecond");
+    expect(formatDuration(duration, { format: ["seconds"] })).toBe("2 seconds");
+    expect(formatDuration({ milliseconds: 10 })).toBe("10 milliseconds");
+  });
+
   it("formats full duration", () => {
     expect(
       formatDuration({

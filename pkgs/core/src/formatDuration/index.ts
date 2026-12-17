@@ -7,6 +7,8 @@ import { getDefaultOptions } from "../_lib/defaultOptions/index.ts";
  * The {@link formatDuration} function options.
  */
 export interface FormatDurationOptions extends LocalizedOptions<"formatDistance"> {
+  /** The locale code used to format milliseconds with Intl.NumberFormat. */
+  locale?: LocalizedOptions<"formatDistance">["locale"] & { code?: string };
   /** The array of units to format */
   format?: DurationUnit[];
   /** Should be zeros be included in the output? */
@@ -23,6 +25,7 @@ const defaultFormat: DurationUnit[] = [
   "hours",
   "minutes",
   "seconds",
+  "milliseconds",
 ];
 
 /**
@@ -99,14 +102,24 @@ export function formatDuration(
 
   const result = format
     .reduce((acc, unit) => {
+      const value = duration[unit];
+      if (value === undefined || (!zero && !value)) return acc;
+      if (unit === "milliseconds") {
+        const formatter = new Intl.NumberFormat(
+          locale.code ?? defaultLocale.code,
+          {
+            style: "unit",
+            unit: "millisecond",
+            unitDisplay: "long",
+            useGrouping: false,
+          },
+        );
+        return acc.concat(formatter.format(value));
+      }
       const token = `x${unit.replace(/(^.)/, (m) =>
         m.toUpperCase(),
       )}` as FormatDistanceToken;
-      const value = duration[unit];
-      if (value !== undefined && (zero || duration[unit])) {
-        return acc.concat(locale.formatDistance(token, value));
-      }
-      return acc;
+      return acc.concat(locale.formatDistance(token, value));
     }, [] as string[])
     .join(delimiter);
 
