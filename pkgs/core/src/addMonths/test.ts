@@ -29,7 +29,7 @@ describe("addMonths", () => {
   });
 
   it.each(["Pacific/Kiritimati", "Pacific/Kanton"])(
-    "keeps the target month when its last day was skipped in %s",
+    "preserves an existing day when the target month end was skipped in %s",
     (timeZone) => {
       const november = new TZDate(1994, 10, 15, 12, timeZone);
       const december = new TZDate(1994, 11, 15, 12, timeZone);
@@ -38,6 +38,30 @@ describe("addMonths", () => {
       expect(+addMonths(november, 1)).toBe(+december);
       expect(+addMonths(january, -1)).toBe(+december);
       expect(+addMonths(+november, 1, { in: tz(timeZone) })).toBe(+december);
+    },
+  );
+
+  it.each(["Pacific/Kiritimati", "Pacific/Kanton"])(
+    "preserves December 30 when December 31 was skipped in %s",
+    (timeZone) => {
+      const november = new TZDate(1994, 10, 30, 12, timeZone);
+      const january = new TZDate(1995, 0, 30, 12, timeZone);
+      const december = new TZDate(1994, 11, 30, 12, timeZone);
+
+      expect(+addMonths(november, 1)).toBe(+december);
+      expect(+addMonths(january, -1)).toBe(+december);
+    },
+  );
+
+  it.each(["Pacific/Kiritimati", "Pacific/Kanton"])(
+    "moves forward across the gap when the target is December 31 in %s",
+    (timeZone) => {
+      const october = new TZDate(1994, 9, 31, 12, timeZone);
+      const january = new TZDate(1995, 0, 31, 12, timeZone);
+      const nextValidDate = new TZDate(1995, 0, 1, 12, timeZone);
+
+      expect(+addMonths(october, 2)).toBe(+nextValidDate);
+      expect(+addMonths(january, -1)).toBe(+nextValidDate);
     },
   );
 
