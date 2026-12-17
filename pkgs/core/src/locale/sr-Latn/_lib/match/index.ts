@@ -27,7 +27,7 @@ const parseQuarterPatterns = {
 const matchMonthPatterns = {
   narrow: /^(10|11|12|[123456789])\./i,
   abbreviated: /^(jan|feb|mar|apr|maj|jun|jul|avg|sep|okt|nov|dec)/i,
-  wide: /^((januar|januara)|(februar|februara)|(mart|marta)|(april|aprila)|(maj|maja)|(jun|juna)|(jul|jula)|(avgust|avgusta)|(septembar|septembra)|(oktobar|oktobra)|(novembar|novembra)|(decembar|decembra))/i,
+  wide: /^(januara?|februara?|marta?|aprila?|maja?|juna?|jula?|avgusta?|(septembar|septembra)|(oktobar|oktobra)|(novembar|novembra)|(decembar|decembra))/i,
 };
 const parseMonthPatterns = {
   narrow: [
