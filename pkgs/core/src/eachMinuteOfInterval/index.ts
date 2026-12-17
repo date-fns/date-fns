@@ -71,12 +71,27 @@ export function eachMinuteOfInterval<
   options?: Options,
 ): EachMinuteOfIntervalResult<IntervalType, Options> {
   const { start, end } = normalizeInterval(options?.in, interval);
-  // Set to the start of the minute
-  start.setSeconds(0, 0);
-
   let reversed = +start > +end;
   const endTime = reversed ? +start : +end;
   let date = reversed ? end : start;
+  const minuteStart = +date - date.getSeconds() * 1000 - date.getMilliseconds();
+  date.setSeconds(0, 0);
+
+  // A local setter may jump back to the first occurrence of a repeated minute.
+  if (minuteStart > +date) {
+    const candidate = constructFrom(date, minuteStart);
+    if (
+      candidate.getFullYear() === date.getFullYear() &&
+      candidate.getMonth() === date.getMonth() &&
+      candidate.getDate() === date.getDate() &&
+      candidate.getHours() === date.getHours() &&
+      candidate.getMinutes() === date.getMinutes() &&
+      candidate.getSeconds() === 0 &&
+      candidate.getMilliseconds() === 0
+    ) {
+      date = candidate;
+    }
+  }
 
   let step = options?.step ?? 1;
   if (!step) return [];
