@@ -29,6 +29,22 @@ describe("differenceInCalendarDays", () => {
   });
 
   describe("edge cases", () => {
+    it("counts consecutive days around February 29 in year zero", () => {
+      const inYearZero = (month: number, day: number) => {
+        const date = new Date(2000, 0, 1, 12);
+        date.setFullYear(0, month, day);
+        return date;
+      };
+
+      const feb28 = inYearZero(1, 28);
+      const feb29 = inYearZero(1, 29);
+      const mar1 = inYearZero(2, 1);
+
+      expect(differenceInCalendarDays(feb29, feb28)).toBe(1);
+      expect(differenceInCalendarDays(mar1, feb29)).toBe(1);
+      expect(differenceInCalendarDays(feb28, feb29)).toBe(-1);
+    });
+
     it("the difference is less than a day, but the given dates are in different calendar days", () => {
       const result = differenceInCalendarDays(
         new Date(2014, 8 /* Sep */, 5, 0, 0),
