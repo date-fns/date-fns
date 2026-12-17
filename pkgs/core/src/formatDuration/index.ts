@@ -7,7 +7,11 @@ import { getDefaultOptions } from "../_lib/defaultOptions/index.ts";
  * The {@link formatDuration} function options.
  */
 export interface FormatDurationOptions extends LocalizedOptions<"formatDistance"> {
-  /** The locale code used to format milliseconds with Intl.NumberFormat. */
+  /**
+   * Milliseconds use `Intl.NumberFormat` with this locale code. If the runtime
+   * does not support the code, milliseconds use the runtime’s default locale.
+   * Other units use the provided locale’s `formatDistance`.
+   */
   locale?: LocalizedOptions<"formatDistance">["locale"] & { code?: string };
   /** The array of units to format */
   format?: DurationUnit[];

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ht } from "../locale/ht/index.ts";
 import { formatDuration } from "./index.ts";
 
 describe("formatDuration", () => {
@@ -7,6 +8,20 @@ describe("formatDuration", () => {
     expect(formatDuration(duration)).toBe("2 seconds 1 millisecond");
     expect(formatDuration(duration, { format: ["seconds"] })).toBe("2 seconds");
     expect(formatDuration({ milliseconds: 10 })).toBe("10 milliseconds");
+  });
+
+  it("uses the runtime locale for milliseconds when Intl has no locale match", () => {
+    const locale = { ...ht, code: "und" };
+    expect(Intl.NumberFormat.supportedLocalesOf(locale.code)).toEqual([]);
+    const milliseconds = new Intl.NumberFormat(undefined, {
+      style: "unit",
+      unit: "millisecond",
+      unitDisplay: "long",
+    }).format(5);
+
+    expect(formatDuration({ seconds: 2, milliseconds: 5 }, { locale })).toBe(
+      `2 segond ${milliseconds}`,
+    );
   });
 
   it("formats full duration", () => {
