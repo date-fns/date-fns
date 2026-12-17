@@ -68,7 +68,7 @@ const matchDayPatterns = {
 };
 const parseDayPatterns = {
   narrow: [/^я/i, /^д/i, /^с/i, /^ч/i, /^п/i, /^ж/i, /^ш/i] as const,
-  any: [/^як/i, /^ду/i, /^се/i, /^чор/i, /^пай/i, /^жу/i, /^шан/i] as const,
+  any: [/^як/i, /^ду/i, /^се/i, /^чо/i, /^па/i, /^жу/i, /^ша/i] as const,
 };
 
 const matchDayPeriodPatterns = {

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { ht } from "../locale/ht/index.ts";
+import { te } from "../locale/te/index.ts";
+import { uzCyrl } from "../locale/uz-Cyrl/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -881,6 +884,25 @@ describe("parse", () => {
   });
 
   describe("day of week (formatting)", () => {
+    it.each([
+      { locale: ht, label: "mè", day: 3 },
+      { locale: te, label: "మంగళ", day: 2 },
+      { locale: uzCyrl, label: "чо", day: 3 },
+      { locale: uzCyrl, label: "па", day: 4 },
+      { locale: uzCyrl, label: "ша", day: 6 },
+    ])(
+      "parses the short weekday $label in $locale.code",
+      ({ locale, label, day }) => {
+        const result = parse(label, "EEEEEE", referenceDate, { locale });
+        expect(result.getDay()).toBe(day);
+      },
+    );
+
+    it.each(["మంగళ", "మం"])("parses Telugu Tuesday as %s", (label) => {
+      const result = parse(label, "EEE", referenceDate, { locale: te });
+      expect(result.getDay()).toBe(2);
+    });
+
     it("abbreviated", () => {
       const result = parse("Mon", "E", referenceDate);
       expect(result).toEqual(new Date(1986, 2 /* Mar */, 31));
