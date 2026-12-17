@@ -1,6 +1,8 @@
 import { tzName } from "../tzName/index.ts";
 import { TZDateMini } from "./mini.js";
 
+const NativeDate = Object.getPrototypeOf(TZDateMini);
+
 export class TZDate extends TZDateMini {
   //#region static
 
@@ -83,7 +85,7 @@ export class TZDate extends TZDateMini {
   //#region date-fns integration
 
   [Symbol.for("constructDateFrom")](date) {
-    return new TZDate(+new Date(date), this.timeZone);
+    return new TZDate(+new NativeDate(date), this.timeZone);
   }
 
   //#endregion
