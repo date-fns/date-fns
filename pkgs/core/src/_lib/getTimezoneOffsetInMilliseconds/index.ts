@@ -16,9 +16,12 @@ export function getTimezoneOffsetInMilliseconds(
   date: DateArg<Date> & {},
 ): number {
   const _date = toDate(date);
+  const year = _date.getFullYear();
+  // Date.UTC maps years 0–99 to 1900–1999. A 400-year shift preserves leap days.
+  const utcYear = year >= 0 && year < 100 ? year + 400 : year;
   const utcDate = new Date(
     Date.UTC(
-      _date.getFullYear(),
+      utcYear,
       _date.getMonth(),
       _date.getDate(),
       _date.getHours(),
@@ -27,6 +30,6 @@ export function getTimezoneOffsetInMilliseconds(
       _date.getMilliseconds(),
     ),
   );
-  utcDate.setUTCFullYear(_date.getFullYear());
+  utcDate.setUTCFullYear(year);
   return +date - +utcDate;
 }
