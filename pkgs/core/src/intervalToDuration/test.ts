@@ -128,6 +128,27 @@ describe("intervalToDuration", () => {
       expect(duration).toEqual(expectedDuration);
     });
 
+    it("returns days and hours when the interval ends before a full month - issue 3873", () => {
+      const start = new Date(2024, 7 /* Aug */, 31, 9);
+      const end = new Date(2024, 8 /* Sep */, 30, 6);
+
+      expect(intervalToDuration({ start, end })).toEqual({
+        days: 29,
+        hours: 21,
+      });
+    });
+
+    it("keeps completed months when the last month is incomplete", () => {
+      const start = new Date(2023, 11 /* Dec */, 31, 9);
+      const end = new Date(2024, 1 /* Feb */, 29, 6);
+
+      expect(intervalToDuration({ start, end })).toEqual({
+        months: 1,
+        days: 28,
+        hours: 21,
+      });
+    });
+
     it("returns correct duration for Feb 29 on leap year + 1 month - issue 1778", () => {
       const duration = intervalToDuration({
         start: new Date(2020, 1, 29),

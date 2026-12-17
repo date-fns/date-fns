@@ -45,10 +45,17 @@ export function intervalToDuration(
   if (years) duration.years = years;
 
   const remainingMonths = add(start, { years: duration.years });
-  const months = differenceInMonths(end, remainingMonths);
+  let months = differenceInMonths(end, remainingMonths);
+  let remainingDays = add(remainingMonths, { months });
+
+  // At the end of a month, differenceInMonths can count a full month
+  // before the start time has been reached.
+  if (months > 0 && remainingDays > end) {
+    months--;
+    remainingDays = add(remainingMonths, { months });
+  }
   if (months) duration.months = months;
 
-  const remainingDays = add(remainingMonths, { months: duration.months });
   const days = differenceInDays(end, remainingDays);
   if (days) duration.days = days;
 
