@@ -62,13 +62,13 @@ const parseMonthPatterns = {
 
 const matchDayPatterns = {
   narrow: /^[lmjvsd]/i,
-  short: /^(di|le|ma|me|je|va|sa)/i,
+  short: /^(di|le|ma|m[èe]|je|va|sa)/i,
   abbreviated: /^(dim|len|mad|mèk|jed|van|sam)\.?/i,
   wide: /^(dimanch|lendi|madi|mèkredi|jedi|vandredi|samdi)/i,
 };
 const parseDayPatterns = {
   narrow: [/^d/i, /^l/i, /^m/i, /^m/i, /^j/i, /^v/i, /^s/i] as const,
-  any: [/^di/i, /^le/i, /^ma/i, /^mè/i, /^je/i, /^va/i, /^sa/i] as const,
+  any: [/^di/i, /^le/i, /^ma/i, /^m[èe]/i, /^je/i, /^va/i, /^sa/i] as const,
 };
 
 const matchDayPeriodPatterns = {
