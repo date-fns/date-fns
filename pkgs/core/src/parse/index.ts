@@ -415,7 +415,8 @@ export function parse<
 
   const usedTokens: Array<{ token: string; fullToken: string }> = [];
 
-  for (let token of tokens) {
+  for (let index = 0; index < tokens.length; index++) {
+    let token = tokens[index];
     if (
       !options?.useAdditionalWeekYearTokens &&
       isProtectedWeekYearToken(token)
@@ -452,15 +453,38 @@ export function parse<
 
       usedTokens.push({ token: firstCharacter, fullToken: token });
 
-      const parseResult = parser.run(
-        dateStr,
-        token,
-        locale.match,
-        subFnOptions,
-      );
+      let parseResult = parser.run(dateStr, token, locale.match, subFnOptions);
 
       if (!parseResult) {
         return invalidDate();
+      }
+
+      const nextToken = tokens[index + 1];
+      if (
+        (firstCharacter === "a" ||
+          firstCharacter === "b" ||
+          firstCharacter === "B") &&
+        (nextToken === "." || nextToken === "'.'") &&
+        !parseResult.rest.startsWith(".")
+      ) {
+        const end = dateStr.length - parseResult.rest.length;
+        if (dateStr[end - 1] === ".") {
+          // A day-period label can end in a period that the format also
+          // accepts as a literal. Leave it for the literal if the shorter
+          // label is itself valid.
+          const withoutPeriod = parser.run(
+            dateStr.slice(0, end - 1),
+            token,
+            locale.match,
+            subFnOptions,
+          );
+          if (withoutPeriod?.rest === "") {
+            parseResult = {
+              setter: withoutPeriod.setter,
+              rest: dateStr.slice(end - 1),
+            };
+          }
+        }
       }
 
       setters.push(parseResult.setter);

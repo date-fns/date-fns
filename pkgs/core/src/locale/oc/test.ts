@@ -39,4 +39,21 @@ describe("oc day periods", () => {
       },
     );
   }
+
+  it.each([
+    ["4 AM.", 4],
+    ["4 A.M.", 4],
+    ["4 PM.", 16],
+    ["4 P.M.", 16],
+  ] as const)(
+    "keeps an explicit period after the label in %s",
+    (text, hour) => {
+      const reference = new Date(2024, 0, 15, 9);
+      const expected = new Date(2024, 0, 15, hour);
+      expect(parse(text, "h a'.'", reference, { locale: oc })).toEqual(
+        expected,
+      );
+      expect(parse(text, "h a", reference, { locale: oc })).toEqual(expected);
+    },
+  );
 });
