@@ -268,3 +268,29 @@ describe("eachMinuteOfInterval", () => {
     });
   });
 });
+
+it("aligns reversed intervals to whole minutes", () => {
+  const interval = {
+    start: new Date(2020, 10, 14, 10, 0, 40),
+    end: new Date(2020, 10, 14, 9, 57, 10),
+  };
+  expect(eachMinuteOfInterval(interval)).toEqual([
+    new Date(2020, 10, 14, 10, 0),
+    new Date(2020, 10, 14, 9, 59),
+    new Date(2020, 10, 14, 9, 58),
+    new Date(2020, 10, 14, 9, 57),
+  ]);
+  expect(eachMinuteOfInterval(interval, { step: -2 })).toEqual([
+    new Date(2020, 10, 14, 9, 57),
+    new Date(2020, 10, 14, 9, 59),
+  ]);
+});
+
+it("returns one whole minute when reversed endpoints share a minute", () => {
+  expect(
+    eachMinuteOfInterval({
+      start: new Date(2020, 10, 14, 9, 57, 40),
+      end: new Date(2020, 10, 14, 9, 57, 10),
+    }),
+  ).toEqual([new Date(2020, 10, 14, 9, 57)]);
+});
