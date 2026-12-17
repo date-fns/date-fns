@@ -242,6 +242,24 @@ describe("parseISO", () => {
         expect(result instanceof Date).toBe(true);
         expect(isNaN(result.getTime())).toBe(true);
       });
+
+      it("returns `Invalid Date` for 53rd week of a 52-week year", () => {
+        // 2021 has 52 ISO weeks, so W53 does not exist.
+        const result = parseISO("2021-W53-1");
+        expect(result instanceof Date).toBe(true);
+        expect(isNaN(result.getTime())).toBe(true);
+      });
+
+      it("parses 53rd week of a 53-week year", () => {
+        // 2020 starts on a Wednesday and is a leap year: 53 ISO weeks.
+        expect(parseISO("2020-W53-1").getTime()).toBe(
+          new Date(2020, 11, 28).getTime(),
+        );
+        // 2015 starts on a Thursday: 53 ISO weeks.
+        expect(parseISO("2015-W53-1").getTime()).toBe(
+          new Date(2015, 11, 28).getTime(),
+        );
+      });
     });
 
     describe("calendar dates", () => {

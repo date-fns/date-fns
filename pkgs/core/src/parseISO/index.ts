@@ -292,8 +292,15 @@ function validateDayOfYearDate(year: number, dayOfYear: number): boolean {
   return dayOfYear >= 1 && dayOfYear <= (isLeapYearIndex(year) ? 366 : 365);
 }
 
-function validateWeekDate(_year: number, week: number, day: number): boolean {
-  return week >= 1 && week <= 53 && day >= 0 && day <= 6;
+function validateWeekDate(year: number, week: number, day: number): boolean {
+  // An ISO week year has 53 weeks only when it starts on a Thursday, or
+  // on a Wednesday in a leap year; otherwise week 53 does not exist.
+  const jan1 = new Date(0);
+  jan1.setUTCFullYear(year, 0, 1);
+  const jan1Day = jan1.getUTCDay();
+  const weeksInYear =
+    jan1Day === 4 || (jan1Day === 3 && isLeapYearIndex(year)) ? 53 : 52;
+  return week >= 1 && week <= weeksInYear && day >= 0 && day <= 6;
 }
 
 function validateTime(
