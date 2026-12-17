@@ -294,3 +294,26 @@ it("returns one whole minute when reversed endpoints share a minute", () => {
     }),
   ).toEqual([new Date(2020, 10, 14, 9, 57)]);
 });
+
+it("preserves the occurrence of a repeated minute when rounding", () => {
+  const earlier = new Date("2024-11-03T06:59:40Z");
+  const later = new Date("2024-11-03T07:01:10Z");
+  const options = { in: tz("America/New_York") };
+  const expected = [
+    Date.parse("2024-11-03T06:59:00Z"),
+    Date.parse("2024-11-03T07:00:00Z"),
+    Date.parse("2024-11-03T07:01:00Z"),
+  ];
+  expect(
+    eachMinuteOfInterval({ start: earlier, end: later }, options).map(Number),
+  ).toEqual(expected);
+  expect(
+    eachMinuteOfInterval({ start: later, end: earlier }, options).map(Number),
+  ).toEqual(expected.slice().reverse());
+  expect(
+    eachMinuteOfInterval(
+      { start: later, end: earlier },
+      { ...options, step: -2 },
+    ).map(Number),
+  ).toEqual([expected[0], expected[2]]);
+});
