@@ -1,3 +1,7 @@
+import {
+  millisecondsInMinute,
+  millisecondsInSecond,
+} from "../constants/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -45,6 +49,9 @@ export function endOfMinute<
   options?: EndOfMinuteOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  _date.setSeconds(59, 999);
+  const elapsed =
+    _date.getSeconds() * millisecondsInSecond + _date.getMilliseconds();
+  // Adjust the instant without resolving an ambiguous local minute again.
+  _date.setTime(+_date + (millisecondsInMinute - 1 - elapsed));
   return _date;
 }

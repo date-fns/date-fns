@@ -39,6 +39,50 @@ describe("endOfMinute", () => {
     assertType<assertType.Equal<UTCDate, typeof result>>(true);
   });
 
+  it("preserves exact UTCDate timestamps and invalid date types", () => {
+    const date = new UTCDate("2024-11-03T06:45:30.250Z");
+    const result = endOfMinute(date);
+    expect(result).toBeInstanceOf(UTCDate);
+    expect(result.toISOString()).toBe("2024-11-03T06:45:59.999Z");
+
+    const invalid = endOfMinute(new TZDate(NaN, "America/New_York"));
+    expect(invalid).toBeInstanceOf(TZDate);
+    expect(invalid.getTime()).toBeNaN();
+  });
+
+  it.each([
+    [
+      "America/New_York",
+      "2024-11-03T01:45:30.250-04:00",
+      "2024-11-03T01:45:59.999-04:00",
+    ],
+    [
+      "America/New_York",
+      "2024-11-03T01:45:30.250-05:00",
+      "2024-11-03T01:45:59.999-05:00",
+    ],
+    [
+      "Australia/Lord_Howe",
+      "2026-04-05T01:45:30.250+11:00",
+      "2026-04-05T01:45:59.999+11:00",
+    ],
+    [
+      "Australia/Lord_Howe",
+      "2026-04-05T01:45:30.250+10:30",
+      "2026-04-05T01:45:59.999+10:30",
+    ],
+  ])(
+    "preserves the occurrence of a repeated minute in %s (%s)",
+    (timeZone, input, expected) => {
+      const date = new TZDate(input, timeZone);
+      expect(endOfMinute(date).toISOString()).toBe(expected);
+      expect(endOfMinute(input, { in: tz(timeZone) }).toISOString()).toBe(
+        expected,
+      );
+      expect(date.getTime()).toBe(Date.parse(input));
+    },
+  );
+
   describe("context", () => {
     it("allows to specify the context", () => {
       expect(
