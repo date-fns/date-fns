@@ -1,31 +1,63 @@
-import { eachDayOfInterval, eachHourOfInterval, format, parse } from "date-fns";
-import { describe, expect, it, vi } from "vitest";
+import {
+  addDays,
+  eachDayOfInterval,
+  eachHourOfInterval,
+  format,
+  parse,
+} from "date-fns";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TZDate } from "./date/index.js";
 import { tz } from "./tz/index.ts";
 
 describe("date-fns integration", () => {
-  it(
-    "formats dates after the global Date constructor is replaced",
-    { concurrent: false },
-    () => {
+  describe("replaced Date constructor", { concurrent: false }, () => {
+    let date: TZDate;
+
+    beforeEach(() => {
+      date = new TZDate(1577885400000, "Europe/Helsinki");
       class MockDate extends Date {
+        override getTimezoneOffset() {
+          return 480;
+        }
         override setTime(time: number) {
           expect(this).toBeInstanceOf(MockDate);
           return super.setTime(time);
         }
+        override setFullYear(...args: Parameters<Date["setFullYear"]>) {
+          expect(this).toBeInstanceOf(MockDate);
+          return super.setFullYear(...args);
+        }
+        override setUTCDate(day: number) {
+          expect(this).toBeInstanceOf(MockDate);
+          return super.setUTCDate(day);
+        }
       }
       vi.stubGlobal("Date", MockDate);
-      try {
-        expect(
-          format("2020-01-01T15:30:00+02:00", "H.mm", {
-            in: tz("Europe/Helsinki"),
-          }),
-        ).toBe("15.30");
-      } finally {
-        vi.unstubAllGlobals();
-      }
-    },
-  );
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it("formats dates", () => {
+      expect(
+        format("2020-01-01T15:30:00+02:00", "H.mm", {
+          in: tz("Europe/Helsinki"),
+        }),
+      ).toBe("15.30");
+    });
+
+    it("adds days", () => {
+      expect(addDays(date, 1).toISOString()).toBe(
+        "2020-01-02T15:30:00.000+02:00",
+      );
+    });
+
+    it("updates UTC dates", () => {
+      date.setUTCDate(2);
+      expect(date.toISOString()).toBe("2020-01-02T15:30:00.000+02:00");
+    });
+  });
 
   describe("DST transitions", () => {
     it("skips the DST transitions", () => {

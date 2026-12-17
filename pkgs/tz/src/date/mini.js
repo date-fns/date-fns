@@ -39,7 +39,7 @@ export class TZDateMini extends NativeDate {
       this.timeZone = args.pop();
     }
 
-    this.internal = new Date();
+    this.internal = new NativeDate();
 
     // Validate the time zone by checking its offset.
     if (isNaN(tzOffset(this.timeZone, this))) {
@@ -58,14 +58,14 @@ export class TZDateMini extends NativeDate {
       } else if (typeof args[0] === "string") {
         // `Date` string passed: parse it as external date
         this.setTime(+new Date(args[0]));
-      } else if (args[0] instanceof Date) {
+      } else if (args[0] instanceof NativeDate || args[0] instanceof Date) {
         // `Date` passed: use its timestamp
         this.setTime(+args[0]);
       } else {
         // `Date` values passed:
 
         // Set it as external date.
-        this.setTime(+new Date(...args));
+        this.setTime(+new NativeDate(...args));
 
         // Adjust internal and external dates considering that we might have
         // landed on the DST hour.
@@ -122,7 +122,7 @@ export class TZDateMini extends NativeDate {
 
 // Assign getters and setters
 const re = /^(get|set)(?!UTC)/;
-Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
+Object.getOwnPropertyNames(NativeDate.prototype).forEach((method) => {
   if (!re.test(method)) return;
 
   const utcMethod = method.replace(re, "$1UTC");
@@ -137,14 +137,14 @@ Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
   } else {
     // Assign regular setter
     TZDateMini.prototype[method] = function () {
-      Date.prototype[utcMethod].apply(this.internal, arguments);
+      NativeDate.prototype[utcMethod].apply(this.internal, arguments);
       syncFromInternal(this);
       return +this;
     };
 
     // Assign UTC setter
     TZDateMini.prototype[utcMethod] = function () {
-      Date.prototype[utcMethod].apply(this, arguments);
+      NativeDate.prototype[utcMethod].apply(this, arguments);
       syncToInternal(this);
       return +this;
     };
@@ -188,13 +188,13 @@ function syncFromInternal(date) {
   // Copy target-zone wall-clock fields from internal into external using native
   // local setters. At this point external holds the right field values but they
   // are interpreted in the system time zone; `adjustToSystemTZ` fixes that.
-  Date.prototype.setFullYear.call(
+  NativeDate.prototype.setFullYear.call(
     date,
     date.internal.getUTCFullYear(),
     date.internal.getUTCMonth(),
     date.internal.getUTCDate(),
   );
-  Date.prototype.setHours.call(
+  NativeDate.prototype.setHours.call(
     date,
     date.internal.getUTCHours(),
     date.internal.getUTCMinutes(),
@@ -251,17 +251,17 @@ function adjustToSystemTZ(date, constructorArgs) {
 
   // Previous-hour reference used to detect whether the system offset changed
   // immediately before the current native timestamp.
-  const prevHour = new Date(+date);
+  const prevHour = new NativeDate(+date);
 
   // Use UTC math so subtracting one hour cannot be normalized back into the
   // same missing local DST hour.
   prevHour.setUTCHours(prevHour.getUTCHours() - 1);
 
   // Current system offset at the native timestamp.
-  const systemOffset = -new Date(+date).getTimezoneOffset();
+  const systemOffset = -new NativeDate(+date).getTimezoneOffset();
 
   // System offset one real hour before the native timestamp.
-  const prevHourSystemOffset = -new Date(+prevHour).getTimezoneOffset();
+  const prevHourSystemOffset = -new NativeDate(+prevHour).getTimezoneOffset();
 
   // Non-zero when the system offset changed between `prevHour` and `date`.
   const systemDSTChange = systemOffset - prevHourSystemOffset;
@@ -272,7 +272,7 @@ function adjustToSystemTZ(date, constructorArgs) {
   let systemOffsetForDiff = systemOffset;
   if (systemDSTChange && systemOffset !== offset) {
     // System wall-clock hour represented by the current external timestamp.
-    const systemHour = Date.prototype.getHours.apply(date);
+    const systemHour = NativeDate.prototype.getHours.apply(date);
 
     // Target wall-clock hour currently stored in internal fields. Constructors
     // get it from arguments because internal may have already been synced from
@@ -285,7 +285,7 @@ function adjustToSystemTZ(date, constructorArgs) {
       // Check whether using the current system offset would keep the target
       // offset unchanged. If so, the only DST jump we crossed is the system
       // one, so the diff should use the pre-DST system offset.
-      const testDate = new Date(+date);
+      const testDate = new NativeDate(+date);
 
       // Difference that the later offset-diff step would apply with the
       // current system offset.
@@ -334,9 +334,9 @@ function adjustToSystemTZ(date, constructorArgs) {
     //   v
     //   x  external as target: 2023-02-01 12:00
     //
-    Date.prototype.setUTCMinutes.call(
+    NativeDate.prototype.setUTCMinutes.call(
       date,
-      Date.prototype.getUTCMinutes.call(date) + offsetDiff,
+      NativeDate.prototype.getUTCMinutes.call(date) + offsetDiff,
     );
 
   //#endregion
@@ -353,7 +353,7 @@ function adjustToSystemTZ(date, constructorArgs) {
 
   // Clone external as a native `Date` so we can inspect how the system time zone
   // represents the same timestamp.
-  const systemDate = new Date(+date);
+  const systemDate = new NativeDate(+date);
 
   // Zero UTC seconds before reading system seconds. Any remaining local seconds
   // then come from the system time zone offset rather than from the timestamp's
@@ -380,9 +380,9 @@ function adjustToSystemTZ(date, constructorArgs) {
     //   v
     //   x  external as Asia/Singapore: 1900-01-01 00:00:31
     //
-    Date.prototype.setUTCSeconds.call(
+    NativeDate.prototype.setUTCSeconds.call(
       date,
-      Date.prototype.getUTCSeconds.call(date) +
+      NativeDate.prototype.getUTCSeconds.call(date) +
         secondsOffset +
         systemSecondsOffset,
     );
@@ -409,7 +409,7 @@ function adjustToSystemTZ(date, constructorArgs) {
       : Math.ceil(postOffsetWithSeconds);
 
   // System offset at the current external timestamp.
-  const postSystemOffset = -new Date(+date).getTimezoneOffset();
+  const postSystemOffset = -new NativeDate(+date).getTimezoneOffset();
 
   // System-target offset difference at the current external timestamp.
   const postOffsetDiff = postSystemOffset - postOffset;
@@ -450,9 +450,9 @@ function adjustToSystemTZ(date, constructorArgs) {
     //   v
     //   x  external as America/New_York: 2023-03-12 01:00 EST
     //
-    Date.prototype.setUTCMinutes.call(
+    NativeDate.prototype.setUTCMinutes.call(
       date,
-      Date.prototype.getUTCMinutes.call(date) + postDiff,
+      NativeDate.prototype.getUTCMinutes.call(date) + postDiff,
     );
 
     // Target offset after applying `postDiff`. It may change again if the
@@ -481,9 +481,9 @@ function adjustToSystemTZ(date, constructorArgs) {
       //   v
       //   x  external as America/New_York: 2023-03-12 03:00 EDT
       //
-      Date.prototype.setUTCMinutes.call(
+      NativeDate.prototype.setUTCMinutes.call(
         date,
-        Date.prototype.getUTCMinutes.call(date) + offsetChange,
+        NativeDate.prototype.getUTCMinutes.call(date) + offsetChange,
       );
     }
   }
@@ -502,7 +502,7 @@ function adjustToSystemTZ(date, constructorArgs) {
   const drift = expectedTime - +date.internal;
 
   if (drift && Math.abs(drift) < 30 * 60 * 1000) {
-    Date.prototype.setTime.call(date, +date + drift);
+    NativeDate.prototype.setTime.call(date, +date + drift);
     syncToInternal(date);
   }
 }
@@ -511,7 +511,7 @@ function constructorArgsToInternalTime(args) {
   // Mirror Date's date-value constructor defaults while preserving explicit
   // `undefined` behavior. Missing month/day default, but passed `undefined`
   // should remain invalid just like `Date.UTC(year, undefined, ...)`.
-  return Date.UTC(
+  return NativeDate.UTC(
     args[0],
     args.length > 1 ? args[1] : 0,
     args.length > 2 ? args[2] : 1,
@@ -522,7 +522,7 @@ function constructorArgsToInternalTime(args) {
 function targetInternalTime(date, time) {
   // Compute the target-zone wall-clock representation for a timestamp without
   // mutating the TZDate. This mirrors syncToInternal for temporary checks.
-  const internal = new Date(time ?? +date);
+  const internal = new NativeDate(time ?? +date);
   internal.setUTCSeconds(
     internal.getUTCSeconds() -
       Math.round(-tzOffset(date.timeZone, internal) * 60),
