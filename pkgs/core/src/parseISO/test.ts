@@ -253,11 +253,11 @@ describe("parseISO", () => {
       it("parses 53rd week of a 53-week year", () => {
         // 2020 starts on a Wednesday and is a leap year: 53 ISO weeks.
         expect(parseISO("2020-W53-1").getTime()).toBe(
-          Date.UTC(2020, 11, 28),
+          new Date(2020, 11, 28).getTime(),
         );
         // 2015 starts on a Thursday: 53 ISO weeks.
         expect(parseISO("2015-W53-1").getTime()).toBe(
-          Date.UTC(2015, 11, 28),
+          new Date(2015, 11, 28).getTime(),
         );
       });
     });
