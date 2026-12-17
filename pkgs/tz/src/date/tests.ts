@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { constructFromSymbol } from "../constants/index.ts";
 import { TZDate } from "./index.js";
 
@@ -15,6 +15,58 @@ describe("TZDate", () => {
   }
 
   afterEach(() => vi.useRealTimers());
+
+  describe("Date replaced before import", { concurrent: false }, () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.resetModules();
+    });
+
+    it("preserves the subclass with a Date constructor wrapper", async () => {
+      const NativeDate = Date;
+      function MockDate() {
+        return new NativeDate();
+      }
+      MockDate.prototype = NativeDate.prototype;
+      vi.stubGlobal("Date", MockDate);
+      vi.resetModules();
+      const { TZDate } = await import("./index.js");
+      expect(new TZDate(1735689600000, "Asia/Singapore")).toBeInstanceOf(
+        TZDate,
+      );
+    });
+
+    describe("inherited methods", () => {
+      let InheritedTZDate: typeof TZDate;
+
+      beforeEach(async () => {
+        vi.stubGlobal("Date", class extends Date {});
+        vi.resetModules();
+        ({ TZDate: InheritedTZDate } = await import("./index.js"));
+      });
+
+      it("reads local fields", () => {
+        const date = new InheritedTZDate(1735660800000, "Asia/Singapore");
+        expect(date.getFullYear()).toBe(2025);
+        expect(date.getMonth()).toBe(0);
+        expect(date.getDate()).toBe(1);
+        expect(date.getDay()).toBe(3);
+        expect(date.getHours()).toBe(0);
+      });
+
+      it("sets local fields", () => {
+        const date = new InheritedTZDate(1735689600000, "Asia/Singapore");
+        expect(date.setHours(9)).toBe(1735693200000);
+        expect(date.toISOString()).toBe("2025-01-01T09:00:00.000+08:00");
+      });
+
+      it("sets UTC fields", () => {
+        const date = new InheritedTZDate(1735689600000, "Asia/Singapore");
+        expect(date.setUTCHours(1)).toBe(1735693200000);
+        expect(date.toISOString()).toBe("2025-01-01T09:00:00.000+08:00");
+      });
+    });
+  });
 
   describe("static", () => {
     describe("constructor", () => {

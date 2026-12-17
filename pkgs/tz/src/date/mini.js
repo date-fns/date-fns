@@ -1,6 +1,7 @@
 import { tzOffset } from "../tzOffset/index.ts";
 
-const NativeDate = Date;
+// A Date wrapper may share the original prototype while returning new dates.
+const NativeDate = /** @type {typeof Date} */ (Date.prototype.constructor);
 
 // TZDate stores time in two `Date` objects because native `Date` can only
 // expose local fields in the system time zone.
@@ -120,35 +121,37 @@ export class TZDateMini extends NativeDate {
   //#endregion
 }
 
-// Assign getters and setters
-const re = /^(get|set)(?!UTC)/;
-Object.getOwnPropertyNames(NativeDate.prototype).forEach((method) => {
-  if (!re.test(method)) return;
+// Assign standard Date methods even when the superclass inherits them.
+[
+  "FullYear",
+  "Month",
+  "Date",
+  "Day",
+  "Hours",
+  "Minutes",
+  "Seconds",
+  "Milliseconds",
+].forEach((part) => {
+  const utcGetter = `getUTC${part}`;
+  TZDateMini.prototype[`get${part}`] = function () {
+    return this.internal[utcGetter]();
+  };
 
-  const utcMethod = method.replace(re, "$1UTC");
-  // Filter out methods without UTC counterparts
-  if (!TZDateMini.prototype[utcMethod]) return;
+  const utcSetter = `setUTC${part}`;
+  // Filter out parts without a setter, such as Day
+  if (!NativeDate.prototype[utcSetter]) return;
 
-  if (method.startsWith("get")) {
-    // Delegate to internal date's UTC method
-    TZDateMini.prototype[method] = function () {
-      return this.internal[utcMethod]();
-    };
-  } else {
-    // Assign regular setter
-    TZDateMini.prototype[method] = function () {
-      NativeDate.prototype[utcMethod].apply(this.internal, arguments);
-      syncFromInternal(this);
-      return +this;
-    };
+  TZDateMini.prototype[`set${part}`] = function () {
+    NativeDate.prototype[utcSetter].apply(this.internal, arguments);
+    syncFromInternal(this);
+    return +this;
+  };
 
-    // Assign UTC setter
-    TZDateMini.prototype[utcMethod] = function () {
-      NativeDate.prototype[utcMethod].apply(this, arguments);
-      syncToInternal(this);
-      return +this;
-    };
-  }
+  TZDateMini.prototype[utcSetter] = function () {
+    NativeDate.prototype[utcSetter].apply(this, arguments);
+    syncToInternal(this);
+    return +this;
+  };
 });
 
 /**
