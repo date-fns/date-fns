@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(கிறிஸ்துவுக்கு\sமுன்|அன்னோ\sடோமினி)/i,
 };
 const parseEraPatterns = {
-  any: [/கி\.?\s?மு\.?/, /கி\.?\s?பி\.?/] as const,
+  any: [/^(கி\.?\s?மு|கிறிஸ்துவுக்கு)/, /^(கி\.?\s?பி|அன்னோ)/] as const,
 };
 
 const matchQuarterPatterns = {
