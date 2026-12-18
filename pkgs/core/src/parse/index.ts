@@ -460,15 +460,19 @@ export function parse<
       }
 
       const nextToken = tokens[index + 1];
+      const nextLiteral = nextToken?.startsWith("'")
+        ? cleanEscapedString(nextToken)
+        : nextToken;
       if (
         (firstCharacter === "a" ||
           firstCharacter === "b" ||
           firstCharacter === "B") &&
-        (nextToken === "." || nextToken === "'.'") &&
-        !parseResult.rest.startsWith(".")
+        nextLiteral?.startsWith(".") &&
+        !parseResult.rest.startsWith(nextLiteral)
       ) {
         const end = dateStr.length - parseResult.rest.length;
-        if (dateStr[end - 1] === ".") {
+        const restoredRest = dateStr.slice(end - 1);
+        if (dateStr[end - 1] === "." && restoredRest.startsWith(nextLiteral)) {
           // A day-period label can end in a period that the format also
           // accepts as a literal. Leave it for the literal if the shorter
           // label is itself valid.
@@ -481,7 +485,7 @@ export function parse<
           if (withoutPeriod?.rest === "") {
             parseResult = {
               setter: withoutPeriod.setter,
-              rest: dateStr.slice(end - 1),
+              rest: restoredRest,
             };
           }
         }

@@ -56,4 +56,33 @@ describe("oc day periods", () => {
       expect(parse(text, "h a", reference, { locale: oc })).toEqual(expected);
     },
   );
+
+  for (const token of ["a", "b", "B"]) {
+    for (const [literal, suffix, day] of [
+      [". local", "'. local'", 15],
+      [". 2024", "'. 'yyyy", 1],
+      ["..", "'..'", 15],
+      [". 'local'", "'. ''local'''", 15],
+    ] as const) {
+      it.each([
+        ["AM", 4],
+        ["A.M", 4],
+        ["PM", 16],
+        ["P.M", 16],
+      ] as const)(
+        `keeps the full literal ${suffix} after ${token} in %s`,
+        (label, hour) => {
+          const reference = new Date(2024, 0, 15, 9);
+          const pattern = `h ${token}${suffix}`;
+          const expected = new Date(2024, 0, day, hour);
+          expect(
+            parse(`4 ${label}${literal}`, pattern, reference, { locale: oc }),
+          ).toEqual(expected);
+          expect(
+            parse(`4 ${label}.${literal}`, pattern, reference, { locale: oc }),
+          ).toEqual(expected);
+        },
+      );
+    }
+  }
 });
