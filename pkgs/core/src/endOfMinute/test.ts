@@ -39,6 +39,82 @@ describe("endOfMinute", () => {
     assertType<assertType.Equal<UTCDate, typeof result>>(true);
   });
 
+  it("preserves exact UTCDate timestamps and invalid date types", () => {
+    const date = new UTCDate("2024-11-03T06:45:30.250Z");
+    const result = endOfMinute(date);
+    expect(result).toBeInstanceOf(UTCDate);
+    expect(result.toISOString()).toBe("2024-11-03T06:45:59.999Z");
+
+    const invalid = endOfMinute(new TZDate(NaN, "America/New_York"));
+    expect(invalid).toBeInstanceOf(TZDate);
+    expect(invalid.getTime()).toBeNaN();
+  });
+
+  it.each([
+    [
+      "America/New_York",
+      "2024-11-03T01:45:30.250-04:00",
+      "2024-11-03T01:45:59.999-04:00",
+    ],
+    [
+      "America/New_York",
+      "2024-11-03T01:45:30.250-05:00",
+      "2024-11-03T01:45:59.999-05:00",
+    ],
+    [
+      "Australia/Lord_Howe",
+      "2026-04-05T01:45:30.250+11:00",
+      "2026-04-05T01:45:59.999+11:00",
+    ],
+    [
+      "Australia/Lord_Howe",
+      "2026-04-05T01:45:30.250+10:30",
+      "2026-04-05T01:45:59.999+10:30",
+    ],
+  ])(
+    "preserves the occurrence of a repeated minute in %s (%s)",
+    (timeZone, input, expected) => {
+      const date = new TZDate(input, timeZone);
+      expect(endOfMinute(date).toISOString()).toBe(expected);
+      expect(endOfMinute(input, { in: tz(timeZone) }).toISOString()).toBe(
+        expected,
+      );
+      expect(date.getTime()).toBe(Date.parse(input));
+    },
+  );
+
+  describe("a minute cut short by an offset transition", () => {
+    // New York moved from local mean time (UTC-4:56:02) to standard time
+    // (UTC-5:00) at 17:00Z, which was local 12:03:57. The local minute 12:03
+    // therefore ends at 16:59:59.999Z and the clock jumps back to 12:00.
+    const at = (value: string) => Date.parse(value);
+
+    it.each([
+      ["the first second of the minute", "1883-11-18T16:59:02.000Z"],
+      ["the last second of the minute", "1883-11-18T16:59:59.000Z"],
+    ])("ends at the transition for %s", (_label, input) => {
+      const date = new TZDate(input, "America/New_York");
+      expect(endOfMinute(date).getTime()).toBe(at("1883-11-18T16:59:59.999Z"));
+      expect(endOfMinute(input, { in: tz("America/New_York") }).getTime()).toBe(
+        at("1883-11-18T16:59:59.999Z"),
+      );
+      expect(date.getTime()).toBe(at(input));
+    });
+
+    it("leaves a minute that the transition does not touch alone", () => {
+      expect(
+        endOfMinute(
+          new TZDate("1883-11-18T16:58:30.000Z", "America/New_York"),
+        ).getTime(),
+      ).toBe(at("1883-11-18T16:59:01.999Z"));
+      expect(
+        endOfMinute(
+          new TZDate("1883-11-18T17:03:30.000Z", "America/New_York"),
+        ).getTime(),
+      ).toBe(at("1883-11-18T17:03:59.999Z"));
+    });
+  });
+
   describe("context", () => {
     it("allows to specify the context", () => {
       expect(
