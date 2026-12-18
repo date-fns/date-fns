@@ -41,17 +41,23 @@ export function intervalToDuration(
   const { start, end } = normalizeInterval(options?.in, interval);
   const duration: Duration = {};
 
-  const years = differenceInYears(end, start);
+  // Adding years or months can land on the last day of a shorter month
+  // and pass the end of the interval in either direction.
+  const direction = start < end ? 1 : -1;
+  const isPastEnd = (date: Date) => (direction > 0 ? date > end : date < end);
+
+  let years = differenceInYears(end, start);
+  let remainingMonths = add(start, { years });
+  if (isPastEnd(remainingMonths)) {
+    years -= direction;
+    remainingMonths = add(start, { years });
+  }
   if (years) duration.years = years;
 
-  const remainingMonths = add(start, { years: duration.years });
   let months = differenceInMonths(end, remainingMonths);
   let remainingDays = add(remainingMonths, { months });
-
-  // At the end of a month, differenceInMonths can count a full month
-  // before the start time has been reached.
-  if (months > 0 && remainingDays > end) {
-    months--;
+  if (isPastEnd(remainingDays)) {
+    months -= direction;
     remainingDays = add(remainingMonths, { months });
   }
   if (months) duration.months = months;
