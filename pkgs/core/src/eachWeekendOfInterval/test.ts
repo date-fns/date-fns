@@ -32,6 +32,23 @@ describe("eachWeekendOfInterval", () => {
     ]);
   });
 
+  it("returns an empty array for an interval containing only weekdays", () => {
+    const result = eachWeekendOfInterval({
+      start: new Date(2024, 0, 1),
+      end: new Date(2024, 0, 5, 23, 59),
+    });
+    expect(result).toEqual([]);
+  });
+
+  it("includes a partial Sunday and the following Saturday at midnight", () => {
+    const start = new Date(2024, 0, 7, 12);
+    const end = new Date(2024, 0, 13);
+    const result = eachWeekendOfInterval({ start, end });
+    expect(result).toEqual([new Date(2024, 0, 7), new Date(2024, 0, 13)]);
+    expect(start).toEqual(new Date(2024, 0, 7, 12));
+    expect(end).toEqual(new Date(2024, 0, 13));
+  });
+
   it("returns reversed array if the start date is after the end date", () => {
     const result = eachWeekendOfInterval({
       start: new Date(2018, 8 /* Sept */, 30),
@@ -133,6 +150,17 @@ describe("eachWeekendOfInterval", () => {
   });
 
   describe("context", () => {
+    it("keeps local midnight when skipping across a DST change", () => {
+      const result = eachWeekendOfInterval(
+        { start: "2024-03-10T16:00:00Z", end: "2024-03-16T04:00:00Z" },
+        { in: tz("America/New_York") },
+      );
+      expect(result.map((date) => date.toISOString())).toEqual([
+        "2024-03-10T00:00:00.000-05:00",
+        "2024-03-16T00:00:00.000-04:00",
+      ]);
+    });
+
     it("allows to specify the context", () => {
       const interval = {
         start: "2024-04-01T00:00:00Z",

@@ -1,7 +1,5 @@
 import { normalizeInterval } from "../_lib/normalizeInterval/index.ts";
 import { constructFrom } from "../constructFrom/index.ts";
-import { eachDayOfInterval } from "../eachDayOfInterval/index.ts";
-import { isWeekend } from "../isWeekend/index.ts";
 import type { ContextOptions, Interval } from "../types.ts";
 
 /**
@@ -33,7 +31,8 @@ export type EachWeekendOfIntervalResult<
  * @summary List all the Saturdays and Sundays in the given date interval.
  *
  * @description
- * Get all the Saturdays and Sundays in the given date interval.
+ * Return the start of each Saturday and Sunday in the interval,
+ * in the same order as the interval endpoints.
  *
  * **You don't need date-fns\***:
  *
@@ -70,12 +69,20 @@ export function eachWeekendOfInterval<
   options?: Options,
 ): EachWeekendOfIntervalResult<IntervalType, Options> {
   const { start, end } = normalizeInterval(options?.in, interval);
-  const dateInterval = eachDayOfInterval({ start, end }, options);
+  const reversed = +start > +end;
+  const endTime = reversed ? +start : +end;
+  const date = reversed ? end : start;
+  date.setHours(0, 0, 0, 0);
+
   const weekends: EachWeekendOfIntervalResult<IntervalType, Options> = [];
-  let index = 0;
-  while (index < dateInterval.length) {
-    const date = dateInterval[index++];
-    if (isWeekend(date)) weekends.push(constructFrom(start, date));
+  while (+date <= endTime) {
+    const day = date.getDay();
+    if (day === 0 || day === 6) weekends.push(constructFrom(start, date));
+
+    // Move from Saturday to Sunday, otherwise jump to the next Saturday.
+    date.setDate(date.getDate() + (day === 6 ? 1 : 6 - day));
+    date.setHours(0, 0, 0, 0);
   }
-  return weekends;
+
+  return reversed ? weekends.reverse() : weekends;
 }
