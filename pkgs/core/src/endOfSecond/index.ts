@@ -45,6 +45,6 @@ export function endOfSecond<
   options?: EndOfSecondOptions<ResultDate> | undefined,
 ): ResultDate {
   const _date = toDate(date, options?.in);
-  _date.setMilliseconds(999);
+  _date.setTime(+_date + 999 - _date.getMilliseconds());
   return _date;
 }

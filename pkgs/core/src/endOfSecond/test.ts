@@ -53,6 +53,13 @@ describe("endOfSecond", () => {
       ).toBe("2024-04-10T00:00:00.999-07:00");
     });
 
+    it("stays in the second occurrence of a repeated hour", () => {
+      const result = endOfSecond("2024-11-03T06:15:30Z", {
+        in: tz("America/New_York"),
+      });
+      expect(result.toISOString()).toBe("2024-11-03T01:15:30.999-05:00");
+    });
+
     it("resolves the context date type", () => {
       const date = new Date("2014-09-01T00:00:00Z");
       const result = endOfSecond(date, {
