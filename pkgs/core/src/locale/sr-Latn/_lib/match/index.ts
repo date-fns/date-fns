@@ -80,7 +80,7 @@ const parseDayPeriodPatterns = {
     pm: /^p/i,
     midnight: /^pono/i,
     noon: /^pod/i,
-    morning: /jutro/i,
+    morning: /jutr[ou]/i,
     afternoon: /(posle\s|po)+podne/i,
     evening: /(uvece|uveče)/i,
     night: /(nocu|noću)/i,
