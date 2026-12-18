@@ -128,6 +128,55 @@ describe("intervalToDuration", () => {
       expect(duration).toEqual(expectedDuration);
     });
 
+    it("returns days and hours when the interval ends before a full month - issue 3873", () => {
+      const start = new Date(2024, 7 /* Aug */, 31, 9);
+      const end = new Date(2024, 8 /* Sep */, 30, 6);
+
+      expect(intervalToDuration({ start, end })).toEqual({
+        days: 29,
+        hours: 21,
+      });
+    });
+
+    it("keeps completed months when the last month is incomplete", () => {
+      const start = new Date(2023, 11 /* Dec */, 31, 9);
+      const end = new Date(2024, 1 /* Feb */, 29, 6);
+
+      expect(intervalToDuration({ start, end })).toEqual({
+        months: 1,
+        days: 28,
+        hours: 21,
+      });
+    });
+
+    it("returns negative days and hours for a reversed interval just short of a month", () => {
+      const start = new Date(2023, 4 /* May */, 31, 6);
+      const end = new Date(2023, 3 /* Apr */, 30, 9);
+
+      expect(intervalToDuration({ start, end })).toEqual({
+        days: -30,
+        hours: -21,
+      });
+    });
+
+    it("keeps a full month when counting back to the same time on the last day", () => {
+      const start = new Date(2023, 4 /* May */, 31, 6);
+      const end = new Date(2023, 3 /* Apr */, 30, 6);
+
+      expect(intervalToDuration({ start, end })).toEqual({ months: -1 });
+    });
+
+    it("counts only completed years when going back from leap day", () => {
+      const start = new Date(2024, 1 /* Feb */, 29, 6);
+
+      expect(
+        intervalToDuration({ start, end: new Date(2023, 1 /* Feb */, 28, 9) }),
+      ).toEqual({ months: -11, days: -28, hours: -21 });
+      expect(
+        intervalToDuration({ start, end: new Date(2023, 1 /* Feb */, 28, 6) }),
+      ).toEqual({ years: -1 });
+    });
+
     it("returns correct duration for Feb 29 on leap year + 1 month - issue 1778", () => {
       const duration = intervalToDuration({
         start: new Date(2020, 1, 29),
