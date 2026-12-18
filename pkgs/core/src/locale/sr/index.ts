@@ -6,6 +6,9 @@ import { localize } from "./_lib/localize/index.ts";
 import { match } from "./_lib/match/index.ts";
 
 /**
+ * When parsing, separate a literal "а" from a wide month name with a space.
+ * For example, use `LLLL 'а' yyyy` because `јануара` is itself a month form.
+ *
  * @category Locales
  * @summary Serbian cyrillic locale.
  * @language Serbian
