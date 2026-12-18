@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { format } from "../../format/index.ts";
+import { parse } from "../../parse/index.ts";
 import { srLatn } from "../sr-Latn/index.ts";
 import { sr } from "./index.ts";
 
@@ -14,5 +16,15 @@ describe("Serbian wide month names", () => {
       value,
       rest: " 2026",
     });
+  });
+
+  it.each([
+    ["LLLL 'а' yyyy", sr],
+    ["LLLL 'a' yyyy", srLatn],
+  ] as const)("round-trips a separate literal with %s", (pattern, locale) => {
+    const date = new Date(2026, 0, 1);
+    const text = format(date, pattern, { locale });
+
+    expect(parse(text, pattern, date, { locale })).toEqual(date);
   });
 });
