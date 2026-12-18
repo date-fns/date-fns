@@ -8,8 +8,8 @@ import { getDefaultOptions } from "../_lib/defaultOptions/index.ts";
  */
 export interface FormatDurationOptions extends LocalizedOptions<"formatDistance"> {
   /**
-   * Milliseconds use `Intl.NumberFormat` with this locale code. If the runtime
-   * does not support the code, milliseconds use the runtime’s default locale.
+   * Milliseconds use `Intl.NumberFormat` with this locale code. An invalid or
+   * unsupported code falls back to the runtime’s default locale.
    * Other units use the provided locale’s `formatDistance`.
    */
   locale?: LocalizedOptions<"formatDistance">["locale"] & { code?: string };
@@ -109,15 +109,22 @@ export function formatDuration(
       const value = duration[unit];
       if (value === undefined || (!zero && !value)) return acc;
       if (unit === "milliseconds") {
-        const formatter = new Intl.NumberFormat(
-          locale.code ?? defaultLocale.code,
-          {
-            style: "unit",
-            unit: "millisecond",
-            unitDisplay: "long",
-            useGrouping: false,
-          },
-        );
+        const formatterOptions: Intl.NumberFormatOptions = {
+          style: "unit",
+          unit: "millisecond",
+          unitDisplay: "long",
+          useGrouping: false,
+        };
+        let formatter: Intl.NumberFormat;
+        try {
+          formatter = new Intl.NumberFormat(
+            locale.code ?? defaultLocale.code,
+            formatterOptions,
+          );
+        } catch (error) {
+          if (!(error instanceof RangeError)) throw error;
+          formatter = new Intl.NumberFormat(undefined, formatterOptions);
+        }
         return acc.concat(formatter.format(value));
       }
       const token = `x${unit.replace(/(^.)/, (m) =>
