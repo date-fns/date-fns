@@ -12,11 +12,7 @@ const matchEraPatterns = {
   wide: /^(antes de cristo|antes de la era com[uú]n|despu[eé]s de cristo|era com[uú]n)/i,
 };
 const parseEraPatterns = {
-  any: [/^ac/i, /^dc/i] as const,
-  wide: [
-    /^(antes de cristo|antes de la era com[uú]n)/i,
-    /^(despu[eé]s de cristo|era com[uú]n)/i,
-  ] as const,
+  any: [/^a/i, /^[de]/i] as const,
 };
 
 const matchQuarterPatterns = {
