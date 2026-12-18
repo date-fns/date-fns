@@ -65,6 +65,7 @@ export function sub<DateType extends Date, ResultDate extends Date = DateType>(
     hours = 0,
     minutes = 0,
     seconds = 0,
+    milliseconds = 0,
   } = duration;
 
   const withoutMonths = subMonths(date, months + years * 12, options);
@@ -72,7 +73,7 @@ export function sub<DateType extends Date, ResultDate extends Date = DateType>(
 
   const minutesToSub = minutes + hours * 60;
   const secondsToSub = seconds + minutesToSub * 60;
-  const msToSub = secondsToSub * 1000;
+  const msToSub = secondsToSub * 1000 + milliseconds;
 
   return constructFrom(options?.in || date, +withoutDays - msToSub);
 }

@@ -5,6 +5,27 @@ import type { ContextOptions, Interval } from "../types.ts";
 import { intervalToDuration } from "./index.ts";
 
 describe("intervalToDuration", () => {
+  it("includes a signed millisecond remainder when requested", () => {
+    const start = new Date(2026, 11, 17, 12, 0, 0, 900);
+    const end = new Date(2026, 11, 17, 12, 0, 2, 123);
+    expect(intervalToDuration({ start, end })).toEqual({ seconds: 1 });
+    expect(
+      intervalToDuration({ start, end }, { includeMilliseconds: true }),
+    ).toEqual({
+      seconds: 1,
+      milliseconds: 223,
+    });
+    expect(
+      intervalToDuration(
+        { start: end, end: start },
+        { includeMilliseconds: true },
+      ),
+    ).toEqual({
+      seconds: -1,
+      milliseconds: -223,
+    });
+  });
+
   it("returns correct duration for arbitrary dates", () => {
     const start = new Date(1929, 0, 15, 12, 0, 0);
     const end = new Date(1968, 3, 4, 19, 5, 0);

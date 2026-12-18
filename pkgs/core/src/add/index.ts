@@ -83,6 +83,7 @@ export function add<DateType extends Date, ResultDate extends Date = DateType>(
     hours = 0,
     minutes = 0,
     seconds = 0,
+    milliseconds = 0,
   } = duration;
 
   // Add years and months
@@ -97,7 +98,7 @@ export function add<DateType extends Date, ResultDate extends Date = DateType>(
   // Add days, hours, minutes, and seconds
   const minutesToAdd = minutes + hours * 60;
   const secondsToAdd = seconds + minutesToAdd * 60;
-  const msToAdd = secondsToAdd * 1000;
+  const msToAdd = secondsToAdd * 1000 + milliseconds;
 
   return constructFrom(options?.in || date, +dateWithDays + msToAdd);
 }

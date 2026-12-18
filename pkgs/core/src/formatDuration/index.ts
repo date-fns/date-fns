@@ -7,6 +7,12 @@ import { getDefaultOptions } from "../_lib/defaultOptions/index.ts";
  * The {@link formatDuration} function options.
  */
 export interface FormatDurationOptions extends LocalizedOptions<"formatDistance"> {
+  /**
+   * Milliseconds use `Intl.NumberFormat` with this locale code. An invalid or
+   * unsupported code falls back to the runtime’s default locale.
+   * Other units use the provided locale’s `formatDistance`.
+   */
+  locale?: LocalizedOptions<"formatDistance">["locale"] & { code?: string };
   /** The array of units to format */
   format?: DurationUnit[];
   /** Should be zeros be included in the output? */
@@ -23,6 +29,7 @@ const defaultFormat: DurationUnit[] = [
   "hours",
   "minutes",
   "seconds",
+  "milliseconds",
 ];
 
 /**
@@ -99,14 +106,31 @@ export function formatDuration(
 
   const result = format
     .reduce((acc, unit) => {
+      const value = duration[unit];
+      if (value === undefined || (!zero && !value)) return acc;
+      if (unit === "milliseconds") {
+        const formatterOptions: Intl.NumberFormatOptions = {
+          style: "unit",
+          unit: "millisecond",
+          unitDisplay: "long",
+          useGrouping: false,
+        };
+        let formatter: Intl.NumberFormat;
+        try {
+          formatter = new Intl.NumberFormat(
+            locale.code ?? defaultLocale.code,
+            formatterOptions,
+          );
+        } catch (error) {
+          if (!(error instanceof RangeError)) throw error;
+          formatter = new Intl.NumberFormat(undefined, formatterOptions);
+        }
+        return acc.concat(formatter.format(value));
+      }
       const token = `x${unit.replace(/(^.)/, (m) =>
         m.toUpperCase(),
       )}` as FormatDistanceToken;
-      const value = duration[unit];
-      if (value !== undefined && (zero || duration[unit])) {
-        return acc.concat(locale.formatDistance(token, value));
-      }
-      return acc;
+      return acc.concat(locale.formatDistance(token, value));
     }, [] as string[])
     .join(delimiter);
 

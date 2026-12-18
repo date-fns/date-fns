@@ -88,6 +88,8 @@ export interface Duration {
   minutes?: number;
   /** The number of seconds in the duration */
   seconds?: number;
+  /** The number of milliseconds in the duration */
+  milliseconds?: number;
 }
 
 /**

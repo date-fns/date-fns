@@ -5,6 +5,10 @@ import { assertType } from "../_lib/test/index.ts";
 import { sub } from "./index.ts";
 
 describe("sub", () => {
+  it("subtracts milliseconds in a duration", () => {
+    expect(+sub(new Date(3000), { seconds: 2, milliseconds: 5 })).toBe(995);
+  });
+
   it("subtracts the duration from the given date", () => {
     const result = sub(new Date(2017, 5 /* June */, 15, 15, 29, 20), {
       years: 2,
