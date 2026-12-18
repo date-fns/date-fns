@@ -1,4 +1,5 @@
-import { toDate } from "../toDate/index.ts";
+import { millisecondsInMinute } from "../constants/index.ts";
+import { endOfMinute } from "../endOfMinute/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
 /**
@@ -44,7 +45,7 @@ export function endOfHour<
   date: DateArg<DateType>,
   options?: EndOfHourOptions<ResultDate> | undefined,
 ): ResultDate {
-  const _date = toDate(date, options?.in);
-  _date.setMinutes(59, 59, 999);
+  const _date = endOfMinute(date, options);
+  _date.setTime(+_date + (59 - _date.getMinutes()) * millisecondsInMinute);
   return _date;
 }

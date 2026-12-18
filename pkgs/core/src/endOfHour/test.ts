@@ -53,6 +53,13 @@ describe("endOfHour", () => {
       ).toBe("2024-04-10T00:59:59.999-07:00");
     });
 
+    it("stays in the second occurrence of a repeated hour", () => {
+      const result = endOfHour("2024-11-03T06:15:30Z", {
+        in: tz("America/New_York"),
+      });
+      expect(result.toISOString()).toBe("2024-11-03T01:59:59.999-05:00");
+    });
+
     it("resolves the context date type", () => {
       const date = new Date("2024-04-10T07:00:00Z");
       const result = endOfHour(date, {
