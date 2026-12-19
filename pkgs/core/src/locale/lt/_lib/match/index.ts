@@ -77,13 +77,13 @@ const parseDayPatterns = {
 
 const matchDayPeriodPatterns = {
   narrow:
-    /^(pr.\s?p.|pop.|vidurnaktis|(vidurdienis|perpiet)|rytas|(diena|popietė)|vakaras|naktis)/i,
-  any: /^(priešpiet|popiet$|vidurnaktis|(vidurdienis|perpiet)|rytas|(diena|popietė)|vakaras|naktis)/i,
+    /^(pr.\s?p.|pop\.|vidurnaktis|(vidurdienis|perpiet)|rytas|(diena|popietė)|vakaras|naktis)/i,
+  any: /^(priešpiet|popietė?|vidurnaktis|(vidurdienis|perpiet)|rytas|diena|vakaras|naktis)/i,
 };
 const parseDayPeriodPatterns = {
   narrow: {
     am: /^pr/i,
-    pm: /^pop./i,
+    pm: /^pop\.$/i,
     midnight: /^vidurnaktis/i,
     noon: /^(vidurdienis|perp)/i,
     morning: /rytas/i,
