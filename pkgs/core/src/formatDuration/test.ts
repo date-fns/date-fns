@@ -20,6 +20,12 @@ describe("formatDuration", () => {
     expect(formatDuration({ months: 9, days: 2 })).toBe("9 months 2 days");
   });
 
+  it("preserves the sign and uses singular units for negative one", () => {
+    expect(
+      formatDuration({ weeks: -1, days: -1, hours: -2 }, { delimiter: ", " }),
+    ).toBe("-1 week, -1 day, -2 hours");
+  });
+
   it("allows to customize the format", () => {
     expect(
       formatDuration(

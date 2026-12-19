@@ -14,7 +14,7 @@ const formatDistanceLocale: FormatDistanceLocale<FormatDistanceTokenValue> = {
   },
 
   xSeconds: {
-    one: "1 second",
+    one: "{{count}} second",
     other: "{{count}} seconds",
   },
 
@@ -26,62 +26,62 @@ const formatDistanceLocale: FormatDistanceLocale<FormatDistanceTokenValue> = {
   },
 
   xMinutes: {
-    one: "1 minute",
+    one: "{{count}} minute",
     other: "{{count}} minutes",
   },
 
   aboutXHours: {
-    one: "about 1 hour",
+    one: "about {{count}} hour",
     other: "about {{count}} hours",
   },
 
   xHours: {
-    one: "1 hour",
+    one: "{{count}} hour",
     other: "{{count}} hours",
   },
 
   xDays: {
-    one: "1 day",
+    one: "{{count}} day",
     other: "{{count}} days",
   },
 
   aboutXWeeks: {
-    one: "about 1 week",
+    one: "about {{count}} week",
     other: "about {{count}} weeks",
   },
 
   xWeeks: {
-    one: "1 week",
+    one: "{{count}} week",
     other: "{{count}} weeks",
   },
 
   aboutXMonths: {
-    one: "about 1 month",
+    one: "about {{count}} month",
     other: "about {{count}} months",
   },
 
   xMonths: {
-    one: "1 month",
+    one: "{{count}} month",
     other: "{{count}} months",
   },
 
   aboutXYears: {
-    one: "about 1 year",
+    one: "about {{count}} year",
     other: "about {{count}} years",
   },
 
   xYears: {
-    one: "1 year",
+    one: "{{count}} year",
     other: "{{count}} years",
   },
 
   overXYears: {
-    one: "over 1 year",
+    one: "over {{count}} year",
     other: "over {{count}} years",
   },
 
   almostXYears: {
-    one: "almost 1 year",
+    one: "almost {{count}} year",
     other: "almost {{count}} years",
   },
 };
@@ -92,10 +92,9 @@ export const formatDistance: FormatDistanceFn = (token, count, options) => {
   const tokenValue = formatDistanceLocale[token];
   if (typeof tokenValue === "string") {
     result = tokenValue;
-  } else if (count === 1) {
-    result = tokenValue.one;
   } else {
-    result = tokenValue.other.replace("{{count}}", count.toString());
+    const template = Math.abs(count) === 1 ? tokenValue.one : tokenValue.other;
+    result = template.replace("{{count}}", count.toString());
   }
 
   if (options?.addSuffix) {
