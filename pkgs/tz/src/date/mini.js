@@ -5,8 +5,8 @@ import { tzOffset } from "../tzOffset/index.ts";
 //
 // The external date (`this`) stores the real timestamp. It is the value used by
 // `getTime()`, `valueOf()`, UTC getters/setters, comparisons, and arithmetic.
-// Its local getters are not used for target-zone fields because they would read
-// the timestamp through the system time zone.
+// Its local getters follow the current system zone and are used only when
+// no explicit target zone was supplied.
 //
 // The internal date (`this.internal`) stores the target-zone wall-clock fields.
 // We read and write those fields through UTC getters/setters so the host system
@@ -130,11 +130,14 @@ Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
   if (method.startsWith("get")) {
     // Delegate to internal date's UTC method
     TZDateMini.prototype[method] = function () {
+      if (this.timeZone === undefined) return Date.prototype[method].call(this);
       return this.internal[utcMethod]();
     };
   } else {
     // Assign regular setter
     TZDateMini.prototype[method] = function () {
+      // The system zone may have changed since the last write.
+      if (this.timeZone === undefined) syncToInternal(this);
       Date.prototype[utcMethod].apply(this.internal, arguments);
       syncFromInternal(this);
       return +this;
