@@ -796,6 +796,14 @@ describe("TZDate", () => {
     });
 
     describe("setDate", () => {
+      it("matches native Date for historical system offsets", () => {
+        const date = new TZDate(beforeGMTDateStr);
+        const expected = new Date(beforeGMTDateStr);
+        const day = expected.getDate() - 1;
+        expect(date.setDate(day)).toBe(expected.setDate(day));
+        expect(+date).toBe(+expected);
+      });
+
       it("sets the date in the timezone", () => {
         {
           const date = new TZDate(2020, 0, 1, "Asia/Singapore");

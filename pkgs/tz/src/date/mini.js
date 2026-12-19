@@ -65,9 +65,8 @@ export class TZDateMini extends Date {
         // Set it as external date.
         this.setTime(+new Date(...args));
 
-        // Adjust internal and external dates considering that we might have
-        // landed on the DST hour.
-        adjustToSystemTZ(this, args);
+        // Native Date already resolved local gaps and repeated hours.
+        if (this.timeZone !== undefined) adjustToSystemTZ(this, args);
       }
     }
   }
@@ -134,10 +133,13 @@ Object.getOwnPropertyNames(Date.prototype).forEach((method) => {
       return this.internal[utcMethod]();
     };
   } else {
-    // Assign regular setter
+    // Only explicit zones need to interpret the fields as UTC internally.
     TZDateMini.prototype[method] = function () {
-      // The system zone may have changed since the last write.
-      if (this.timeZone === undefined) syncToInternal(this);
+      if (this.timeZone === undefined) {
+        Date.prototype[method].apply(this, arguments);
+        syncToInternal(this);
+        return +this;
+      }
       Date.prototype[utcMethod].apply(this.internal, arguments);
       syncFromInternal(this);
       return +this;

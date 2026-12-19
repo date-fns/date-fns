@@ -32,3 +32,10 @@ process.env.TZ = "America/New_York";
 const historical = new Date("1880-01-18T00:00:00Z");
 assert.equal(tzOffset(undefined, historical), -(296 + 2 / 60));
 assert.ok(Number.isNaN(tzOffset(undefined, new Date(NaN))));
+
+// Kathmandu advanced from 00:00 to 00:15 on January 1, 1986.
+const tomorrow = new TZDate("1986-01-01T18:20:34.567Z");
+const expected = new Date(+tomorrow);
+process.env.TZ = "Asia/Kathmandu";
+assert.equal(tomorrow.setDate(1), expected.setDate(1));
+assert.equal(+new TZDateMini(1986, 0, 1, 0, 5), +new Date(1986, 0, 1, 0, 5));
