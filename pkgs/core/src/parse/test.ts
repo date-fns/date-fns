@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
 import { assertType } from "../_lib/test/index.ts";
+import { hu } from "../locale/hu/index.ts";
+import { kn } from "../locale/kn/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
 
@@ -881,6 +883,19 @@ describe("parse", () => {
   });
 
   describe("day of week (formatting)", () => {
+    it.each([
+      { locale: hu, label: "Cs", day: 4 },
+      { locale: hu, label: "C", day: 4 },
+      { locale: kn, label: "ಮಂ", day: 2 },
+      { locale: kn, label: "ಮ", day: 2 },
+    ])(
+      "parses the narrow weekday $label in $locale.code",
+      ({ locale, label, day }) => {
+        const result = parse(label, "EEEEE", referenceDate, { locale });
+        expect(result.getDay()).toBe(day);
+      },
+    );
+
     it("abbreviated", () => {
       const result = parse("Mon", "E", referenceDate);
       expect(result).toEqual(new Date(1986, 2 /* Mar */, 31));

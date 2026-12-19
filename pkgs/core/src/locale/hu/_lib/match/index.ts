@@ -64,7 +64,7 @@ const parseMonthPatterns = {
 };
 
 const matchDayPatterns = {
-  narrow: /^([vhkpc]|sz|cs|sz)/i,
+  narrow: /^([vhkp]|sz|cs?)/i,
   short: /^([vhkp]|sze|cs|szo)/i,
   abbreviated: /^([vhkp]|sze|cs|szo)/i,
   wide: /^(vasárnap|hétfő|kedd|szerda|csütörtök|péntek|szombat)/i,
