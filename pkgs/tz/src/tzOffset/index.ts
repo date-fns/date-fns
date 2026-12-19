@@ -20,10 +20,27 @@ const offsetCache: Record<string, number> = {};
  * @returns UTC offset in minutes (e.g., `480` for date in UTC+8).
  */
 export function tzOffset(timeZone: string | undefined, date: Date): number {
+  if (timeZone === undefined) {
+    // Use a native Date to read the current system zone even for TZDate inputs.
+    const local = new Date(+date);
+    const seconds = local.getSeconds() - local.getUTCSeconds();
+    if (seconds === 0) return -local.getTimezoneOffset() || 0;
+
+    // Historical offsets can include seconds. Compare the local and UTC
+    // clocks, accounting for midnight and the Saturday/Sunday boundary.
+    const days = local.getDay() - local.getUTCDay();
+    const hours =
+      (days === 6 ? -1 : days === -6 ? 1 : days) * 24 +
+      local.getHours() -
+      local.getUTCHours();
+    const minutes = hours * 60 + local.getMinutes() - local.getUTCMinutes();
+    return (minutes * 60 + seconds) / 60;
+  }
+
   try {
     // Create `Intl.DateTimeFormat` with `"longOffset"` that gives us consistent
     // date strings like `"5/19/2026, GMT-08:00"`.
-    const format = (offsetFormatCache[timeZone!] ||= new Intl.DateTimeFormat(
+    const format = (offsetFormatCache[timeZone] ||= new Intl.DateTimeFormat(
       "en-US",
       { timeZone, timeZoneName: "longOffset" },
     ).format);
@@ -39,9 +56,9 @@ export function tzOffset(timeZone: string | undefined, date: Date): number {
   } catch {
     // Fallback to manual parsing if the runtime doesn't support
     // `±HH:MM/±HHMM/±HH`. See: https://github.com/nodejs/node/issues/53419.
-    if (timeZone! in offsetCache) return offsetCache[timeZone!]!;
+    if (timeZone in offsetCache) return offsetCache[timeZone]!;
     const captures = timeZone?.match(offsetRe);
-    if (captures) return calcOffset(timeZone!, captures.slice(1));
+    if (captures) return calcOffset(timeZone, captures.slice(1));
 
     return NaN;
   }
