@@ -144,7 +144,7 @@ new TZDate(2022, 2, 13, "Asia/Singapore").timeZone;
 // "Asia/Singapore"
 ```
 
-The property might be `undefined` when created without a time zone:
+When you omit the time zone, `timeZone` remains `undefined`. Like a native `Date`, the instance follows changes to the system time zone. Pass an explicit time zone to keep local fields in that zone.
 
 ```ts
 new TZDate().timeZone;

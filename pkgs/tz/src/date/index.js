@@ -1,4 +1,5 @@
 import { tzName } from "../tzName/index.ts";
+import { tzOffset } from "../tzOffset/index.ts";
 import { TZDateMini } from "./mini.js";
 
 export class TZDate extends TZDateMini {
@@ -15,7 +16,7 @@ export class TZDate extends TZDateMini {
   toISOString() {
     const [sign, hours, minutes] = this.tzComponents();
     const tz = `${sign}${hours}:${minutes}`;
-    return this.internal.toISOString().slice(0, -1) + tz;
+    return wallTime(this).toISOString().slice(0, -1) + tz;
   }
 
   toString() {
@@ -25,14 +26,14 @@ export class TZDate extends TZDateMini {
 
   toDateString() {
     // toUTCString returns RFC 7231 ("Mon, 12 Aug 2024 23:36:08 GMT")
-    const [day, date, month, year] = this.internal.toUTCString().split(" ");
+    const [day, date, month, year] = wallTime(this).toUTCString().split(" ");
     // "Tue Aug 13 2024"
     return `${day?.slice(0, -1) /* Remove "," */} ${month} ${date} ${year}`;
   }
 
   toTimeString() {
     // toUTCString returns RFC 7231 ("Mon, 12 Aug 2024 23:36:08 GMT")
-    const time = this.internal.toUTCString().split(" ")[4];
+    const time = wallTime(this).toUTCString().split(" ")[4];
     const [sign, hours, minutes] = this.tzComponents();
     // "07:42:23 GMT+0800 (Singapore Standard Time)"
     return `${time} GMT${sign}${hours}${minutes} (${tzName(
@@ -87,4 +88,10 @@ export class TZDate extends TZDateMini {
   }
 
   //#endregion
+}
+
+// A local date follows the current system zone, even after construction.
+function wallTime(date) {
+  if (date.timeZone !== undefined) return date.internal;
+  return new Date(+date + Math.round(tzOffset(undefined, date) * 60_000));
 }
