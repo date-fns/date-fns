@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { bs } from "../locale/bs/index.ts";
+import { sr } from "../locale/sr/index.ts";
+import { srLatn } from "../locale/sr-Latn/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -528,6 +531,16 @@ describe("parse", () => {
   });
 
   describe("month (formatting)", () => {
+    it.each([bs, sr, srLatn])(
+      "distinguishes narrow months starting with 1 in $code",
+      (locale) => {
+        for (const month of [1, 10, 11, 12]) {
+          const result = parse(`${month}.`, "MMMMM", referenceDate, { locale });
+          expect(result.getMonth()).toBe(month - 1);
+        }
+      },
+    );
+
     it("numeric", () => {
       const result = parse("6", "M", referenceDate);
       expect(result).toEqual(new Date(1986, 5 /* Jun */, 1));
