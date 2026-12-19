@@ -4,7 +4,7 @@ import { buildMatchFn } from "../../../_lib/buildMatchFn/index.ts";
 import { buildMatchPatternFn } from "../../../_lib/buildMatchPatternFn/index.ts";
 
 const matchOrdinalNumberPattern =
-  /^(\d+)(-?[врмт][аи]|-?т?(ен|на)|-?(ев|ева))?/i;
+  /^(\d+)(-?[врмт][аи]|-[врт]о|-?т?(ен|на)|-?(ев|ева))?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
