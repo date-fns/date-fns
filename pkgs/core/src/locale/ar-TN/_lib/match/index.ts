@@ -82,19 +82,18 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(ص|ع|ن ل|ل|(في|مع) (صباح|قايلة|عشية|ليل))/,
-  any: /^([صع]|نص الليل|قايلة|(في|مع) (صباح|قايلة|عشية|ليل))/,
+  any: /^(نص الليل|ن ل|بعد القايلة|(?:في|مع) (?:ال)?(?:صباح|قايلة|عشية|ليل)|قايلة|[صعل])/,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^ص/,
-    pm: /^ع/,
-    midnight: /نص الليل/,
-    noon: /قايلة/,
-    afternoon: /بعد القايلة/,
-    morning: /صباح/,
-    evening: /عشية/,
-    night: /ليل/,
+    am: /^ص$/,
+    pm: /^ع$/,
+    midnight: /^(نص الليل|ن ل)$/,
+    noon: /^(?:(?:في|مع) (?:ال)?)?قايلة$/,
+    afternoon: /^بعد القايلة$/,
+    morning: /صباح$/,
+    evening: /عشية$/,
+    night: /ليل$|^ل$/,
   },
 };
 
