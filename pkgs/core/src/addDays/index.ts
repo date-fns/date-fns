@@ -17,6 +17,12 @@ export interface AddDaysOptions<
  * @description
  * Add the specified number of days to the given date.
  *
+ * With a plain `Date` and no time zone context, this changes the local calendar
+ * date in the system time zone. It is not the same as adding 24 hours per day.
+ * For a nonzero change, if the target local time occurs twice, the earlier
+ * occurrence is used. If it is skipped, the result moves forward by the size
+ * of the gap.
+ *
  * **You don't need date-fns\***:
  *
  * Temporal has a built-in `add` method on all its classes:
