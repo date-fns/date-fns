@@ -403,6 +403,17 @@ describe("intlFormatDistance", () => {
     });
 
     describe("works with single year", () => {
+      it("uses years in both directions across four calendar quarters", () => {
+        const earlier = new Date(2024, 2, 31, 12);
+        const later = new Date(2025, 0, 1, 12);
+
+        expect(intlFormatDistance(later, earlier)).toBe("next year");
+        expect(intlFormatDistance(earlier, later)).toBe("last year");
+        expect(
+          intlFormatDistance(earlier, later, { unit: "quarter" }),
+        ).toBe("4 quarters ago");
+      });
+
       it("works with future", () => {
         const result = intlFormatDistance(
           new Date(1987, 1, 2),

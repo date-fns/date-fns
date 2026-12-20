@@ -182,9 +182,10 @@ export function intlFormatDistance(
       value = differenceInCalendarMonths(laterDate_, earlierDate_);
       unit = "month";
     } else if (Math.abs(diffInSeconds) < secondsInYear) {
-      if (differenceInCalendarQuarters(laterDate_, earlierDate_) < 4) {
+      const quarters = differenceInCalendarQuarters(laterDate_, earlierDate_);
+      if (Math.abs(quarters) < 4) {
         // To filter out cases that are less than a year but match 4 quarters
-        value = differenceInCalendarQuarters(laterDate_, earlierDate_);
+        value = quarters;
         unit = "quarter";
       } else {
         value = differenceInCalendarYears(laterDate_, earlierDate_);
