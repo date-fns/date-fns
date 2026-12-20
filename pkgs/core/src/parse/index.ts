@@ -305,6 +305,10 @@ const unescapedLatinCharacterRegExp = /[a-zA-Z]/;
  *    using `pt-BR` locale: `P` => `dd/MM/yyyy`
  *    using `pt-BR` locale: `p` => `HH:mm`
  *
+ * Fractional seconds are read up to the width of the `S` token and truncated
+ * to millisecond precision. For example, `ss.SSS` parses `05.6` as 5 seconds
+ * and 600 milliseconds.
+ *
  * Values will be assigned to the date in the descending order of its unit's priority.
  * Units of an equal priority overwrite each other in the order of appearance.
  *

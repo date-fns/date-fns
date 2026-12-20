@@ -1,14 +1,17 @@
 import { Parser } from "../Parser.ts";
 import type { ParseFlags, ParseResult } from "../types.ts";
-import { mapValue, parseNDigits } from "../utils.ts";
 
 export class FractionOfSecondParser extends Parser<number> {
   priority = 30;
 
   parse(dateString: string, token: string): ParseResult<number> {
-    const valueCallback = (value: number) =>
-      Math.trunc(value * Math.pow(10, -token.length + 3));
-    return mapValue(parseNDigits(token.length, dateString), valueCallback);
+    const digits = dateString.slice(0, token.length).match(/^\d+/)?.[0];
+    if (!digits) return null;
+
+    return {
+      value: Number(digits.slice(0, 3).padEnd(3, "0")),
+      rest: dateString.slice(digits.length),
+    };
   }
 
   set<DateType extends Date>(
