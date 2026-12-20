@@ -46,6 +46,12 @@ describe("tzOffset", () => {
     expect(tzOffset(undefined, date)).toBe(-date.getTimezoneOffset() || 0);
   });
 
+  it("keeps the local time zone distinct from the string 'undefined'", () => {
+    const date = new Date("2020-01-15T05:00:00Z");
+    expect(tzOffset(undefined, date)).toBe(-date.getTimezoneOffset() || 0);
+    expect(tzOffset("undefined", date)).toBeNaN();
+  });
+
   it("returns 0 if the offset is 0", () => {
     const date = new Date("2020-01-15T00:00:00Z");
     expect(tzOffset("Europe/London", date)).toBe(0);
