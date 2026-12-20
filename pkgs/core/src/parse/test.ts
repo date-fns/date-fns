@@ -1541,6 +1541,21 @@ describe("parse", () => {
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 10, 32, 0, 123));
     });
 
+    it("scales fractional seconds by the number of digits read", () => {
+      expect(parse("6", "SS", referenceDate).getMilliseconds()).toBe(600);
+      expect(parse("6", "SSS", referenceDate).getMilliseconds()).toBe(600);
+      expect(parse("67", "SSS", referenceDate).getMilliseconds()).toBe(670);
+    });
+
+    it("preserves leading zeros in a short fraction before a time zone", () => {
+      const result = parse(
+        "2016-11-25T16:38:38.06+02:00",
+        "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        referenceDate,
+      );
+      expect(result).toEqual(new Date("2016-11-25T16:38:38.060+02:00"));
+    });
+
     it("specified amount of digits", () => {
       const result = parse("567890", "SSSSSS", referenceDate);
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 10, 32, 0, 567));
