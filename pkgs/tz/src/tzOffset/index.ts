@@ -1,4 +1,5 @@
-const offsetFormatCache: Record<string, Intl.DateTimeFormat["format"]> = {};
+const localTimeZone = Symbol("localTimeZone");
+const offsetFormatCache: Record<PropertyKey, Intl.DateTimeFormat["format"]> = {};
 
 const offsetCache: Record<string, number> = {};
 
@@ -23,7 +24,8 @@ export function tzOffset(timeZone: string | undefined, date: Date): number {
   try {
     // Create `Intl.DateTimeFormat` with `"longOffset"` that gives us consistent
     // date strings like `"5/19/2026, GMT-08:00"`.
-    const format = (offsetFormatCache[timeZone!] ||= new Intl.DateTimeFormat(
+    const key = timeZone ?? localTimeZone;
+    const format = (offsetFormatCache[key] ||= new Intl.DateTimeFormat(
       "en-US",
       { timeZone, timeZoneName: "longOffset" },
     ).format);
