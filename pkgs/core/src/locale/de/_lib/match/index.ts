@@ -80,13 +80,13 @@ const matchDayPeriodPatterns = {
 const parseDayPeriodPatterns = {
   any: {
     am: /^v/i,
-    pm: /^n/i,
+    pm: /^(nm|nachm)/i,
     midnight: /^Mitte/i,
     noon: /^Mitta/i,
     morning: /morgens/i,
     afternoon: /nachmittags/i, // will never be matched. Afternoon is matched by `pm`
     evening: /abends/i,
-    night: /nachts/i, // will never be matched. Night is matched by `pm`
+    night: /nachts/i,
   },
 };
 
