@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(មុន|នៃ)គ្រិស្តសករាជ/i,
 };
 const parseEraPatterns = {
-  any: [/^(ម|មុន)គ\.?ស/i, /^(នៃ)?គ\.?ស/i] as const,
+  any: [/^ម/i, /^(នៃ|គ)/i] as const,
 };
 
 const matchQuarterPatterns = {

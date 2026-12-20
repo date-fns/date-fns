@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { km } from "../locale/km/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -31,6 +32,21 @@ describe("parse", () => {
   });
 
   describe("era", () => {
+    it.each([
+      { label: "មុនគ្រិស្តសករាជ", year: -2023 },
+      { label: "នៃគ្រិស្តសករាជ", year: 2024 },
+    ])("parses the Khmer wide era $label", ({ label, year }) => {
+      const result = parse(`${label} 2024`, "GGGG y", referenceDate, {
+        locale: km,
+      });
+      expect(result.getFullYear()).toBe(year);
+    });
+
+    it("parses the narrow Khmer era before year 1", () => {
+      const result = parse("ម.គស", "GGGGG", referenceDate, { locale: km });
+      expect(result.getFullYear()).toBe(0);
+    });
+
     it("abbreviated", () => {
       const result = parse("10000 BC", "yyyyy G", referenceDate);
       expect(result).toEqual(new Date(-9999, 0 /* Jan */, 1));
