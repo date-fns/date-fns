@@ -27,8 +27,8 @@ const parseQuarterPatterns = {
 const matchMonthPatterns = {
   narrow: /^[jfmásónd]/i,
   abbreviated:
-    /^(jan\.|feb\.|mars\.|apríl\.|maí|júní|júlí|águst|sep\.|oct\.|nov\.|dec\.)/i,
-  wide: /^(januar|febrúar|mars|apríl|maí|júní|júlí|águst|september|október|nóvember|desember)/i,
+    /^(jan\.|feb\.|mars\.?|apríl\.?|maí|júní|júlí|ág[uú]st|sept?\.|o[ck]t\.|n[oó]v\.|de[cs]\.)/i,
+  wide: /^(jan[uú]ar|febrúar|mars|apríl|maí|júní|júlí|ág[uú]st|september|október|nóvember|desember)/i,
 };
 
 const parseMonthPatterns = {
@@ -54,9 +54,9 @@ const parseMonthPatterns = {
     /^maí/i,
     /^jún/i,
     /^júl/i,
-    /^áu/i,
+    /^ág/i,
     /^s/i,
-    /^ó/i,
+    /^[oó]/i,
     /^n/i,
     /^d/i,
   ] as const,
