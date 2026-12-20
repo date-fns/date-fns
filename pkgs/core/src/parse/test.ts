@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
 import { assertType } from "../_lib/test/index.ts";
+import { hr } from "../locale/hr/index.ts";
+import { srLatn } from "../locale/sr-Latn/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
 
@@ -1216,6 +1218,21 @@ describe("parse", () => {
   });
 
   describe("AM, PM, noon, midnight", () => {
+    it.each([hr, srLatn])(
+      "distinguishes midnight from PM in $code",
+      (locale) => {
+        for (const label of ["ponoć", "ponoc"]) {
+          const result = parse(`12:30 ${label}`, "h:mm b", referenceDate, {
+            locale,
+          });
+          expect(result).toEqual(new Date(1986, 3, 4, 0, 30));
+        }
+        expect(parse("12:30 PM", "h:mm b", referenceDate, { locale })).toEqual(
+          new Date(1986, 3, 4, 12, 30),
+        );
+      },
+    );
+
     it("abbreviated", () => {
       const result = parse("noon", "b", referenceDate);
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 12));

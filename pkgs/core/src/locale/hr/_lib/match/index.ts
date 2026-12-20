@@ -91,7 +91,7 @@ const matchDayPeriodPatterns = {
 const parseDayPeriodPatterns = {
   any: {
     am: /^a/i,
-    pm: /^p/i,
+    pm: /^pm$/i,
     midnight: /^pono/i,
     noon: /^pod/i,
     morning: /jutro/i,
