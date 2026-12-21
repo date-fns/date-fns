@@ -72,4 +72,21 @@ describe("formatISODuration", () => {
 
     expect(result).toBe("P0Y0M0DT0H0M0S");
   });
+
+  it("treats null units as missing", () => {
+    // @ts-expect-error - JavaScript callers can pass null
+    const result = formatISODuration({ hours: null, seconds: 1.5 });
+
+    expect(result).toBe("P0Y0M0DT0H0M1.5S");
+  });
+
+  it("throws a RangeError for non-numeric units", () => {
+    // @ts-expect-error - JavaScript callers can pass strings
+    expect(() => formatISODuration({ hours: "bear" })).toThrow(RangeError);
+  });
+
+  it("throws a RangeError for non-finite units", () => {
+    expect(() => formatISODuration({ years: NaN })).toThrow(RangeError);
+    expect(() => formatISODuration({ seconds: Infinity })).toThrow(RangeError);
+  });
 });
