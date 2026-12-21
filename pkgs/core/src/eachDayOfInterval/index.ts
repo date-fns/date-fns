@@ -35,6 +35,10 @@ export type EachDayOfIntervalResult<
  * @description
  * Return the array of dates within the specified time interval.
  *
+ * The first day used for stepping is the calendar day of the earlier endpoint.
+ * A reversed interval returns the same days in reverse order, and a negative
+ * `step` flips that order without changing which days are included.
+ *
  * **You don't need date-fns\***:
  *
  * Temporal doesn't have a built-in alternative for enumerating each day in an interval, so you still need date-fns for this.
