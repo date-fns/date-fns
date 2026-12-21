@@ -72,19 +72,20 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|mi|n|(san|aig) (madainn|feasgar|feasgar|oidhche))/i,
-  any: /^([ap]\.?\s?m\.?|meadhan oidhche|meadhan là|(san|aig) (madainn|feasgar|feasgar|oidhche))/i,
+  narrow:
+    /^(m\.o\.|m\.l\.|sa mhadainn|feasgar|air an oidhche|(san|aig) (madainn|feasgar|oidhche)|mi|[mfapn])/i,
+  any: /^(meadhan oidhche|meadhan là|sa mhadainn|feasgar|air an oidhche|(san|aig) (madainn|feasgar|oidhche)|[mf]\.|[ap]\.?\s?m\.?)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^m/i,
-    pm: /^f/i,
-    midnight: /^meadhan oidhche/i,
-    noon: /^meadhan là/i,
-    morning: /sa mhadainn/i,
+    am: /^(m\.?|a(\.?\s?m\.?)?)$/i,
+    pm: /^(f\.?|p(\.?\s?m\.?)?)$/i,
+    midnight: /^(meadhan oidhche|m\.o\.|mi)/i,
+    noon: /^(meadhan là|m\.l\.|n)/i,
+    morning: /mhadainn|madainn/i,
     afternoon: /feasgar/i,
     evening: /feasgar/i,
-    night: /air an oidhche/i,
+    night: /oidhche/i,
   },
 };
 

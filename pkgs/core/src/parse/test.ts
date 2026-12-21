@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { gd } from "../locale/gd/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -1166,6 +1167,21 @@ describe("parse", () => {
   });
 
   describe("AM, PM", () => {
+    it.each([
+      ["8 M.", "h a", 8],
+      ["5 F.", "h a", 17],
+      ["5 f", "h aaaaa", 17],
+      ["12 m.o.", "h bbbbb", 0],
+      ["12 m.l.", "h bbbbb", 12],
+      ["12 meadhan là", "h b", 12],
+      ["8 sa mhadainn", "h B", 8],
+      ["5 feasgar", "h B", 17],
+      ["2 air an oidhche", "h B", 2],
+    ])("parses Scottish Gaelic day periods in %s", (input, pattern, hour) => {
+      const result = parse(input, pattern, referenceDate, { locale: gd });
+      expect(result).toEqual(new Date(1986, 3, 4, hour));
+    });
+
     it("abbreviated", () => {
       const result = parse("5 AM", "h a", referenceDate);
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 5));
