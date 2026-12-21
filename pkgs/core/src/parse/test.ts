@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { ka } from "../locale/ka/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -1256,6 +1257,19 @@ describe("parse", () => {
   });
 
   describe("flexible day period", () => {
+    it.each([
+      ["5 p", "h aaaaa", 17],
+      ["12 შუაღამით", "h b", 0],
+      ["12 შუადღისას", "h bbbb", 12],
+      ["8 დილით", "h B", 8],
+      ["2 ნაშუადღევს", "h B", 14],
+      ["8 საღამოს", "h B", 20],
+      ["2 ღამით", "h B", 2],
+    ])("parses Georgian day periods in %s", (input, pattern, hour) => {
+      const result = parse(input, pattern, referenceDate, { locale: ka });
+      expect(result).toEqual(new Date(1986, 3, 4, hour));
+    });
+
     it("abbreviated", () => {
       const result = parse("2 at night", "h B", referenceDate);
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 2));

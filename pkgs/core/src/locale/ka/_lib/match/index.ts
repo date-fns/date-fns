@@ -57,7 +57,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^([ap]\.?\s?m\.?|შუაღ|დილ)/i,
+  any: /^([ap](?:\.?\s?m\.?)?|შუაღ(ამით|ამე)?|შუადღ(ისას|ე)|დილ(ით|ა)?|ნაშუადღევს|საღამოს?|ღამ(ით|ე))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
