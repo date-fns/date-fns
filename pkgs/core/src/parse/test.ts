@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { kk } from "../locale/kk/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -1256,6 +1257,24 @@ describe("parse", () => {
   });
 
   describe("flexible day period", () => {
+    it.each([
+      ["12 түс", "h bbbbb", 12],
+      ["2 күн", "h BBBBB", 14],
+      ["3 Т. К.", "h a", 15],
+    ])("parses Kazakh day periods in %s", (input, pattern, hour) => {
+      const result = parse(input, pattern, referenceDate, { locale: kk });
+      expect(result).toEqual(new Date(1986, 3, 4, hour));
+    });
+
+    it("distinguishes Kazakh noon from the afternoon", () => {
+      expect(kk.match.dayPeriod("түсте")?.value).toBe("noon");
+      expect(kk.match.dayPeriod("күндіз")?.value).toBe("afternoon");
+    });
+
+    it("rejects unexpected text before a Kazakh day period", () => {
+      expect(kk.match.dayPeriod("xтүн")).toBeNull();
+    });
+
     it("abbreviated", () => {
       const result = parse("2 at night", "h B", referenceDate);
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 2));

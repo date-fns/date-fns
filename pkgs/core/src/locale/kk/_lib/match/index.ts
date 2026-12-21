@@ -94,19 +94,16 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow:
-    /^Т\.?\s?[ДК]\.?|түн ортасында|((түсте|таңертең|таңда|таңертең|таңмен|таң|күндіз|күн|кеште|кеш|түнде|түн)\.?)/i,
-  wide: /^Т\.?\s?[ДК]\.?|түн ортасында|((түсте|таңертең|таңда|таңертең|таңмен|таң|күндіз|күн|кеште|кеш|түнде|түн)\.?)/i,
-  any: /^Т\.?\s?[ДК]\.?|түн ортасында|((түсте|таңертең|таңда|таңертең|таңмен|таң|күндіз|күн|кеште|кеш|түнде|түн)\.?)/i,
+  any: /^(Т\.?\s?[ДК]\.?|түн ортасы(нда)?|(түсте|түс|таңертең|таңда|таңмен|таң|күндіз|күн|кеште|кеш|түнде|түн)\.?)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^ТД/i,
-    pm: /^ТК/i,
+    am: /^Т\.?\s?Д/i,
+    pm: /^Т\.?\s?К/i,
     midnight: /^түн орта/i,
-    noon: /^күндіз/i,
+    noon: /^түс/i,
     morning: /таң/i,
-    afternoon: /түс/i,
+    afternoon: /^күн/i,
     evening: /кеш/i,
     night: /түн/i,
   },
@@ -150,7 +147,7 @@ export const match: Match = {
 
   dayPeriod: buildMatchFn({
     matchPatterns: matchDayPeriodPatterns,
-    defaultMatchWidth: "wide",
+    defaultMatchWidth: "any",
     parsePatterns: parseDayPeriodPatterns,
     defaultParseWidth: "any",
   }),
