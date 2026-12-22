@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parse } from "./index.ts";
+import { enUS } from "../locale/en-US/index.ts";
 import { assertType } from "../_lib/test/index.ts";
 import { UTCDate } from "@date-fns/utc";
 import { TZDate, tz } from "@date-fns/tz";
@@ -816,6 +817,22 @@ describe("parse", () => {
   });
 
   describe("day of year", () => {
+    it("passes the day of year unit to the ordinal matcher", () => {
+      const result = parse("200th", "Do", referenceDate, {
+        locale: {
+          ...enUS,
+          match: {
+            ...enUS.match,
+            ordinalNumber: (input, options) =>
+              options?.unit === "dayOfYear"
+                ? enUS.match.ordinalNumber(input, options)
+                : null,
+          },
+        },
+      });
+      expect(result).toEqual(new Date(1986, 6, 19));
+    });
+
     it("numeric", () => {
       const result = parse("200", "D", referenceDate, {
         useAdditionalDayOfYearTokens: true,
