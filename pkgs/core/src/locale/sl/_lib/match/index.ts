@@ -7,6 +7,7 @@ const matchOrdinalNumberPattern = /^(\d+)\./i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
+  narrow: /^(pr\. n\. št\.|po n\. št\.)/i,
   abbreviated: /^(pr\. n\. št\.|po n\. št\.)/i,
   wide: /^(pred Kristusom|pred na[sš]im [sš]tetjem|po Kristusu|po na[sš]em [sš]tetju|na[sš]ega [sš]tetja)/i,
 };
