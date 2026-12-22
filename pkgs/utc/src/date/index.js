@@ -33,25 +33,30 @@ export class UTCDate extends UTCDateMini {
   }
 
   toLocaleString(locales, options) {
-    return Date.prototype.toLocaleString.call(this, locales, {
-      timeZone: "UTC",
-      ...options,
-    });
+    return Date.prototype.toLocaleString.call(this, locales, withUTC(options));
   }
 
   toLocaleDateString(locales, options) {
-    return Date.prototype.toLocaleDateString.call(this, locales, {
-      timeZone: "UTC",
-      ...options,
-    });
+    return Date.prototype.toLocaleDateString.call(
+      this,
+      locales,
+      withUTC(options),
+    );
   }
 
   toLocaleTimeString(locales, options) {
-    return Date.prototype.toLocaleTimeString.call(this, locales, {
-      timeZone: "UTC",
-      ...options,
-    });
+    return Date.prototype.toLocaleTimeString.call(
+      this,
+      locales,
+      withUTC(options),
+    );
   }
+}
+
+function withUTC(options) {
+  const result = { ...options };
+  if (result.timeZone === undefined) result.timeZone = "UTC";
+  return result;
 }
 
 var weekdayFormat = new Intl.DateTimeFormat("en-US", {

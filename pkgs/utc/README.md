@@ -65,6 +65,8 @@ Even though `UTCDate` has a complete API, developers rarely use the formatter fu
 
 `UTCDate` mirrors all the `Date` API, so refer to the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) for the full list of methods and properties.
 
+`toLocaleString`, `toLocaleDateString`, and `toLocaleTimeString` use UTC when the `timeZone` option is omitted or `undefined`. Pass a time zone such as `"Asia/Kolkata"` to format the date in that zone.
+
 ### `utc`
 
 The `utc` function allows to specify the context for the [date-fns] functions (**starting from date-fns@4**):
