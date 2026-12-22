@@ -2,7 +2,7 @@ import type { FormatLong } from "../../../types.ts";
 import { buildFormatLongFn } from "../../../_lib/buildFormatLongFn/index.ts";
 
 const dateFormats = {
-  full: "EEEE, y'ko' MMMM'ren' d'a' y'ren'",
+  full: "EEEE, y'ko' MMMM'ren' d'a'",
   long: "y'ko' MMMM'ren' d'a'",
   medium: "y MMM d",
   short: "yy/MM/dd",
