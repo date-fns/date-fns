@@ -83,8 +83,8 @@ const parseDayPeriodPatterns = {
   any: {
     am: /^a/i,
     pm: /^p/i,
-    midnight: /^mn/i,
-    noon: /^md/i,
+    midnight: /^(mn|medianoite)/i,
+    noon: /^(md|mediod[ií]a)/i,
     morning: /mañ[aá]/i,
     afternoon: /tarde/i,
     evening: /tardiña/i,
