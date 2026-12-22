@@ -72,12 +72,12 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|minwit|midi|mat\.?|ap\.?m\.?|swa)/i,
-  any: /^([ap]\.?\s?m\.?|nan maten|nan aprèmidi|nan aswè)/i,
+  narrow: /^(am|pm|minwit|midi|mat\.?|ap\.?m\.?|swa|a|p)/i,
+  any: /^([ap]\.?\s?m\.?|(nan )?(maten|aprèmidi)|nan aswè|swa)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^a/i,
+    am: /^a(?!p)/i,
     pm: /^p/i,
     midnight: /^min/i,
     noon: /^mid/i,
