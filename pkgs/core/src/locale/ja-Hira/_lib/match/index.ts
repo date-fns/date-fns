@@ -8,13 +8,13 @@ const matchOrdinalNumberPattern =
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(B\.?C\.?|A\.?D\.?)/i,
-  abbreviated: /^(きげん[前後]|せいれき)/i,
-  wide: /^(きげん[前後]|せいれき)/i,
+  narrow: /^(B\.?C\.?|A\.?[CD]\.?)/i,
+  abbreviated: /^(きげん(ぜん|ご|前|後)|せいれき)/i,
+  wide: /^(きげん(ぜん|ご|前|後)|せいれき)/i,
 };
 const parseEraPatterns = {
   narrow: [/^B/i, /^A/i] as const,
-  any: [/^(きげんぜん)/i, /^(せいれき|きげんご)/i] as const,
+  any: [/^きげん(ぜん|前)/i, /^(せいれき|きげん(ご|後))/i] as const,
 };
 
 const matchQuarterPatterns = {
