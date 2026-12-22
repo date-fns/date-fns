@@ -19,7 +19,7 @@ export class DayOfYearParser extends Parser<number> {
       case "DD":
         return parseNumericPattern(numericPatterns.dayOfYear, dateString);
       case "Do":
-        return match.ordinalNumber(dateString, { unit: "date" });
+        return match.ordinalNumber(dateString, { unit: "dayOfYear" });
       default:
         return parseNDigits(token.length, dateString);
     }
