@@ -7,8 +7,8 @@ const matchOrdinalNumberPattern = /^(\d+)(\.)/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(e|j)/i,
-  abbreviated: /^(eaa.|jaa.)/i,
+  narrow: /^[ej](aa\.)?/i,
+  abbreviated: /^[ej]aa\./i,
   wide: /^(ennen ajanlaskun alkua|jälkeen ajanlaskun alun)/i,
 };
 const parseEraPatterns = {
