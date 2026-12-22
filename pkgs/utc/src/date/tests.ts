@@ -175,6 +175,28 @@ describe("UTCDate", () => {
     });
   });
 
+  it.each([
+    "toLocaleString",
+    "toLocaleDateString",
+    "toLocaleTimeString",
+  ] as const)(
+    "%s keeps UTC when the time zone is undefined",
+    { concurrent: false },
+    (method) => {
+      const date = new UTCDate(1999, 11, 31, 23, 59, 59);
+      const options = Object.freeze({ timeZone: undefined });
+      const expected = date[method]("en-GB");
+      // Check the forwarded zone too, in case the system time zone is UTC.
+      const format = vi.spyOn(Date.prototype, method);
+      try {
+        expect(date[method]("en-GB", options)).toBe(expected);
+        expect(format).toHaveBeenCalledWith("en-GB", { timeZone: "UTC" });
+      } finally {
+        format.mockRestore();
+      }
+    },
+  );
+
   describe("toLocaleString", () => {
     it("returns localized date time string", () => {
       expect(
