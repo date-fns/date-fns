@@ -9,7 +9,7 @@ const parseOrdinalNumberPattern = /\d+/i;
 const matchEraPatterns = {
   narrow: /^(c|o)/i,
   abbreviated: /^(c\.?\s?c\.?|o\.?\s?c\.?)/i,
-  wide: /^(cyn christ|ar ôl crist|ar ol crist)/i,
+  wide: /^(cyn ch?rist|ar ôl crist|ar ol crist)/i,
 };
 const parseEraPatterns = {
   wide: [/^c/i, /^(ar ôl crist|ar ol crist)/i] as const,
