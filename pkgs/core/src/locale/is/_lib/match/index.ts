@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(fyrir Krist|eftir Krist)/i,
 };
 const parseEraPatterns = {
-  any: [/^(f\.Kr\.)/i, /^(e\.Kr\.)/i] as const,
+  any: [/^f/i, /^e/i] as const,
 };
 
 const matchQuarterPatterns = {
