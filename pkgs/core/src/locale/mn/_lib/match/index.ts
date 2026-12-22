@@ -9,7 +9,7 @@ const parseOrdinalNumberPattern = /\d+/i;
 const matchEraPatterns = {
   narrow: /^(нтө|нт)/i,
   abbreviated: /^(нтө|нт)/i,
-  wide: /^(нийтийн тооллын өмнө|нийтийн тооллын)/i,
+  wide: /^(нийтийн тооллын өмнөх?|нийтийн тооллын)/i,
 };
 const parseEraPatterns = {
   any: [/^(нтө|нийтийн тооллын өмнө)/i, /^(нт|нийтийн тооллын)/i] as const,
