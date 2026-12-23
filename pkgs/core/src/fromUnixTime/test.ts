@@ -9,6 +9,12 @@ describe("fromUnixTime", () => {
     expect(result.getTime()).toBe(1330515499000);
   });
 
+  it("preserves fractional seconds as milliseconds", () => {
+    expect(fromUnixTime(0.001).getTime()).toBe(1);
+    expect(fromUnixTime(-0.001).getTime()).toBe(-1);
+    expect(fromUnixTime(1640888727.872).getTime()).toBe(1640888727872);
+  });
+
   it("returns invalid if the given timestamp is invalid", () => {
     const result = fromUnixTime(NaN);
     expect(isNaN(result.getTime())).toBe(true);
