@@ -8,8 +8,8 @@ const matchOrdinalNumberPattern =
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^((пр)?н\.?\s?е\.?)/i,
-  abbreviated: /^((пр)?н\.?\s?е\.?)/i,
+  narrow: /^((пр\.?)?н\.?\s?е\.?)/i,
+  abbreviated: /^((преди\s|пр\.?)?н\.?\s?е\.?)/i,
   wide: /^(преди новата ера|новата ера|нова ера)/i,
 };
 const parseEraPatterns = {
