@@ -83,10 +83,10 @@ const parseDayPeriodPatterns = {
     pm: /^م/,
     midnight: /^ن/,
     noon: /^ظ/,
-    morning: /^ص/,
+    morning: /^في الصباح/,
     afternoon: /^بعد/,
-    evening: /^م/,
-    night: /^ل/,
+    evening: /^في المساء/,
+    night: /^في الليل/,
   },
 };
 
