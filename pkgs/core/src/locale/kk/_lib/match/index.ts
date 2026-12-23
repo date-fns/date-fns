@@ -7,12 +7,15 @@ const matchOrdinalNumberPattern = /^(\d+)(-?(ші|шы))?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^((б )?з\.?\s?д\.?)/i,
-  abbreviated: /^((б )?з\.?\s?д\.?)/i,
-  wide: /^(біздің заманымызға дейін|біздің заманымыз|біздің заманымыздан)/i,
+  narrow: /^(б\.з\.(д\.)?|(б )?з\.?\s?д\.?)/i,
+  abbreviated: /^(б\.з\.(д\.)?|(б )?з\.?\s?д\.?)/i,
+  wide: /^(біздің заманымызға дейін|біздің заманымыздан|біздің заманымыз)/i,
 };
 const parseEraPatterns = {
-  any: [/^б/i, /^з/i] as const,
+  any: [
+    /^(біздің заманымызға дейін|б\.з\.д\.|б з)/i,
+    /^(біздің заманымыз|б\.з\.|з)/i,
+  ] as const,
 };
 
 const matchQuarterPatterns = {
