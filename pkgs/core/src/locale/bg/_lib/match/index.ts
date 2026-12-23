@@ -68,7 +68,7 @@ const parseMonthPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^(преди о|след о|в по|на о|през|веч|сут|следо)/i,
+  any: /^(преди обяд|след обяд|в полунощ|на обяд|през нощта|вечерта|сутринта|следобед)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
