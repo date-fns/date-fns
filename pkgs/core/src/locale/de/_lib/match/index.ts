@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(vor Christus|vor unserer Zeitrechnung|nach Christus|unserer Zeitrechnung)/i,
 };
 const parseEraPatterns = {
-  any: [/^v/i, /^n/i] as const,
+  any: [/^v/i, /^[nu]/i] as const,
 };
 
 const matchQuarterPatterns = {
