@@ -30,20 +30,26 @@ describe("Interval", () => {
     }).toThrow(new TypeError("Start date is invalid"));
   });
 
-  it("throws an error if the interval is not positive", () => {
-    // Should be ok
-    interval(new Date(2023, 0), new Date(2000, 0));
+  it("preserves the order of reversed endpoints by default", () => {
+    const start = new Date(2023, 0);
+    const end = new Date(2000, 0);
 
+    expect(interval(start, end)).toEqual({ start, end });
+  });
+
+  it("throws if the end precedes the start and assertPositive is true", () => {
     expect(() => {
       interval(new Date(2023, 0), new Date(2000, 0), {
         assertPositive: true,
       });
     }).toThrow(new TypeError("End date must be after start date"));
+  });
 
-    // Should be ok too
-    interval(new Date(2000, 0), new Date(2000, 0), {
-      assertPositive: true,
-    });
+  it("allows equal endpoints when assertPositive is true", () => {
+    const date = new Date(2000, 0);
+    const result = interval(date, new Date(2000, 0), { assertPositive: true });
+
+    expect(result).toEqual({ start: date, end: date });
   });
 
   it("resolves the date type by default", () => {
