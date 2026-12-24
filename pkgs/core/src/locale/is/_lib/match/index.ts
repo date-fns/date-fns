@@ -17,7 +17,7 @@ const parseEraPatterns = {
 
 const matchQuarterPatterns = {
   narrow: /^[1234]\.?/i,
-  abbreviated: /^q[1234]\.?/i,
+  abbreviated: /^(?:q[1234]|[1234]F)\.?/i,
   wide: /^[1234]\.? fjórðungur/i,
 };
 const parseQuarterPatterns = {
