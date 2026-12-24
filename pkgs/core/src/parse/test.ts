@@ -1715,6 +1715,47 @@ describe("parse", () => {
     });
   });
 
+  describe("timezone out-of-range offsets", () => {
+    const invalid: Array<[string, string]> = [
+      ["XXX", "+99:00"],
+      ["XXX", "+24:00"],
+      ["XXX", "-24:00"],
+      ["XXX", "+05:60"],
+      ["xxx", "+99:00"],
+      ["xxx", "+05:60"],
+      ["XX", "+2460"],
+      ["xx", "+9900"],
+      ["XXXXX", "+05:30:60"],
+    ];
+    invalid.forEach(([token, offset]) => {
+      it(`returns an invalid date for ${offset} with \`${token}\``, () => {
+        const result = parse(
+          `2020-01-01 ${offset}`,
+          `yyyy-MM-dd ${token}`,
+          referenceDate,
+        );
+        expect(isNaN(+result)).toBe(true);
+      });
+    });
+
+    const valid: Array<[string, string]> = [
+      ["XXX", "+23:59"],
+      ["XXX", "-08:00"],
+      ["xxx", "+05:30"],
+      ["XXXXX", "+23:59:59"],
+    ];
+    valid.forEach(([token, offset]) => {
+      it(`still parses the valid offset ${offset} with \`${token}\``, () => {
+        const result = parse(
+          `2020-01-01 ${offset}`,
+          `yyyy-MM-dd ${token}`,
+          referenceDate,
+        );
+        expect(isNaN(+result)).toBe(false);
+      });
+    });
+  });
+
   describe("timezone (ISO-8601 w/o Z)", () => {
     describe("x", () => {
       it("hours and minutes", () => {

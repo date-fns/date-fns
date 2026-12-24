@@ -60,6 +60,13 @@ export function parseTimezonePattern(
   const minutes = matchResult[3] ? parseInt(matchResult[3], 10) : 0;
   const seconds = matchResult[5] ? parseInt(matchResult[5], 10) : 0;
 
+  // Reject out-of-range offsets (e.g. `+99:00`, `+05:60`). The largest valid
+  // UTC offset is `±23:59`, matching native `Date` parsing, so hours must be
+  // 0–23 and minutes/seconds 0–59.
+  if (hours > 23 || minutes > 59 || seconds > 59) {
+    return null;
+  }
+
   return {
     value:
       sign *
