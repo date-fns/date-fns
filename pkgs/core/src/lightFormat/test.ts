@@ -26,6 +26,10 @@ describe("lightFormat", () => {
     );
   });
 
+  it("keeps an unquoted line break between the date and time", () => {
+    expect(lightFormat(date, "yyyy-MM-dd\nHH:mm")).toBe("1986-04-04\n10:32");
+  });
+
   describe("year", () => {
     describe("regular year", () => {
       it("works as expected", () => {

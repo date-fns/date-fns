@@ -15,8 +15,8 @@ export { lightFormatters };
 //   Two quote characters do not end the sequence.
 //   If there is no matching single quote
 //   then the sequence will continue until the end of the string.
-// - . matches any single character unmatched by previous parts of the RegExps
-const formattingTokensRegExp = /(\w)\1*|''|'(''|[^'])+('|$)|./g;
+// - . with the s flag matches any remaining character, including line breaks
+const formattingTokensRegExp = /(\w)\1*|''|'(''|[^'])+('|$)|./gs;
 
 const escapedStringRegExp = /^'([^]*?)'?$/;
 const doubleQuoteRegExp = /''/g;

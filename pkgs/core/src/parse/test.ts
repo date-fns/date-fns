@@ -30,6 +30,15 @@ describe("parse", () => {
     expect(result).toEqual(new Date(2014, 3 /* Apr */, 4, 5));
   });
 
+  it("matches unquoted line breaks literally", () => {
+    const result = parse(
+      "2014-04-04\r\n05:00",
+      "yyyy-MM-dd\r\nHH:mm",
+      referenceDate,
+    );
+    expect(result).toEqual(new Date(2014, 3, 4, 5));
+  });
+
   describe("era", () => {
     it("abbreviated", () => {
       const result = parse("10000 BC", "yyyyy G", referenceDate);
