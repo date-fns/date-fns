@@ -7,14 +7,14 @@ const matchOrdinalNumberPattern = /^(\d+)(-ლი|-ე)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(ჩვ?\.წ)/i,
-  abbreviated: /^(ჩვ?\.წ)/i,
+  narrow: /^ჩვ?\.წ(-მდე)?/i,
+  abbreviated: /^ჩვ?\.წ(-მდე)?/i,
   wide: /^(ჩვენს წელთაღრიცხვამდე|ქრისტეშობამდე|ჩვენი წელთაღრიცხვით|ქრისტეშობიდან)/i,
 };
 const parseEraPatterns = {
   any: [
-    /^(ჩვენს წელთაღრიცხვამდე|ქრისტეშობამდე)/i,
-    /^(ჩვენი წელთაღრიცხვით|ქრისტეშობიდან)/i,
+    /^(ჩვენს წელთაღრიცხვამდე|ქრისტეშობამდე|ჩვ?\.წ-მდე)/i,
+    /^(ჩვენი წელთაღრიცხვით|ქრისტეშობიდან|ჩვ?\.წ$)/i,
   ] as const,
 };
 
