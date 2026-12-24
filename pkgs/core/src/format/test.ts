@@ -62,6 +62,11 @@ describe("format", { concurrent: false }, () => {
     expect(format(date, "yyyy-MM-dd'\n'HH:mm:ss")).toBe("2014-04-04\n05:00:00");
   });
 
+  it("keeps unquoted line breaks when expanding localized formats", () => {
+    expect(format(date, "P\np")).toBe("04/04/1986\n10:32 AM");
+    expect(format(date, "\n")).toBe("\n");
+  });
+
   it("alias formatDate has same behavior as format", () => {
     const date = new Date(2014, 3, 4, 5);
     expect(formatDate(date, "yyyy-MM-dd'\n'HH:mm:ss")).toBe(
