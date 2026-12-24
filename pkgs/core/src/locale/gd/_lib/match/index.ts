@@ -18,10 +18,10 @@ const parseEraPatterns = {
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
   abbreviated: /^c[1234]/i,
-  wide: /^[1234](cd|na|tr|mh)? cairteal/i,
+  wide: /^(a' chiad chairteal|an (dàrna|treas|ceathramh) cairteal|[1234](cd|na|tr|mh)? cairteal)/i,
 };
 const parseQuarterPatterns = {
-  any: [/1/i, /2/i, /3/i, /4/i] as const,
+  any: [/1|chiad/i, /2|dàrna/i, /3|treas/i, /4|ceathramh/i] as const,
 };
 
 const matchMonthPatterns = {
