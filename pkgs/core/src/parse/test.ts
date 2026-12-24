@@ -1236,6 +1236,11 @@ describe("parse", () => {
       expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 12));
     });
 
+    it("narrow noon followed by another token", () => {
+      const result = parse("n 30", "bbbbb m", referenceDate);
+      expect(result).toEqual(new Date(1986, 3 /* Apr */, 4, 12, 30));
+    });
+
     describe("validation", () => {
       [
         ["a", "AM"],

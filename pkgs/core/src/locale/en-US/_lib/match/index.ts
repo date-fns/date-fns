@@ -72,7 +72,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
+  narrow: /^(a(?=(?:" *)+$|[^a-z]|$)|p(?=(?:" *)+$|[^a-z]|$)|mi|noon|midnight|n|(in the|at) (morning|afternoon|evening|night))/i,
   any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i,
 };
 const parseDayPeriodPatterns = {
