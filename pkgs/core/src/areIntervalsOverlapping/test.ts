@@ -113,6 +113,24 @@ describe("areIntervalsOverlapping", () => {
     });
   });
 
+  describe("with inclusive boundaries", () => {
+    const first = { start: 0, end: 10 };
+    const options = { inclusive: true };
+
+    it("counts adjacent intervals as overlapping in either order", () => {
+      const adjacent = { start: 10, end: 20 };
+
+      expect(areIntervalsOverlapping(first, adjacent, options)).toBe(true);
+      expect(areIntervalsOverlapping(adjacent, first, options)).toBe(true);
+    });
+
+    it("does not count intervals separated by one millisecond as overlapping", () => {
+      const separated = { start: 11, end: 20 };
+
+      expect(areIntervalsOverlapping(first, separated, options)).toBe(false);
+    });
+  });
+
   it("accepts timestamp", () => {
     const initialIntervalStart = new Date(2016, 10, 10, 13, 0, 0).getTime();
     const initialIntervalEnd = new Date(2016, 11, 3, 15, 0, 0).getTime();
