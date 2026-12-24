@@ -60,6 +60,11 @@ export function parseTimezonePattern(
   const minutes = matchResult[3] ? parseInt(matchResult[3], 10) : 0;
   const seconds = matchResult[5] ? parseInt(matchResult[5], 10) : 0;
 
+  // An offset hour runs from 0 to 23, minutes and seconds from 0 to 59.
+  if (hours > 23 || minutes > 59 || seconds > 59) {
+    return null;
+  }
+
   return {
     value:
       sign *

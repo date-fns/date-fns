@@ -1864,6 +1864,70 @@ describe("parse", () => {
     });
   });
 
+  describe("out-of-range timezone offsets", () => {
+    it("returns `Invalid Date` for an offset hour past 23", () => {
+      const result = parse(
+        "2020-01-01T00:00:00+99:00",
+        "yyyy-MM-dd'T'HH:mm:ssxxx",
+        referenceDate,
+      );
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns `Invalid Date` for an offset minute past 59", () => {
+      const result = parse(
+        "2020-01-01T00:00:00+05:60",
+        "yyyy-MM-dd'T'HH:mm:ssxxx",
+        referenceDate,
+      );
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns `Invalid Date` for an offset minute past 59 in the basic format", () => {
+      const result = parse(
+        "2020-01-01T00:00:00+0560",
+        "yyyy-MM-dd'T'HH:mm:ssxx",
+        referenceDate,
+      );
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns `Invalid Date` for an offset second past 59", () => {
+      const result = parse(
+        "2020-01-01T00:00:00+05:00:99",
+        "yyyy-MM-dd'T'HH:mm:ssxxxxx",
+        referenceDate,
+      );
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns `Invalid Date` for an offset hour past 23 with the X tokens", () => {
+      const result = parse(
+        "2020-01-01T00:00:00+24:00",
+        "yyyy-MM-dd'T'HH:mm:ssXXX",
+        referenceDate,
+      );
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("accepts offsets at the edge of the valid range", () => {
+      expect(
+        parse(
+          "2020-01-01T00:00:00+23:59",
+          "yyyy-MM-dd'T'HH:mm:ssxxx",
+          referenceDate,
+        ),
+      ).toEqual(new Date("2020-01-01T00:00:00+23:59"));
+      expect(
+        parse(
+          "2020-01-01T00:00:00-05:59:59",
+          "yyyy-MM-dd'T'HH:mm:ssxxxxx",
+          referenceDate,
+        ),
+      ).toEqual(new Date("2020-01-01T05:59:59Z"));
+    });
+  });
+
   describe("seconds timestamp", () => {
     it("numeric", () => {
       const result = parse("512969520", "t", referenceDate);
