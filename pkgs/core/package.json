@@ -62,6 +62,7 @@
     "./differenceInSeconds": "./src/differenceInSeconds/index.ts",
     "./differenceInWeeks": "./src/differenceInWeeks/index.ts",
     "./differenceInYears": "./src/differenceInYears/index.ts",
+    "./eachBusinessDayOfInterval": "./src/eachBusinessDayOfInterval/index.ts",
     "./eachDayOfInterval": "./src/eachDayOfInterval/index.ts",
     "./eachHourOfInterval": "./src/eachHourOfInterval/index.ts",
     "./eachMinuteOfInterval": "./src/eachMinuteOfInterval/index.ts",
@@ -338,6 +339,8 @@
     "./fp/differenceInWeeksWithOptions": "./src/fp/differenceInWeeksWithOptions/index.ts",
     "./fp/differenceInYears": "./src/fp/differenceInYears/index.ts",
     "./fp/differenceInYearsWithOptions": "./src/fp/differenceInYearsWithOptions/index.ts",
+    "./fp/eachBusinessDayOfInterval": "./src/fp/eachBusinessDayOfInterval/index.ts",
+    "./fp/eachBusinessDayOfIntervalWithOptions": "./src/fp/eachBusinessDayOfIntervalWithOptions/index.ts",
     "./fp/eachDayOfInterval": "./src/fp/eachDayOfInterval/index.ts",
     "./fp/eachDayOfIntervalWithOptions": "./src/fp/eachDayOfIntervalWithOptions/index.ts",
     "./fp/eachHourOfInterval": "./src/fp/eachHourOfInterval/index.ts",
@@ -1191,6 +1194,16 @@
         "import": {
           "types": "./differenceInYears.d.ts",
           "default": "./differenceInYears.js"
+        }
+      },
+      "./eachBusinessDayOfInterval": {
+        "require": {
+          "types": "./eachBusinessDayOfInterval.d.cts",
+          "default": "./eachBusinessDayOfInterval.cjs"
+        },
+        "import": {
+          "types": "./eachBusinessDayOfInterval.d.ts",
+          "default": "./eachBusinessDayOfInterval.js"
         }
       },
       "./eachDayOfInterval": {
@@ -3951,6 +3964,26 @@
         "import": {
           "types": "./fp/differenceInYearsWithOptions.d.ts",
           "default": "./fp/differenceInYearsWithOptions.js"
+        }
+      },
+      "./fp/eachBusinessDayOfInterval": {
+        "require": {
+          "types": "./fp/eachBusinessDayOfInterval.d.cts",
+          "default": "./fp/eachBusinessDayOfInterval.cjs"
+        },
+        "import": {
+          "types": "./fp/eachBusinessDayOfInterval.d.ts",
+          "default": "./fp/eachBusinessDayOfInterval.js"
+        }
+      },
+      "./fp/eachBusinessDayOfIntervalWithOptions": {
+        "require": {
+          "types": "./fp/eachBusinessDayOfIntervalWithOptions.d.cts",
+          "default": "./fp/eachBusinessDayOfIntervalWithOptions.cjs"
+        },
+        "import": {
+          "types": "./fp/eachBusinessDayOfIntervalWithOptions.d.ts",
+          "default": "./fp/eachBusinessDayOfIntervalWithOptions.js"
         }
       },
       "./fp/eachDayOfInterval": {
