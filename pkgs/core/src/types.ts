@@ -75,19 +75,19 @@ export interface GenericDateConstructor<DateType extends Date = Date> {
  */
 export interface Duration {
   /** The number of years in the duration */
-  years?: number | undefined;
+  years?: number;
   /** The number of months in the duration */
-  months?: number | undefined;
+  months?: number;
   /** The number of weeks in the duration */
-  weeks?: number | undefined;
+  weeks?: number;
   /** The number of days in the duration */
-  days?: number | undefined;
+  days?: number;
   /** The number of hours in the duration */
-  hours?: number | undefined;
+  hours?: number;
   /** The number of minutes in the duration */
-  minutes?: number | undefined;
+  minutes?: number;
   /** The number of seconds in the duration */
-  seconds?: number | undefined;
+  seconds?: number;
 }
 
 /**
@@ -159,19 +159,19 @@ export type FirstWeekContainsDate = 1 | 4;
  */
 export interface DateValues {
   /** The year */
-  year?: number | undefined;
+  year?: number;
   /** The month */
-  month?: number | undefined;
+  month?: number;
   /** The day of the month */
-  date?: number | undefined;
+  date?: number;
   /** The hours */
-  hours?: number | undefined;
+  hours?: number;
   /** The minutes */
-  minutes?: number | undefined;
+  minutes?: number;
   /** The seconds */
-  seconds?: number | undefined;
+  seconds?: number;
   /** The milliseconds */
-  milliseconds?: number | undefined;
+  milliseconds?: number;
 }
 
 /**

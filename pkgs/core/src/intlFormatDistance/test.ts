@@ -849,4 +849,18 @@ describe("intlFormatDistance", () => {
       ).toBe("3 hours ago");
     });
   });
+
+  describe("options", () => {
+    it("treats explicit undefined options the same as omitted options", () => {
+      expect(
+        intlFormatDistance(new Date(2024, 0, 2), new Date(2024, 0, 3), {
+          locale: "en",
+          numeric: undefined,
+          style: undefined,
+          localeMatcher: undefined,
+          unit: undefined,
+        }),
+      ).toBe("yesterday");
+    });
+  });
 });

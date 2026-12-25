@@ -22,11 +22,19 @@ import type { ContextOptions, DateArg, MaybeArray } from "../types.ts";
  * The {@link intlFormatDistance} function options.
  */
 export interface IntlFormatDistanceOptions
-  extends Intl.RelativeTimeFormatOptions, ContextOptions<Date> {
+  extends
+    Omit<Intl.RelativeTimeFormatOptions, "localeMatcher" | "numeric" | "style">,
+    ContextOptions<Date> {
   /** Force the distance unit */
   unit?: IntlFormatDistanceUnit | undefined;
   /** The locales to use (see: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument) */
   locale?: MaybeArray<Intl.ResolvedDateTimeFormatOptions["locale"]> | undefined;
+  /** The locale matching algorithm to use */
+  localeMatcher?: Intl.RelativeTimeFormatOptions["localeMatcher"] | undefined;
+  /** The format of output message */
+  numeric?: Intl.RelativeTimeFormatOptions["numeric"] | undefined;
+  /** The length of the internationalized message */
+  style?: Intl.RelativeTimeFormatOptions["style"] | undefined;
 }
 
 /**
@@ -217,8 +225,8 @@ export function intlFormatDistance(
   }
 
   const rtf = new Intl.RelativeTimeFormat(options?.locale, {
-    numeric: "auto",
     ...options,
+    numeric: options?.numeric ?? "auto",
   });
 
   return rtf.format(value, unit);
