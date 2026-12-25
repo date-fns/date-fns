@@ -129,8 +129,8 @@ const formattingDayPeriodValues = {
     night: "nachts",
   },
   abbreviated: {
-    am: "vorm.",
-    pm: "nachm.",
+    am: "AM",
+    pm: "PM",
     midnight: "Mitternacht",
     noon: "Mittag",
     morning: "morgens",
