@@ -39,6 +39,7 @@ export * from "./differenceInQuarters/index.ts";
 export * from "./differenceInSeconds/index.ts";
 export * from "./differenceInWeeks/index.ts";
 export * from "./differenceInYears/index.ts";
+export * from "./eachBusinessDayOfInterval/index.ts";
 export * from "./eachDayOfInterval/index.ts";
 export * from "./eachHourOfInterval/index.ts";
 export * from "./eachMinuteOfInterval/index.ts";

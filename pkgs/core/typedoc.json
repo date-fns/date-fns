@@ -41,6 +41,7 @@
     "./src/differenceInSeconds/index.ts",
     "./src/differenceInWeeks/index.ts",
     "./src/differenceInYears/index.ts",
+    "./src/eachBusinessDayOfInterval/index.ts",
     "./src/eachDayOfInterval/index.ts",
     "./src/eachHourOfInterval/index.ts",
     "./src/eachMinuteOfInterval/index.ts",
