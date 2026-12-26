@@ -415,7 +415,8 @@ export function parse<
 
   const usedTokens: Array<{ token: string; fullToken: string }> = [];
 
-  for (let token of tokens) {
+  for (let index = 0; index < tokens.length; index++) {
+    let token = tokens[index];
     if (
       !options?.useAdditionalWeekYearTokens &&
       isProtectedWeekYearToken(token)
@@ -461,6 +462,31 @@ export function parse<
 
       if (!parseResult) {
         return invalidDate();
+      }
+
+      // A narrow day period may end in an optional dot (Italian "p" or
+      // "p."). Reserve it for a following literal only if the shorter
+      // label is itself a complete match.
+      const next = tokens[index + 1];
+      if (
+        (token === "aaaaa" || token === "bbbbb") &&
+        (next === "." || next?.startsWith("'.")) &&
+        !parseResult.rest.startsWith(".")
+      ) {
+        const end = dateStr.length - parseResult.rest.length - 1;
+        if (dateStr[end] === ".") {
+          const shorter = parser.run(
+            dateStr.slice(0, end),
+            token,
+            locale.match,
+            subFnOptions,
+          );
+          if (shorter?.rest === "") {
+            setters.push(shorter.setter);
+            dateStr = dateStr.slice(end);
+            continue;
+          }
+        }
       }
 
       setters.push(parseResult.setter);
