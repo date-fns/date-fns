@@ -7,12 +7,12 @@ const matchOrdinalNumberPattern = /^(\d+)(ye|yèm)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(av\.J\.K|ap\.J\.K|ap\.J\.-K)/i,
-  abbreviated: /^(av\.J\.-K|av\.J-K|apr\.J\.-K|apr\.J-K|ap\.J-K)/i,
-  wide: /^(avan Jezi Kris|apre Jezi Kris)/i,
+  narrow: /^(av|ap)\. ?J\.-?K/i,
+  abbreviated: /^(av|apr?)\. ?J\.?-K/i,
+  wide: /^(an?van Jezi Kris|apre Jezi Kris)/i,
 };
 const parseEraPatterns = {
-  any: [/^av/i, /^ap/i] as const,
+  any: [/^an?v/i, /^ap/i] as const,
 };
 
 const matchQuarterPatterns = {
