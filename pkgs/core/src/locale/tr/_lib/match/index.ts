@@ -3,29 +3,30 @@ import type { Match } from "../../../types.ts";
 import { buildMatchFn } from "../../../_lib/buildMatchFn/index.ts";
 import { buildMatchPatternFn } from "../../../_lib/buildMatchPatternFn/index.ts";
 
+// The "i" flag does not pair İ with i or I with ı, so both letters are spelled out.
 const matchOrdinalNumberPattern = /^(\d+)(\.)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
   narrow: /^(mö|ms)/i,
   abbreviated: /^(mö|ms)/i,
-  wide: /^(milattan önce|milattan sonra)/i,
+  wide: /^(m[iİ]lattan önce|m[iİ]lattan sonra)/i,
 };
 const parseEraPatterns = {
-  any: [/(^mö|^milattan önce)/i, /(^ms|^milattan sonra)/i] as const,
+  any: [/(^mö|^m[iİ]lattan önce)/i, /(^ms|^m[iİ]lattan sonra)/i] as const,
 };
 
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
   abbreviated: /^[1234]ç/i,
-  wide: /^((i|İ)lk|(i|İ)kinci|üçüncü|son) çeyrek/i,
+  wide: /^([iİ]lk|[iİ]k[iİ]nc[iİ]|üçüncü|son) çeyrek/i,
 };
 const parseQuarterPatterns = {
   any: [/1/i, /2/i, /3/i, /4/i] as const,
   abbreviated: [/1ç/i, /2ç/i, /3ç/i, /4ç/i] as const,
   wide: [
-    /^(i|İ)lk çeyrek/i,
-    /(i|İ)kinci çeyrek/i,
+    /^[iİ]lk çeyrek/i,
+    /[iİ]k[iİ]nc[iİ] çeyrek/i,
     /üçüncü çeyrek/i,
     /son çeyrek/i,
   ] as const,
@@ -33,8 +34,8 @@ const parseQuarterPatterns = {
 
 const matchMonthPatterns = {
   narrow: /^[oşmnhtaek]/i,
-  abbreviated: /^(oca|şub|mar|nis|may|haz|tem|ağu|eyl|eki|kas|ara)/i,
-  wide: /^(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)/i,
+  abbreviated: /^(oca|şub|mar|n[iİ]s|may|haz|tem|ağu|eyl|ek[iİ]|kas|ara)/i,
+  wide: /^(ocak|şubat|mart|n[iİ]san|may[ıI]s|haz[iİ]ran|temmuz|ağustos|eylül|ek[iİ]m|kas[ıI]m|aral[ıI]k)/i,
 };
 const parseMonthPatterns = {
   narrow: [
@@ -71,31 +72,31 @@ const matchDayPatterns = {
   narrow: /^[psçc]/i,
   short: /^(pz|pt|sa|ça|pe|cu|ct)/i,
   abbreviated: /^(paz|pzt|sal|çar|per|cum|cts)/i,
-  wide: /^(pazar(?!tesi)|pazartesi|salı|çarşamba|perşembe|cuma(?!rtesi)|cumartesi)/i,
+  wide: /^(pazar(?!tes[iİ])|pazartes[iİ]|sal[ıI]|çarşamba|perşembe|cuma(?!rtes[iİ])|cumartes[iİ])/i,
 };
 const parseDayPatterns = {
   narrow: [/^p/i, /^p/i, /^s/i, /^ç/i, /^p/i, /^c/i, /^c/i] as const,
   any: [/^pz/i, /^pt/i, /^sa/i, /^ça/i, /^pe/i, /^cu/i, /^ct/i] as const,
   wide: [
-    /^pazar(?!tesi)/i,
-    /^pazartesi/i,
-    /^salı/i,
+    /^pazar(?!tes[iİ])/i,
+    /^pazartes[iİ]/i,
+    /^sal[ıI]/i,
     /^çarşamba/i,
     /^perşembe/i,
-    /^cuma(?!rtesi)/i,
-    /^cumartesi/i,
+    /^cuma(?!rtes[iİ])/i,
+    /^cumartes[iİ]/i,
   ] as const,
 };
 
 const matchDayPeriodPatterns = {
   narrow: /^(öö|ös|gy|ö|sa|ös|ak|ge)/i,
-  any: /^(ö\.?\s?[ös]\.?|öğleden sonra|gece yarısı|öğle|(sabah|öğ|akşam|gece)(leyin))/i,
+  any: /^(ö\.?\s?[ös]\.?|öğleden sonra|gece yar[ıI]s[ıI]|öğle|(sabah|öğ|akşam|gece)(ley[iİ]n))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^ö\.?ö\.?/i,
     pm: /^ö\.?s\.?/i,
-    midnight: /^(gy|gece yarısı)/i,
+    midnight: /^(gy|gece yar[ıI]s[ıI])/i,
     noon: /^öğ/i,
     morning: /^sa/i,
     afternoon: /^öğleden sonra/i,
