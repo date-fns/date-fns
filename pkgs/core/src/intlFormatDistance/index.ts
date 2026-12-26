@@ -1,6 +1,5 @@
 import { normalizeDates } from "../_lib/normalizeDates/index.ts";
 import {
-  secondsInDay,
   secondsInHour,
   secondsInMinute,
   secondsInMonth,
@@ -71,6 +70,9 @@ export type IntlFormatDistanceUnit =
  * | 2-3 quarters           | X quarters ago | in X quarters   |
  * | 1 year                 | last year      | next year       |
  * | 2+ years               | X years ago    | in X years      |
+ *
+ * Distances of at least an hour on the same calendar date use hours, even
+ * when a clock rollback makes the day longer than 24 hours.
  *
  * @param laterDate - The date
  * @param earlierDate - The date to compare with.
@@ -163,10 +165,7 @@ export function intlFormatDistance(
     } else if (Math.abs(diffInSeconds) < secondsInHour) {
       value = differenceInMinutes(laterDate_, earlierDate_);
       unit = "minute";
-    } else if (
-      Math.abs(diffInSeconds) < secondsInDay &&
-      Math.abs(differenceInCalendarDays(laterDate_, earlierDate_)) < 1
-    ) {
+    } else if (differenceInCalendarDays(laterDate_, earlierDate_) === 0) {
       value = differenceInHours(laterDate_, earlierDate_);
       unit = "hour";
     } else if (

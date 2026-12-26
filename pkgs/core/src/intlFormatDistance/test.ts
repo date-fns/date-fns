@@ -826,6 +826,32 @@ describe("intlFormatDistance", () => {
   });
 
   describe("context", () => {
+    it.each([
+      ["America/New_York", "2024-11-03T04:00:00Z", "2024-11-04T04:00:00Z"],
+      ["Europe/Berlin", "2024-10-26T22:00:00Z", "2024-10-27T22:00:00Z"],
+    ])("uses hours on a long calendar day in %s", (zone, start, end) => {
+      const options = {
+        in: tz(zone),
+        locale: "en-US",
+        numeric: "always",
+      } as const;
+      expect(intlFormatDistance(end, start, options)).toBe("in 24 hours");
+      expect(intlFormatDistance(start, end, options)).toBe("24 hours ago");
+
+      const beforeMidnight = new Date(Date.parse(end) + 30 * 60 * 1000);
+      const midnight = new Date(Date.parse(end) + 60 * 60 * 1000);
+      expect(intlFormatDistance(beforeMidnight, start, options)).toBe(
+        "in 24 hours",
+      );
+      expect(intlFormatDistance(midnight, start, options)).toBe("in 1 day");
+      expect(intlFormatDistance(start, midnight, options)).toBe("1 day ago");
+
+      // An explicit day unit still counts calendar days.
+      expect(intlFormatDistance(end, start, { ...options, unit: "day" })).toBe(
+        "in 0 days",
+      );
+    });
+
     it("allows to specify the context", () => {
       expect(
         intlFormatDistance("2024-09-03T00:00:00Z", "2024-09-03T16:00:00Z", {
