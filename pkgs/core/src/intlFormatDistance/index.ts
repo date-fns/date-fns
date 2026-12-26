@@ -1,6 +1,5 @@
 import { normalizeDates } from "../_lib/normalizeDates/index.ts";
 import {
-  secondsInDay,
   secondsInHour,
   secondsInMinute,
   secondsInMonth,
@@ -60,7 +59,7 @@ export type IntlFormatDistanceUnit =
  * | 0 seconds              | now            | now             |
  * | 1-59 seconds           | X seconds ago  | in X seconds    |
  * | 1-59 minutes           | X minutes ago  | in X minutes    |
- * | 1-23 hours             | X hours ago    | in X hours      |
+ * | Hours on the same date | X hours ago    | in X hours      |
  * | 1 day                  | yesterday      | tomorrow        |
  * | 2-6 days               | X days ago     | in X days       |
  * | 7 days                 | last week      | next week       |
@@ -163,10 +162,7 @@ export function intlFormatDistance(
     } else if (Math.abs(diffInSeconds) < secondsInHour) {
       value = differenceInMinutes(laterDate_, earlierDate_);
       unit = "minute";
-    } else if (
-      Math.abs(diffInSeconds) < secondsInDay &&
-      Math.abs(differenceInCalendarDays(laterDate_, earlierDate_)) < 1
-    ) {
+    } else if (differenceInCalendarDays(laterDate_, earlierDate_) === 0) {
       value = differenceInHours(laterDate_, earlierDate_);
       unit = "hour";
     } else if (
