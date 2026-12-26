@@ -13,7 +13,7 @@ const matchEraPatterns = {
   wide: /^(Înainte de Cristos|Înaintea erei noastre|După Cristos|Era noastră)/i,
 };
 const parseEraPatterns = {
-  any: [/^ÎC/i, /^DC/i] as const,
+  any: [/^Î/i, /^[De]/i] as const,
   wide: [
     /^(Înainte de Cristos|Înaintea erei noastre)/i,
     /^(După Cristos|Era noastră)/i,
