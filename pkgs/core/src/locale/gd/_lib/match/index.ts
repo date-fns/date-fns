@@ -12,7 +12,7 @@ const matchEraPatterns = {
   wide: /^(ro Chrìosta|ron aois choitchinn|anno domini|aois choitcheann)/i,
 };
 const parseEraPatterns = {
-  any: [/^b/i, /^(a|c)/i] as const,
+  any: [/^r/i, /^a/i] as const,
 };
 
 const matchQuarterPatterns = {
