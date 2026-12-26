@@ -16,6 +16,23 @@ describe.each([it, itCH])("$code narrow day periods", (locale) => {
     ).toEqual(date);
   });
 
+  test.each(["aaaaa", "bbbbb"])("keeps the literal dot after %s", (token) => {
+    const date = new Date(2026, 0, 1, 21, 30);
+    const pattern = `h:mm ${token}'.'`;
+    expect(parse("9:30 p.", pattern, referenceDate, options)).toEqual(date);
+    expect(parse("9:30 p..", pattern, referenceDate, options)).toEqual(date);
+    expect(parse("9:30 p.", `h:mm ${token}.`, referenceDate, options)).toEqual(
+      date,
+    );
+    expect(
+      parse("9:30 p", pattern, referenceDate, options).getTime(),
+    ).toBeNaN();
+    // Unlike "p", "m" alone isn't a complete label.
+    expect(
+      parse("9:30 m.", pattern, referenceDate, options).getTime(),
+    ).toBeNaN();
+  });
+
   test.each([
     ["m.", "am"],
     ["p.", "pm"],
