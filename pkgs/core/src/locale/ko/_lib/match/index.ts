@@ -6,13 +6,15 @@ import { buildMatchPatternFn } from "../../../_lib/buildMatchPatternFn/index.ts"
 const matchOrdinalNumberPattern = /^(\d+)(일|번째)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
+const abbreviatedEraPattern =
+  /^(b\.?\s?c\.?(?:\s?e\.?)?|a\.?\s?d\.?|c\.?\s?e\.?)/i;
 const matchEraPatterns = {
-  narrow: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
-  abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
+  narrow: abbreviatedEraPattern,
+  abbreviated: abbreviatedEraPattern,
   wide: /^(기원전|서기)/i,
 };
 const parseEraPatterns = {
-  any: [/^(bc|기원전)/i, /^(ad|서기)/i] as const,
+  any: [/^(b|기원전)/i, /^(a|c|서기)/i] as const,
 };
 
 const matchQuarterPatterns = {
