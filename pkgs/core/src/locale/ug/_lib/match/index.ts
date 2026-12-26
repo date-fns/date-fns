@@ -8,10 +8,11 @@ const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
   narrow: /^(ب|ك)/i,
+  abbreviated: /^(ب|ك)/i,
   wide: /^(مىيلادىدىن بۇرۇن|مىيلادىدىن كىيىن)/i,
 };
 const parseEraPatterns = {
-  any: [/^بۇرۇن/i, /^كىيىن/i] as const,
+  any: [/^(ب|مىيلادىدىن بۇرۇن)$/i, /^(ك|مىيلادىدىن كىيىن)$/i] as const,
 };
 
 const matchQuarterPatterns = {

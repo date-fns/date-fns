@@ -10,10 +10,10 @@ const matchEraPatterns = {
   narrow: /^(క్రీ\.పూ\.|క్రీ\.శ\.)/i,
   abbreviated:
     /^(క్రీ\.?\s?పూ\.?|ప్ర\.?\s?శ\.?\s?పూ\.?|క్రీ\.?\s?శ\.?|సా\.?\s?శ\.?)/i,
-  wide: /^(క్రీస్తు పూర్వం|ప్రస్తుత శకానికి పూర్వం|క్రీస్తు శకం|ప్రస్తుత శకం)/i,
+  wide: /^(క్రీస్తు పూర్వం|ప్రస్తుత శకానికి పూర్వం|క్రీస్తు ?శకం|ప్రస్తుత శకం)/i,
 };
 const parseEraPatterns = {
-  any: [/^(పూ|శ)/i, /^సా/i] as const,
+  any: [/పూ/i, /శ/i] as const,
 };
 
 const matchQuarterPatterns = {
