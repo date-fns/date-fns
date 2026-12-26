@@ -825,6 +825,21 @@ describe("intlFormatDistance", () => {
     expect(intlFormatDistance(dateRight, dateLeft)).toBe("last year");
   });
 
+  it("keeps same-date intervals in hours across a clock rollback", () => {
+    for (const [zone, month, day] of [
+      ["America/New_York", 10, 3],
+      ["Europe/Berlin", 9, 27],
+    ] as const) {
+      const start = new TZDate(2024, month, day, 0, 0, zone);
+      const options = { locale: "en-US", numeric: "always" } as const;
+      for (const minute of [0, 30]) {
+        const end = new TZDate(2024, month, day, 23, minute, zone);
+        expect(intlFormatDistance(end, start, options)).toBe("in 24 hours");
+        expect(intlFormatDistance(start, end, options)).toBe("24 hours ago");
+      }
+    }
+  });
+
   describe("context", () => {
     it("allows to specify the context", () => {
       expect(
