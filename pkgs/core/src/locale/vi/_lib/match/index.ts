@@ -3,8 +3,18 @@ import type { Match } from "../../../types.ts";
 import { buildMatchFn } from "../../../_lib/buildMatchFn/index.ts";
 import { buildMatchPatternFn } from "../../../_lib/buildMatchPatternFn/index.ts";
 
-const matchOrdinalNumberPattern = /^(\d+)/i;
-const parseOrdinalNumberPattern = /\d+/i;
+const matchNumericOrdinal = buildMatchPatternFn({
+  matchPattern: /^\d+/,
+  parsePattern: /\d+/,
+  valueCallback: (value) => parseInt(value, 10),
+});
+
+const matchWeekOrdinal = buildMatchPatternFn({
+  matchPattern: /^thứ (?:nhất|\d+)/i,
+  parsePattern: /nhất|\d+/i,
+  valueCallback: (value) =>
+    value.toLowerCase() === "nhất" ? 1 : parseInt(value, 10),
+});
 
 const matchEraPatterns = {
   narrow: /^(tcn|scn)/i,
@@ -118,11 +128,13 @@ const parseDayPeriodPatterns = {
 };
 
 export const match: Match = {
-  ordinalNumber: buildMatchPatternFn({
-    matchPattern: matchOrdinalNumberPattern,
-    parsePattern: parseOrdinalNumberPattern,
-    valueCallback: (value) => parseInt(value, 10),
-  }),
+  ordinalNumber: (string, options) => {
+    const opts = { ...options };
+    return (
+      (opts.unit === "week" ? matchWeekOrdinal(string, opts) : null) ??
+      matchNumericOrdinal(string, opts)
+    );
+  },
 
   era: buildMatchFn({
     matchPatterns: matchEraPatterns,
