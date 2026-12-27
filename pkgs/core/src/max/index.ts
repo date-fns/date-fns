@@ -1,3 +1,4 @@
+import { constructFromSymbol } from "../constants/index.ts";
 import { constructFrom } from "../constructFrom/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextFn, ContextOptions, DateArg } from "../types.ts";
@@ -40,14 +41,26 @@ export function max<DateType extends Date, ResultDate extends Date = DateType>(
 ): ResultDate {
   let result: ResultDate | undefined;
   let context = options?.in;
+  let useNativeDates = !context;
 
   dates.forEach((date) => {
     // Use the first date object as the context function
-    if (!context && typeof date === "object")
+    if (!context && typeof date === "object") {
+      // Custom constructors and factories can override numeric conversion.
+      useNativeDates =
+        date instanceof Date &&
+        !(constructFromSymbol in date) &&
+        date.constructor === Date;
       context = constructFrom.bind(null, date) as ContextFn<ResultDate>;
+    }
 
     const date_ = toDate(date, context);
-    if (!result || result < date_ || isNaN(+date_)) result = date_;
+    if (result && useNativeDates) {
+      const time = date_.getTime();
+      if (result.getTime() < time || isNaN(time)) result = date_;
+    } else if (!result || result < date_ || isNaN(+date_)) {
+      result = date_;
+    }
   });
 
   return constructFrom(context, result || NaN);

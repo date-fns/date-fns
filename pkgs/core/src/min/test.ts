@@ -40,6 +40,17 @@ describe("min", () => {
     expect(isNaN(+result)).toBe(true);
   });
 
+  it("respects the numeric value of date subclasses", () => {
+    class CustomDate extends Date {
+      override valueOf() {
+        return -this.getTime();
+      }
+    }
+
+    const result = min([new CustomDate(1), new CustomDate(2)]);
+    expect(result.getTime()).toBe(2);
+  });
+
   it("returns `Invalid Date` for empty array", () => {
     const result = min([]);
     expect(isNaN(+result)).toBe(true);
