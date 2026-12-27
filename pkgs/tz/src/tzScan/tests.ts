@@ -77,6 +77,15 @@ describe("tzScan", () => {
     ]);
   });
 
+  it("returns an empty array for an invalid time zone", () => {
+    const changes = tzScan("Invalid/Zone", {
+      start: new Date("2023-01-01T00:00:00Z"),
+      end: new Date("2023-12-31T23:59:59Z"),
+    });
+
+    expect(changes).toEqual([]);
+  });
+
   it("searches for huge timezone changes", () => {
     const changes = tzScan("Pacific/Apia", {
       start: new Date("2010-01-01T00:00:00Z"),
