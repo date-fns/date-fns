@@ -14,6 +14,10 @@ export interface ParseJSONOptions<
  *
  * This is a minimal implementation for converting dates retrieved from a JSON API to
  * a `Date` instance which can be used with other functions in the `date-fns` library.
+ * A string without a time zone offset is interpreted as UTC, even when the
+ * result is displayed in another time zone. For example, `2019-08-03 16:58:00`
+ * represents the same instant as `2019-08-03T16:58:00Z`.
+ *
  * The following formats are supported:
  *
  * - `2000-03-15T05:20:10.123Z`: The output of `.toISOString()` and `JSON.stringify(new Date())`
@@ -38,7 +42,7 @@ export interface ParseJSONOptions<
  * @param dateStr - A fully formed ISO8601 date string to convert
  * @param options - An object with options
  *
- * @returns The parsed date in the local time zone
+ * @returns The date representing the parsed instant
  */
 export function parseJSON<ResultDate extends Date = Date>(
   dateStr: string,
