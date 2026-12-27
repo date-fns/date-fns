@@ -44,6 +44,9 @@ export function tzScan(
 
   const endMonthTime = +endDate;
   let lastOffset = tzOffset(timeZone, monthDate);
+  if (Number.isNaN(lastOffset)) {
+    return changes;
+  }
   while (+monthDate < endMonthTime) {
     // Month forward
     monthDate.setUTCMonth(monthDate.getUTCMonth() + 1);
