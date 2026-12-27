@@ -100,20 +100,29 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|nửa đêm|trưa|(giờ) (sáng|chiều|tối|đêm))/i,
-  abbreviated: /^(am|pm|nửa đêm|trưa|(giờ) (sáng|chiều|tối|đêm))/i,
-  wide: /^(ch[^i]*|sa|nửa đêm|trưa|(giờ) (sáng|chiều|tối|đêm))/i,
+  narrow:
+    /^(am?|pm?|nửa đêm|tr(?:ưa)?|sg|ch|tối|đêm|giờ (sáng|chiều|tối|đêm))/i,
+  abbreviated: /^(am|pm|nửa đêm|trưa|(?:giờ )?(sáng|chiều|tối|đêm))/i,
+  wide: /^(sa|nửa đêm|(?:giữa )?trưa|(?:vào buổi |giờ )?(sáng|chiều|tối)|(?:vào ban |giờ )?đêm|ch)/i,
+};
+
+const dayPeriodPatterns = {
+  am: /^(a|sa)/i,
+  pm: /^(p|ch$)/i,
+  midnight: /nửa đêm/i,
+  noon: /tr/i,
+  morning: /sáng|sg/i,
+  afternoon: /chiều/i,
+  evening: /tối/i,
+  night: /đêm/i,
 };
 const parseDayPeriodPatterns = {
-  any: {
-    am: /^(a|sa)/i,
-    pm: /^(p|ch[^i]*)/i,
-    midnight: /nửa đêm/i,
-    noon: /trưa/i,
-    morning: /sáng/i,
-    afternoon: /chiều/i,
-    evening: /tối/i,
-    night: /^đêm/i,
+  any: dayPeriodPatterns,
+  // "ch" means afternoon in narrow form and PM in wide form.
+  narrow: {
+    ...dayPeriodPatterns,
+    pm: /^p/i,
+    afternoon: /ch/i,
   },
 };
 
