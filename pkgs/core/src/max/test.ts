@@ -40,6 +40,17 @@ describe("max", () => {
     expect(isNaN(+result)).toBe(true);
   });
 
+  it("respects the numeric value of date subclasses", () => {
+    class CustomDate extends Date {
+      override valueOf() {
+        return -this.getTime();
+      }
+    }
+
+    const result = max([new CustomDate(1), new CustomDate(2)]);
+    expect(result.getTime()).toBe(1);
+  });
+
   it("returns `Invalid Date` for empty array", () => {
     const result = max([]);
     expect(isNaN(+result)).toBe(true);
