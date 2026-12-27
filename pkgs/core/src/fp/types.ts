@@ -1,3 +1,5 @@
+import type { DateArg } from "../types.ts";
+
 /**
  * The type of a function that can be converted to FP.
  */
@@ -12,7 +14,31 @@ export type FPArity = 1 | 2 | 3 | 4;
  * FP function interface. It infers the arity of the function and returns the
  * corresponding FP function interface.
  */
-export type FPFn<Fn extends FPFnInput, Arity extends FPArity> = Arity extends 4
+export type FPFn<Fn extends FPFnInput, Arity extends FPArity> =
+  // When the options argument is omitted, date transformations preserve
+  // the type of the date supplied in the final call.
+  Arity extends Required<Parameters<Fn>>["length"]
+    ? FPFnDefault<Fn, Arity>
+    : Fn extends <D extends Date>(date: DateArg<D>, ...args: never[]) => D
+      ? Arity extends 1
+        ? FPDateFn1
+        : Arity extends 2
+          ? FPDateFn2<Parameters<Fn>[1]>
+          : FPFnDefault<Fn, Arity>
+      : FPFnDefault<Fn, Arity>;
+
+export interface FPDateFn1 {
+  (): FPDateFn1;
+  <D extends Date = Date>(date: DateArg<D>): D;
+}
+
+export interface FPDateFn2<Arg> {
+  (): FPDateFn2<Arg>;
+  (arg: Arg): FPDateFn1;
+  <D extends Date = Date>(arg: Arg, date: DateArg<D>): D;
+}
+
+type FPFnDefault<Fn extends FPFnInput, Arity extends FPArity> = Arity extends 4
   ? FPFn4<
       ReturnType<Fn>,
       Parameters<Fn>[3],

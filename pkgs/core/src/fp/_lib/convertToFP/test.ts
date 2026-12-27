@@ -1,10 +1,13 @@
+import { TZDate } from "@date-fns/tz";
+import { UTCDate } from "@date-fns/utc";
+import { assertType } from "../../../_lib/test/index.ts";
 import { pipe } from "fp-ts/function";
 // @ts-expect-error - js-fns types are tripping with the current TS settings
 import { flow as jsFnsFlow } from "js-fns";
 // @ts-ignore - Lodash types are tripping ("Module '"lodash"' has no exported member 'flow'.ts(2305)")
 import { flow as lodashFlow } from "lodash";
 import { describe, expect, it } from "vitest";
-import { addDays, addHours, isEqual } from "../../index.ts";
+import { addDays, addHours, isEqual, startOfDay } from "../../index.ts";
 import { convertToFP } from "./index.ts";
 
 describe("convertToFP", () => {
@@ -81,6 +84,22 @@ describe("convertToFP", () => {
   });
 
   describe("types", () => {
+    it("preserves the input date type through partial application", () => {
+      const date = new TZDate(0, "Asia/Tokyo");
+      const start = startOfDay(date);
+      const next = addDays(1)(date);
+      const utc = addDays(1, new UTCDate(0));
+      const timestamp = addDays(1, 0);
+
+      assertType<assertType.Equal<TZDate, typeof start>>(true);
+      assertType<assertType.Equal<TZDate, typeof next>>(true);
+      assertType<assertType.Equal<UTCDate, typeof utc>>(true);
+      assertType<assertType.Equal<Date, typeof timestamp>>(true);
+      expect(start).toBeInstanceOf(TZDate);
+      expect(next).toBeInstanceOf(TZDate);
+      expect(utc).toBeInstanceOf(UTCDate);
+    });
+
     it("resolves proper types", () => {
       const fn1 = addDays();
       const fn2 = fn1(1);
