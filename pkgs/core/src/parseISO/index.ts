@@ -1,3 +1,4 @@
+import { isLeapYearIndex, validateDate } from "../_lib/validateDate/index.ts";
 import {
   millisecondsInHour,
   millisecondsInMinute,
@@ -273,21 +274,6 @@ function dayOfISOWeekYear(
 // Validation functions
 
 // February is null to handle the leap year (using ||)
-const daysInMonths = [31, null, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-
-function isLeapYearIndex(year: number): boolean {
-  return year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
-}
-
-function validateDate(year: number, month: number, date: number): boolean {
-  return (
-    month >= 0 &&
-    month <= 11 &&
-    date >= 1 &&
-    date <= (daysInMonths[month] || (isLeapYearIndex(year) ? 29 : 28))
-  );
-}
-
 function validateDayOfYearDate(year: number, dayOfYear: number): boolean {
   return dayOfYear >= 1 && dayOfYear <= (isLeapYearIndex(year) ? 366 : 365);
 }
