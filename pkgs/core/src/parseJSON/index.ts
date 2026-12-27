@@ -1,3 +1,4 @@
+import { validateDate } from "../_lib/validateDate/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions } from "../types.ts";
 
@@ -48,7 +49,8 @@ export function parseJSON<ResultDate extends Date = Date>(
     /(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d{0,7}))?(?:Z|(.)(\d{2}):?(\d{2})?)?/,
   );
 
-  if (!parts) return toDate(NaN, options?.in);
+  if (!parts || !validateDate(+parts[1], +parts[2] - 1, +parts[3]))
+    return toDate(NaN, options?.in);
 
   return toDate(
     Date.UTC(

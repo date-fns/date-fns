@@ -123,6 +123,21 @@ describe("parseJSON", () => {
     expect(parsedDate.toISOString()).toBe(expectedDate);
   });
 
+  it("rejects impossible calendar dates before applying the offset", () => {
+    for (const date of [
+      "2020-02-30",
+      "2021-02-29",
+      "2020-04-31",
+      "2020-13-01",
+      "2020-01-00",
+    ]) {
+      expect(parseJSON(date + "T00:00:00+00:00").getTime()).toBeNaN();
+    }
+    expect(parseJSON("2020-02-29T23:00:00-02:00").toISOString()).toBe(
+      "2020-03-01T01:00:00.000Z",
+    );
+  });
+
   it("returns an invalid date for anything else", () => {
     expect(parseJSON("").toString()).toBe("Invalid Date");
     expect(parseJSON("invalid").toString()).toBe("Invalid Date");
