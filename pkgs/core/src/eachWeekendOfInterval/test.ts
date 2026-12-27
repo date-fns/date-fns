@@ -32,6 +32,28 @@ describe("eachWeekendOfInterval", () => {
     ]);
   });
 
+  it("returns no days for a Monday through Friday interval", () => {
+    const result = eachWeekendOfInterval({
+      start: new Date(2024, 9, 28),
+      end: new Date(2024, 10, 1, 23, 59, 59, 999),
+    });
+    expect(result).toEqual([]);
+  });
+
+  it("returns midnight once for a single instant on Sunday", () => {
+    const date = new Date(2024, 10, 3, 12);
+    const result = eachWeekendOfInterval({ start: date, end: date });
+    expect(result).toEqual([new Date(2024, 10, 3)]);
+  });
+
+  it("includes both partial weekend days across a week boundary", () => {
+    const result = eachWeekendOfInterval({
+      start: new Date(2024, 10, 3, 23, 59),
+      end: new Date(2024, 10, 9, 0, 1),
+    });
+    expect(result).toEqual([new Date(2024, 10, 3), new Date(2024, 10, 9)]);
+  });
+
   it("returns reversed array if the start date is after the end date", () => {
     const result = eachWeekendOfInterval({
       start: new Date(2018, 8 /* Sept */, 30),
