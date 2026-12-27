@@ -136,6 +136,15 @@ describe("parseJSON", () => {
   });
 
   describe("context", () => {
+    it("interprets offsetless input as UTC in a non-UTC context", () => {
+      const options = { in: tz("America/Los_Angeles") };
+      for (const input of ["2019-08-03 16:58:00", "2019-08-03T16:58:00"]) {
+        expect(parseJSON(input, options).toISOString()).toBe(
+          "2019-08-03T09:58:00.000-07:00",
+        );
+      }
+    });
+
     it("allows to specify the context", () => {
       expect(
         parseJSON("2024-04-10T07:00:00Z", {
