@@ -9,10 +9,12 @@ describe("fromUnixTime", () => {
     expect(result.getTime()).toBe(1330515499000);
   });
 
-  it("preserves fractional seconds as milliseconds", () => {
+  it("converts fractional seconds to milliseconds with Date precision", () => {
     expect(fromUnixTime(0.001).getTime()).toBe(1);
     expect(fromUnixTime(-0.001).getTime()).toBe(-1);
     expect(fromUnixTime(1640888727.872).getTime()).toBe(1640888727872);
+    expect(fromUnixTime(1.001).getTime()).toBe(1000);
+    expect(fromUnixTime(0.0009).getTime()).toBe(0);
   });
 
   it("returns invalid if the given timestamp is invalid", () => {

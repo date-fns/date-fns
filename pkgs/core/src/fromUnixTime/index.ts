@@ -14,7 +14,7 @@ export interface FromUnixTimeOptions<
  * @summary Create a date from a Unix timestamp.
  *
  * @description
- * Create a date from a Unix timestamp (in seconds). Fractional seconds are preserved as milliseconds.
+ * Create a date from a Unix timestamp (in seconds). The timestamp is converted to milliseconds, subject to JavaScript's number precision and Date's millisecond resolution.
  *
  * @param unixTime - The given Unix timestamp (in seconds)
  * @param options - An object with options. Allows to pass a context.
