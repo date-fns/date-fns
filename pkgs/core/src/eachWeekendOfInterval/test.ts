@@ -67,6 +67,20 @@ describe("eachWeekendOfInterval", () => {
     ]);
   });
 
+  it("handles the fall-back daylight saving transition", () => {
+    const result = eachWeekendOfInterval(
+      {
+        start: new Date("2024-11-02T04:00:00.000Z"),
+        end: new Date("2024-11-04T05:00:00.000Z"),
+      },
+      { in: tz("America/New_York") },
+    );
+    expect(result.map((date) => date.toISOString())).toEqual([
+      "2024-11-02T00:00:00.000-04:00",
+      "2024-11-03T00:00:00.000-04:00",
+    ]);
+  });
+
   it("returns an empty array if the start date is `Invalid Date`", () => {
     const result = eachWeekendOfInterval({
       start: new Date(NaN),
