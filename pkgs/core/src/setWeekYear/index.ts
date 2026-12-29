@@ -76,8 +76,9 @@ export function setWeekYear<
     defaultOptions.locale?.options?.firstWeekContainsDate ??
     1;
 
+  const inputDate = toDate(date, options?.in);
   const diff = differenceInCalendarDays(
-    toDate(date, options?.in),
+    inputDate,
     startOfWeekYear(date, options),
     options,
   );
@@ -88,5 +89,11 @@ export function setWeekYear<
 
   const date_ = startOfWeekYear(firstWeek, options);
   date_.setDate(date_.getDate() + diff);
+  date_.setHours(
+    inputDate.getHours(),
+    inputDate.getMinutes(),
+    inputDate.getSeconds(),
+    inputDate.getMilliseconds(),
+  );
   return date_;
 }
