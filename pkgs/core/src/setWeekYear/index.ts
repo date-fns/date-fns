@@ -85,6 +85,10 @@ export function setWeekYear<
   firstWeek.setHours(0, 0, 0, 0);
 
   const date_ = startOfWeekYear(firstWeek, options);
+  // Same week-numbering year: return the input as-is so an ambiguous
+  // local time (e.g. the second 1:30 a.m. when clocks go back) keeps
+  // its original offset instead of being rebuilt an hour earlier.
+  if (+date_ === +inputStart) return inputDate;
   date_.setDate(date_.getDate() + diff);
   date_.setHours(
     inputDate.getHours(),
