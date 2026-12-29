@@ -65,6 +65,13 @@ describe("lastDayOfISOWeekYear", () => {
       ).toBe("2024-12-29T00:00:00.000-08:00");
     });
 
+    it("returns midnight when the next ISO week-year skips midnight", () => {
+      const result = lastDayOfISOWeekYear("1995-06-15T12:00:00Z", {
+        in: tz("Indian/Chagos"),
+      });
+      expect(result.toISOString()).toBe("1995-12-31T00:00:00.000+05:00");
+    });
+
     it("resolves the context date type", () => {
       const result = lastDayOfISOWeekYear("2014-09-01T00:00:00Z", {
         in: tz("Asia/Tokyo"),

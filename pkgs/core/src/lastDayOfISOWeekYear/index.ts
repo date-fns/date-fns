@@ -49,5 +49,6 @@ export function lastDayOfISOWeekYear<
 
   const date_ = startOfISOWeek(fourthOfJanuary, options);
   date_.setDate(date_.getDate() - 1);
+  date_.setHours(0, 0, 0, 0);
   return date_;
 }
