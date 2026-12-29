@@ -70,6 +70,18 @@ describe("set", () => {
   });
 
   describe("context", () => {
+    it("preserves the time when setting the month alone would land in a DST gap", () => {
+      const date = new TZDate(2024, 1, 10, 2, 30, "America/New_York");
+      const result = set(date, { month: 2, date: 11 });
+      expect(result.toISOString()).toBe("2024-03-11T02:30:00.000-04:00");
+    });
+
+    it("preserves the time when setting the year alone would land in a DST gap", () => {
+      const date = new TZDate(2023, 2, 10, 2, 30, "America/New_York");
+      const result = set(date, { year: 2024, month: 3, date: 11 });
+      expect(result.toISOString()).toBe("2024-04-11T02:30:00.000-04:00");
+    });
+
     it("allows to specify the context", () => {
       expect(
         set(
