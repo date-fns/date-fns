@@ -16,7 +16,7 @@ export interface FormatISOOptions
  * @description
  * Return the formatted date string in ISO 8601 format. Options may be passed to control the parts and notations of the date.
  *
- * @param date - The original date
+ * @param date - The original date. A number represents milliseconds since the Unix epoch.
  * @param options - An object with options.
  *
  * @returns The formatted date string (in local time zone)
@@ -26,6 +26,11 @@ export interface FormatISOOptions
  * @example
  * // Represent 18 September 2019 in ISO 8601 format (local time zone is UTC):
  * const result = formatISO(new Date(2019, 8, 18, 19, 0, 52))
+ * //=> '2019-09-18T19:00:52Z'
+ *
+ * @example
+ * // Format the same instant from a timestamp in milliseconds (local time zone is UTC):
+ * const result = formatISO(1568833252000)
  * //=> '2019-09-18T19:00:52Z'
  *
  * @example
