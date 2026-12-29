@@ -39,7 +39,6 @@ export function setDayOfYear<
   options?: SetDayOfYearOptions<ResultDate> | undefined,
 ): ResultDate {
   const date_ = toDate(date, options?.in);
-  date_.setMonth(0);
-  date_.setDate(dayOfYear);
+  date_.setMonth(0, dayOfYear);
   return date_;
 }

@@ -10,6 +10,17 @@ describe("setDayOfYear", () => {
     expect(result).toEqual(new Date(2014, 0 /* Jan */, 2));
   });
 
+  it("preserves the time when the same day of January has a DST gap", () => {
+    const date = new TZDate(1974, 6, 6, 2, 30, "America/New_York");
+    const result = setDayOfYear(date, 2);
+    expect(result.toISOString()).toBe("1974-01-02T02:30:00.000-05:00");
+  });
+
+  it("sets a valid day even when January is outside the Date range", () => {
+    const date = new UTCDate(-271821, 3, 20);
+    expect(setDayOfYear(date, 111)).toEqual(new UTCDate(-271821, 3, 21));
+  });
+
   it("accepts a timestamp", () => {
     const result = setDayOfYear(new Date(2014, 6 /* Jul */, 2).getTime(), 60);
     expect(result).toEqual(new Date(2014, 2 /* Mar */, 1));
