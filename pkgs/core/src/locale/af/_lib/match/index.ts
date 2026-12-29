@@ -72,7 +72,7 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^(vm|nm|middernag|(?:uur )?die (oggend|middag|aand))/i,
+  any: /^(vm|nm|middernag|middaguur|laat middag|(?:(?:uur )?die )?(oggend|middag|aand))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
@@ -81,8 +81,8 @@ const parseDayPeriodPatterns = {
     midnight: /^middernag/i,
     noon: /^middaguur/i,
     morning: /oggend/i,
-    afternoon: /middag/i,
     evening: /laat middag/i,
+    afternoon: /middag/i,
     night: /aand/i,
   },
 };
