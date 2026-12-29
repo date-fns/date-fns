@@ -115,6 +115,16 @@ describe("setWeekYear", () => {
       ).toBe("2016-04-06T15:00:00.000+08:00");
     });
 
+    it("preserves the second occurrence of an ambiguous local time", () => {
+      // 01:30 EST (UTC-05:00), the second 1:30 a.m. in New York on
+      // 3 November 2024, when clocks go back.
+      expect(
+        setWeekYear("2024-11-03T06:30:00Z", 2024, {
+          in: tz("America/New_York"),
+        }).toISOString(),
+      ).toBe("2024-11-03T01:30:00.000-05:00");
+    });
+
     it("resolves the context date type", () => {
       const result = setWeekYear("2010-01-02T00:00:00Z", 2004, {
         in: tz("Asia/Tokyo"),
