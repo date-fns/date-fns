@@ -7,12 +7,12 @@ const matchOrdinalNumberPattern = /^(\d+)(th|st|nd|rd)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /[قب]/,
-  abbreviated: /[قب]\.م\./,
-  wide: /(قبل|بعد) الميلاد/,
+  narrow: /^[قب]/,
+  abbreviated: /^[قب]\.م\./,
+  wide: /^(قبل|بعد) الميلاد/,
 };
 const parseEraPatterns = {
-  any: [/قبل/, /بعد/] as const,
+  any: [/^ق/, /^ب/] as const,
 };
 
 const matchQuarterPatterns = {
