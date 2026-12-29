@@ -77,11 +77,8 @@ export function setWeekYear<
     1;
 
   const inputDate = toDate(date, options?.in);
-  const diff = differenceInCalendarDays(
-    inputDate,
-    startOfWeekYear(date, options),
-    options,
-  );
+  const inputStart = startOfWeekYear(date, options);
+  const diff = differenceInCalendarDays(inputDate, inputStart, options);
 
   const firstWeek = constructFrom(options?.in || date, 0);
   firstWeek.setFullYear(weekYear, 0, firstWeekContainsDate);
