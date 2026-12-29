@@ -76,17 +76,25 @@ export function setWeekYear<
     defaultOptions.locale?.options?.firstWeekContainsDate ??
     1;
 
-  const diff = differenceInCalendarDays(
-    toDate(date, options?.in),
-    startOfWeekYear(date, options),
-    options,
-  );
+  const inputDate = toDate(date, options?.in);
+  const inputStart = startOfWeekYear(date, options);
+  const diff = differenceInCalendarDays(inputDate, inputStart, options);
 
   const firstWeek = constructFrom(options?.in || date, 0);
   firstWeek.setFullYear(weekYear, 0, firstWeekContainsDate);
   firstWeek.setHours(0, 0, 0, 0);
 
   const date_ = startOfWeekYear(firstWeek, options);
+  // Same week-numbering year: return the input as-is so an ambiguous
+  // local time (e.g. the second 1:30 a.m. when clocks go back) keeps
+  // its original offset instead of being rebuilt an hour earlier.
+  if (+date_ === +inputStart) return inputDate;
   date_.setDate(date_.getDate() + diff);
+  date_.setHours(
+    inputDate.getHours(),
+    inputDate.getMinutes(),
+    inputDate.getSeconds(),
+    inputDate.getMilliseconds(),
+  );
   return date_;
 }
