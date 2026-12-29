@@ -10,6 +10,19 @@ describe("setWeekYear", () => {
     expect(result).toEqual(new Date(2004, 0 /* Jan */, 3));
   });
 
+  it("preserves the time of day", () => {
+    const result = setWeekYear(
+      new Date(2010, 0 /* Jan */, 2, 15, 4, 5, 123),
+      2004,
+    );
+    expect(result).toEqual(new Date(2004, 0 /* Jan */, 3, 15, 4, 5, 123));
+  });
+
+  it("preserves the time of day when the week-numbering year is unchanged", () => {
+    const date = new Date(2010, 0 /* Jan */, 2, 15, 4, 5, 123);
+    expect(setWeekYear(date, 2010)).toEqual(date);
+  });
+
   it("accepts a timestamp", () => {
     const result = setWeekYear(
       new Date(2008, 11 /* Dec */, 29).getTime(),
@@ -99,7 +112,7 @@ describe("setWeekYear", () => {
         setWeekYear("2024-04-10T07:00:00Z", 2016, {
           in: tz("Asia/Singapore"),
         }).toISOString(),
-      ).toBe("2016-04-06T00:00:00.000+08:00");
+      ).toBe("2016-04-06T15:00:00.000+08:00");
     });
 
     it("resolves the context date type", () => {
