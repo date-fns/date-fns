@@ -12,7 +12,9 @@ export interface DifferenceInCalendarYearsOptions extends ContextOptions<Date> {
  * @summary Get the number of calendar years between the given dates.
  *
  * @description
- * Get the number of calendar years between the given dates.
+ * This function subtracts the earlier date's year from the later date's year.
+ * From 31 December 2014 to 1 January 2015, it returns 1.
+ * Use `differenceInYears` to count full years instead (0 in this example).
  *
  * **You don't need date-fns\***:
  *
