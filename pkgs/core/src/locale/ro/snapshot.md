@@ -393,105 +393,105 @@
 
 If now is January 1st, 2000, 00:00.
 
-| Date                     | Result                | `includeSeconds: true`  | `addSuffix: true`             |
-| ------------------------ | --------------------- | ----------------------- | ----------------------------- |
-| 2006-01-01T00:00:00.000Z | circa 6 ani           | circa 6 ani             | în circa 6 ani                |
-| 2005-01-01T00:00:00.000Z | circa 5 ani           | circa 5 ani             | în circa 5 ani                |
-| 2004-01-01T00:00:00.000Z | circa 4 ani           | circa 4 ani             | în circa 4 ani                |
-| 2003-01-01T00:00:00.000Z | circa 3 ani           | circa 3 ani             | în circa 3 ani                |
-| 2002-01-01T00:00:00.000Z | circa 2 ani           | circa 2 ani             | în circa 2 ani                |
-| 2001-06-01T00:00:00.000Z | peste 1 an            | peste 1 an              | în peste 1 an                 |
-| 2001-02-01T00:00:00.000Z | circa 1 an            | circa 1 an              | în circa 1 an                 |
-| 2001-01-01T00:00:00.000Z | circa 1 an            | circa 1 an              | în circa 1 an                 |
-| 2000-06-01T00:00:00.000Z | 5 luni                | 5 luni                  | în 5 luni                     |
-| 2000-03-01T00:00:00.000Z | 2 luni                | 2 luni                  | în 2 luni                     |
-| 2000-02-01T00:00:00.000Z | circa 1 lună          | circa 1 lună            | în circa 1 lună               |
-| 2000-01-15T00:00:00.000Z | 14 zile               | 14 zile                 | în 14 zile                    |
-| 2000-01-02T00:00:00.000Z | 1 zi                  | 1 zi                    | în 1 zi                       |
-| 2000-01-01T06:00:00.000Z | circa 6 ore           | circa 6 ore             | în circa 6 ore                |
-| 2000-01-01T01:00:00.000Z | circa 1 oră           | circa 1 oră             | în circa 1 oră                |
-| 2000-01-01T00:45:00.000Z | circa 1 oră           | circa 1 oră             | în circa 1 oră                |
-| 2000-01-01T00:30:00.000Z | 30 minute             | 30 minute               | în 30 minute                  |
-| 2000-01-01T00:15:00.000Z | 15 minute             | 15 minute               | în 15 minute                  |
-| 2000-01-01T00:01:00.000Z | 1 minut               | 1 minut                 | în 1 minut                    |
-| 2000-01-01T00:00:25.000Z | mai puțin de un minut | jumătate de minut       | în mai puțin de un minut      |
-| 2000-01-01T00:00:15.000Z | mai puțin de un minut | mai puțin de 20 secunde | în mai puțin de un minut      |
-| 2000-01-01T00:00:05.000Z | mai puțin de un minut | mai puțin de 10 secunde | în mai puțin de un minut      |
-| 2000-01-01T00:00:00.000Z | mai puțin de un minut | mai puțin de 5 secunde  | mai puțin de un minut în urmă |
-| 1999-12-31T23:59:55.000Z | mai puțin de un minut | mai puțin de 10 secunde | mai puțin de un minut în urmă |
-| 1999-12-31T23:59:45.000Z | mai puțin de un minut | mai puțin de 20 secunde | mai puțin de un minut în urmă |
-| 1999-12-31T23:59:35.000Z | mai puțin de un minut | jumătate de minut       | mai puțin de un minut în urmă |
-| 1999-12-31T23:59:00.000Z | 1 minut               | 1 minut                 | 1 minut în urmă               |
-| 1999-12-31T23:45:00.000Z | 15 minute             | 15 minute               | 15 minute în urmă             |
-| 1999-12-31T23:30:00.000Z | 30 minute             | 30 minute               | 30 minute în urmă             |
-| 1999-12-31T23:15:00.000Z | circa 1 oră           | circa 1 oră             | circa 1 oră în urmă           |
-| 1999-12-31T23:00:00.000Z | circa 1 oră           | circa 1 oră             | circa 1 oră în urmă           |
-| 1999-12-31T18:00:00.000Z | circa 6 ore           | circa 6 ore             | circa 6 ore în urmă           |
-| 1999-12-30T00:00:00.000Z | 2 zile                | 2 zile                  | 2 zile în urmă                |
-| 1999-12-15T00:00:00.000Z | 17 zile               | 17 zile                 | 17 zile în urmă               |
-| 1999-12-01T00:00:00.000Z | circa 1 lună          | circa 1 lună            | circa 1 lună în urmă          |
-| 1999-11-01T00:00:00.000Z | 2 luni                | 2 luni                  | 2 luni în urmă                |
-| 1999-06-01T00:00:00.000Z | 7 luni                | 7 luni                  | 7 luni în urmă                |
-| 1999-01-01T00:00:00.000Z | circa 1 an            | circa 1 an              | circa 1 an în urmă            |
-| 1998-12-01T00:00:00.000Z | circa 1 an            | circa 1 an              | circa 1 an în urmă            |
-| 1998-06-01T00:00:00.000Z | peste 1 an            | peste 1 an              | peste 1 an în urmă            |
-| 1998-01-01T00:00:00.000Z | circa 2 ani           | circa 2 ani             | circa 2 ani în urmă           |
-| 1997-01-01T00:00:00.000Z | circa 3 ani           | circa 3 ani             | circa 3 ani în urmă           |
-| 1996-01-01T00:00:00.000Z | circa 4 ani           | circa 4 ani             | circa 4 ani în urmă           |
-| 1995-01-01T00:00:00.000Z | circa 5 ani           | circa 5 ani             | circa 5 ani în urmă           |
-| 1994-01-01T00:00:00.000Z | circa 6 ani           | circa 6 ani             | circa 6 ani în urmă           |
+| Date                     | Result                | `includeSeconds: true`     | `addSuffix: true`             |
+| ------------------------ | --------------------- | -------------------------- | ----------------------------- |
+| 2006-01-01T00:00:00.000Z | circa 6 ani           | circa 6 ani                | în circa 6 ani                |
+| 2005-01-01T00:00:00.000Z | circa 5 ani           | circa 5 ani                | în circa 5 ani                |
+| 2004-01-01T00:00:00.000Z | circa 4 ani           | circa 4 ani                | în circa 4 ani                |
+| 2003-01-01T00:00:00.000Z | circa 3 ani           | circa 3 ani                | în circa 3 ani                |
+| 2002-01-01T00:00:00.000Z | circa 2 ani           | circa 2 ani                | în circa 2 ani                |
+| 2001-06-01T00:00:00.000Z | peste 1 an            | peste 1 an                 | în peste 1 an                 |
+| 2001-02-01T00:00:00.000Z | circa 1 an            | circa 1 an                 | în circa 1 an                 |
+| 2001-01-01T00:00:00.000Z | circa 1 an            | circa 1 an                 | în circa 1 an                 |
+| 2000-06-01T00:00:00.000Z | 5 luni                | 5 luni                     | în 5 luni                     |
+| 2000-03-01T00:00:00.000Z | 2 luni                | 2 luni                     | în 2 luni                     |
+| 2000-02-01T00:00:00.000Z | circa 1 lună          | circa 1 lună               | în circa 1 lună               |
+| 2000-01-15T00:00:00.000Z | 14 zile               | 14 zile                    | în 14 zile                    |
+| 2000-01-02T00:00:00.000Z | 1 zi                  | 1 zi                       | în 1 zi                       |
+| 2000-01-01T06:00:00.000Z | circa 6 ore           | circa 6 ore                | în circa 6 ore                |
+| 2000-01-01T01:00:00.000Z | circa 1 oră           | circa 1 oră                | în circa 1 oră                |
+| 2000-01-01T00:45:00.000Z | circa 1 oră           | circa 1 oră                | în circa 1 oră                |
+| 2000-01-01T00:30:00.000Z | 30 de minute          | 30 de minute               | în 30 de minute               |
+| 2000-01-01T00:15:00.000Z | 15 minute             | 15 minute                  | în 15 minute                  |
+| 2000-01-01T00:01:00.000Z | 1 minut               | 1 minut                    | în 1 minut                    |
+| 2000-01-01T00:00:25.000Z | mai puțin de un minut | jumătate de minut          | în mai puțin de un minut      |
+| 2000-01-01T00:00:15.000Z | mai puțin de un minut | mai puțin de 20 de secunde | în mai puțin de un minut      |
+| 2000-01-01T00:00:05.000Z | mai puțin de un minut | mai puțin de 10 secunde    | în mai puțin de un minut      |
+| 2000-01-01T00:00:00.000Z | mai puțin de un minut | mai puțin de 5 secunde     | mai puțin de un minut în urmă |
+| 1999-12-31T23:59:55.000Z | mai puțin de un minut | mai puțin de 10 secunde    | mai puțin de un minut în urmă |
+| 1999-12-31T23:59:45.000Z | mai puțin de un minut | mai puțin de 20 de secunde | mai puțin de un minut în urmă |
+| 1999-12-31T23:59:35.000Z | mai puțin de un minut | jumătate de minut          | mai puțin de un minut în urmă |
+| 1999-12-31T23:59:00.000Z | 1 minut               | 1 minut                    | 1 minut în urmă               |
+| 1999-12-31T23:45:00.000Z | 15 minute             | 15 minute                  | 15 minute în urmă             |
+| 1999-12-31T23:30:00.000Z | 30 de minute          | 30 de minute               | 30 de minute în urmă          |
+| 1999-12-31T23:15:00.000Z | circa 1 oră           | circa 1 oră                | circa 1 oră în urmă           |
+| 1999-12-31T23:00:00.000Z | circa 1 oră           | circa 1 oră                | circa 1 oră în urmă           |
+| 1999-12-31T18:00:00.000Z | circa 6 ore           | circa 6 ore                | circa 6 ore în urmă           |
+| 1999-12-30T00:00:00.000Z | 2 zile                | 2 zile                     | 2 zile în urmă                |
+| 1999-12-15T00:00:00.000Z | 17 zile               | 17 zile                    | 17 zile în urmă               |
+| 1999-12-01T00:00:00.000Z | circa 1 lună          | circa 1 lună               | circa 1 lună în urmă          |
+| 1999-11-01T00:00:00.000Z | 2 luni                | 2 luni                     | 2 luni în urmă                |
+| 1999-06-01T00:00:00.000Z | 7 luni                | 7 luni                     | 7 luni în urmă                |
+| 1999-01-01T00:00:00.000Z | circa 1 an            | circa 1 an                 | circa 1 an în urmă            |
+| 1998-12-01T00:00:00.000Z | circa 1 an            | circa 1 an                 | circa 1 an în urmă            |
+| 1998-06-01T00:00:00.000Z | peste 1 an            | peste 1 an                 | peste 1 an în urmă            |
+| 1998-01-01T00:00:00.000Z | circa 2 ani           | circa 2 ani                | circa 2 ani în urmă           |
+| 1997-01-01T00:00:00.000Z | circa 3 ani           | circa 3 ani                | circa 3 ani în urmă           |
+| 1996-01-01T00:00:00.000Z | circa 4 ani           | circa 4 ani                | circa 4 ani în urmă           |
+| 1995-01-01T00:00:00.000Z | circa 5 ani           | circa 5 ani                | circa 5 ani în urmă           |
+| 1994-01-01T00:00:00.000Z | circa 6 ani           | circa 6 ani                | circa 6 ani în urmă           |
 
 ## `formatDistanceStrict`
 
 If now is January 1st, 2000, 00:00.
 
-| Date                     | Result     | `addSuffix: true`  | With forced unit (i.e. `hour`) |
-| ------------------------ | ---------- | ------------------ | ------------------------------ |
-| 2006-01-01T00:00:00.000Z | 6 ani      | în 6 ani           | 52608 ore                      |
-| 2005-01-01T00:00:00.000Z | 5 ani      | în 5 ani           | 43848 ore                      |
-| 2004-01-01T00:00:00.000Z | 4 ani      | în 4 ani           | 35064 ore                      |
-| 2003-01-01T00:00:00.000Z | 3 ani      | în 3 ani           | 26304 ore                      |
-| 2002-01-01T00:00:00.000Z | 2 ani      | în 2 ani           | 17544 ore                      |
-| 2001-06-01T00:00:00.000Z | 1 an       | în 1 an            | 12408 ore                      |
-| 2001-02-01T00:00:00.000Z | 1 an       | în 1 an            | 9528 ore                       |
-| 2001-01-01T00:00:00.000Z | 1 an       | în 1 an            | 8784 ore                       |
-| 2000-06-01T00:00:00.000Z | 5 luni     | în 5 luni          | 3648 ore                       |
-| 2000-03-01T00:00:00.000Z | 2 luni     | în 2 luni          | 1440 ore                       |
-| 2000-02-01T00:00:00.000Z | 1 lună     | în 1 lună          | 744 ore                        |
-| 2000-01-15T00:00:00.000Z | 14 zile    | în 14 zile         | 336 ore                        |
-| 2000-01-02T00:00:00.000Z | 1 zi       | în 1 zi            | 24 ore                         |
-| 2000-01-01T06:00:00.000Z | 6 ore      | în 6 ore           | 6 ore                          |
-| 2000-01-01T01:00:00.000Z | 1 oră      | în 1 oră           | 1 oră                          |
-| 2000-01-01T00:45:00.000Z | 45 minute  | în 45 minute       | 1 oră                          |
-| 2000-01-01T00:30:00.000Z | 30 minute  | în 30 minute       | 1 oră                          |
-| 2000-01-01T00:15:00.000Z | 15 minute  | în 15 minute       | 0 ore                          |
-| 2000-01-01T00:01:00.000Z | 1 minut    | în 1 minut         | 0 ore                          |
-| 2000-01-01T00:00:25.000Z | 25 secunde | în 25 secunde      | 0 ore                          |
-| 2000-01-01T00:00:15.000Z | 15 secunde | în 15 secunde      | 0 ore                          |
-| 2000-01-01T00:00:05.000Z | 5 secunde  | în 5 secunde       | 0 ore                          |
-| 2000-01-01T00:00:00.000Z | 0 secunde  | 0 secunde în urmă  | 0 ore                          |
-| 1999-12-31T23:59:55.000Z | 5 secunde  | 5 secunde în urmă  | 0 ore                          |
-| 1999-12-31T23:59:45.000Z | 15 secunde | 15 secunde în urmă | 0 ore                          |
-| 1999-12-31T23:59:35.000Z | 25 secunde | 25 secunde în urmă | 0 ore                          |
-| 1999-12-31T23:59:00.000Z | 1 minut    | 1 minut în urmă    | 0 ore                          |
-| 1999-12-31T23:45:00.000Z | 15 minute  | 15 minute în urmă  | 0 ore                          |
-| 1999-12-31T23:30:00.000Z | 30 minute  | 30 minute în urmă  | 1 oră                          |
-| 1999-12-31T23:15:00.000Z | 45 minute  | 45 minute în urmă  | 1 oră                          |
-| 1999-12-31T23:00:00.000Z | 1 oră      | 1 oră în urmă      | 1 oră                          |
-| 1999-12-31T18:00:00.000Z | 6 ore      | 6 ore în urmă      | 6 ore                          |
-| 1999-12-30T00:00:00.000Z | 2 zile     | 2 zile în urmă     | 48 ore                         |
-| 1999-12-15T00:00:00.000Z | 17 zile    | 17 zile în urmă    | 408 ore                        |
-| 1999-12-01T00:00:00.000Z | 1 lună     | 1 lună în urmă     | 744 ore                        |
-| 1999-11-01T00:00:00.000Z | 2 luni     | 2 luni în urmă     | 1464 ore                       |
-| 1999-06-01T00:00:00.000Z | 7 luni     | 7 luni în urmă     | 5136 ore                       |
-| 1999-01-01T00:00:00.000Z | 1 an       | 1 an în urmă       | 8760 ore                       |
-| 1998-12-01T00:00:00.000Z | 1 an       | 1 an în urmă       | 9504 ore                       |
-| 1998-06-01T00:00:00.000Z | 2 ani      | 2 ani în urmă      | 13896 ore                      |
-| 1998-01-01T00:00:00.000Z | 2 ani      | 2 ani în urmă      | 17520 ore                      |
-| 1997-01-01T00:00:00.000Z | 3 ani      | 3 ani în urmă      | 26280 ore                      |
-| 1996-01-01T00:00:00.000Z | 4 ani      | 4 ani în urmă      | 35064 ore                      |
-| 1995-01-01T00:00:00.000Z | 5 ani      | 5 ani în urmă      | 43824 ore                      |
-| 1994-01-01T00:00:00.000Z | 6 ani      | 6 ani în urmă      | 52584 ore                      |
+| Date                     | Result        | `addSuffix: true`     | With forced unit (i.e. `hour`) |
+| ------------------------ | ------------- | --------------------- | ------------------------------ |
+| 2006-01-01T00:00:00.000Z | 6 ani         | în 6 ani              | 52608 ore                      |
+| 2005-01-01T00:00:00.000Z | 5 ani         | în 5 ani              | 43848 de ore                   |
+| 2004-01-01T00:00:00.000Z | 4 ani         | în 4 ani              | 35064 de ore                   |
+| 2003-01-01T00:00:00.000Z | 3 ani         | în 3 ani              | 26304 ore                      |
+| 2002-01-01T00:00:00.000Z | 2 ani         | în 2 ani              | 17544 de ore                   |
+| 2001-06-01T00:00:00.000Z | 1 an          | în 1 an               | 12408 ore                      |
+| 2001-02-01T00:00:00.000Z | 1 an          | în 1 an               | 9528 de ore                    |
+| 2001-01-01T00:00:00.000Z | 1 an          | în 1 an               | 8784 de ore                    |
+| 2000-06-01T00:00:00.000Z | 5 luni        | în 5 luni             | 3648 de ore                    |
+| 2000-03-01T00:00:00.000Z | 2 luni        | în 2 luni             | 1440 de ore                    |
+| 2000-02-01T00:00:00.000Z | 1 lună        | în 1 lună             | 744 de ore                     |
+| 2000-01-15T00:00:00.000Z | 14 zile       | în 14 zile            | 336 de ore                     |
+| 2000-01-02T00:00:00.000Z | 1 zi          | în 1 zi               | 24 de ore                      |
+| 2000-01-01T06:00:00.000Z | 6 ore         | în 6 ore              | 6 ore                          |
+| 2000-01-01T01:00:00.000Z | 1 oră         | în 1 oră              | 1 oră                          |
+| 2000-01-01T00:45:00.000Z | 45 de minute  | în 45 de minute       | 1 oră                          |
+| 2000-01-01T00:30:00.000Z | 30 de minute  | în 30 de minute       | 1 oră                          |
+| 2000-01-01T00:15:00.000Z | 15 minute     | în 15 minute          | 0 ore                          |
+| 2000-01-01T00:01:00.000Z | 1 minut       | în 1 minut            | 0 ore                          |
+| 2000-01-01T00:00:25.000Z | 25 de secunde | în 25 de secunde      | 0 ore                          |
+| 2000-01-01T00:00:15.000Z | 15 secunde    | în 15 secunde         | 0 ore                          |
+| 2000-01-01T00:00:05.000Z | 5 secunde     | în 5 secunde          | 0 ore                          |
+| 2000-01-01T00:00:00.000Z | 0 secunde     | 0 secunde în urmă     | 0 ore                          |
+| 1999-12-31T23:59:55.000Z | 5 secunde     | 5 secunde în urmă     | 0 ore                          |
+| 1999-12-31T23:59:45.000Z | 15 secunde    | 15 secunde în urmă    | 0 ore                          |
+| 1999-12-31T23:59:35.000Z | 25 de secunde | 25 de secunde în urmă | 0 ore                          |
+| 1999-12-31T23:59:00.000Z | 1 minut       | 1 minut în urmă       | 0 ore                          |
+| 1999-12-31T23:45:00.000Z | 15 minute     | 15 minute în urmă     | 0 ore                          |
+| 1999-12-31T23:30:00.000Z | 30 de minute  | 30 de minute în urmă  | 1 oră                          |
+| 1999-12-31T23:15:00.000Z | 45 de minute  | 45 de minute în urmă  | 1 oră                          |
+| 1999-12-31T23:00:00.000Z | 1 oră         | 1 oră în urmă         | 1 oră                          |
+| 1999-12-31T18:00:00.000Z | 6 ore         | 6 ore în urmă         | 6 ore                          |
+| 1999-12-30T00:00:00.000Z | 2 zile        | 2 zile în urmă        | 48 de ore                      |
+| 1999-12-15T00:00:00.000Z | 17 zile       | 17 zile în urmă       | 408 ore                        |
+| 1999-12-01T00:00:00.000Z | 1 lună        | 1 lună în urmă        | 744 de ore                     |
+| 1999-11-01T00:00:00.000Z | 2 luni        | 2 luni în urmă        | 1464 de ore                    |
+| 1999-06-01T00:00:00.000Z | 7 luni        | 7 luni în urmă        | 5136 de ore                    |
+| 1999-01-01T00:00:00.000Z | 1 an          | 1 an în urmă          | 8760 de ore                    |
+| 1998-12-01T00:00:00.000Z | 1 an          | 1 an în urmă          | 9504 ore                       |
+| 1998-06-01T00:00:00.000Z | 2 ani         | 2 ani în urmă         | 13896 de ore                   |
+| 1998-01-01T00:00:00.000Z | 2 ani         | 2 ani în urmă         | 17520 de ore                   |
+| 1997-01-01T00:00:00.000Z | 3 ani         | 3 ani în urmă         | 26280 de ore                   |
+| 1996-01-01T00:00:00.000Z | 4 ani         | 4 ani în urmă         | 35064 de ore                   |
+| 1995-01-01T00:00:00.000Z | 5 ani         | 5 ani în urmă         | 43824 de ore                   |
+| 1994-01-01T00:00:00.000Z | 6 ani         | 6 ani în urmă         | 52584 de ore                   |
 
 ## `formatRelative`
 
