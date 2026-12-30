@@ -131,8 +131,8 @@ const matchDayOrdinal = buildMatchPatternFn({
 
 export const match: Match = {
   ordinalNumber: (string, options) =>
-    (options?.unit === "day" && matchDayOrdinal(string, options)) ||
-    matchNumber(string, options),
+    (options?.unit === "day" && matchDayOrdinal(string, { ...options })) ||
+    matchNumber(string, { ...options }),
 
   era: buildMatchFn({
     matchPatterns: matchEraPatterns,
