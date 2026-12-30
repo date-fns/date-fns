@@ -8,12 +8,12 @@ const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
   narrow: /^(aC|dC)/i,
-  abbreviated: /^(a. de C.|d. de C.)/i,
+  abbreviated: /^(a\. de C\.|d\. de C\.)/i,
   wide: /^(abans de Crist|despr[eé]s de Crist)/i,
 };
 const parseEraPatterns = {
   narrow: [/^aC/i, /^dC/i] as const,
-  abbreviated: [/^(a. de C.)/i, /^(d. de C.)/i] as const,
+  abbreviated: [/^(a\. de C\.)/i, /^(d\. de C\.)/i] as const,
   wide: [/^(abans de Crist)/i, /^(despr[eé]s de Crist)/i] as const,
 };
 
@@ -29,7 +29,7 @@ const parseQuarterPatterns = {
 const matchMonthPatterns = {
   narrow: /^(GN|FB|MÇ|AB|MG|JN|JL|AG|ST|OC|NV|DS)/i,
   abbreviated:
-    /^(gen.|febr.|març|abr.|maig|juny|jul.|ag.|set.|oct.|nov.|des.)/i,
+    /^(gen\.|febr\.|març|abr\.|maig|juny|jul\.|ag\.|set\.|oct\.|nov\.|des\.)/i,
   wide: /^(gener|febrer|març|abril|maig|juny|juliol|agost|setembre|octubre|novembre|desembre)/i,
 };
 const parseMonthPatterns = {
@@ -48,18 +48,18 @@ const parseMonthPatterns = {
     /^DS/i,
   ] as const,
   abbreviated: [
-    /^gen./i,
-    /^febr./i,
+    /^gen\./i,
+    /^febr\./i,
     /^març/i,
-    /^abr./i,
+    /^abr\./i,
     /^maig/i,
     /^juny/i,
-    /^jul./i,
-    /^ag./i,
-    /^set./i,
-    /^oct./i,
-    /^nov./i,
-    /^des./i,
+    /^jul\./i,
+    /^ag\./i,
+    /^set\./i,
+    /^oct\./i,
+    /^nov\./i,
+    /^des\./i,
   ] as const,
   wide: [
     /^gener/i,
@@ -85,22 +85,22 @@ const matchDayPatterns = {
 };
 const parseDayPatterns = {
   narrow: [
-    /^dg./i,
-    /^dl./i,
-    /^dt./i,
-    /^dm./i,
-    /^dj./i,
-    /^dv./i,
-    /^ds./i,
+    /^dg\./i,
+    /^dl\./i,
+    /^dt\./i,
+    /^dm\./i,
+    /^dj\./i,
+    /^dv\./i,
+    /^ds\./i,
   ] as const,
   abbreviated: [
-    /^dg./i,
-    /^dl./i,
-    /^dt./i,
-    /^dm./i,
-    /^dj./i,
-    /^dv./i,
-    /^ds./i,
+    /^dg\./i,
+    /^dl\./i,
+    /^dt\./i,
+    /^dm\./i,
+    /^dj\./i,
+    /^dv\./i,
+    /^ds\./i,
   ] as const,
   wide: [
     /^diumenge/i,
@@ -109,7 +109,7 @@ const parseDayPatterns = {
     /^dimecres/i,
     /^dijous/i,
     /^divendres/i,
-    /^disssabte/i,
+    /^dissabte/i,
   ] as const,
 };
 
