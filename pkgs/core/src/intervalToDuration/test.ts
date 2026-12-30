@@ -34,6 +34,19 @@ describe("intervalToDuration", () => {
     });
   });
 
+  it("returns minutes for a short interval across a DST fold", () => {
+    // In Europe/Berlin the 02:00 hour repeats when DST ends.
+    const result = intervalToDuration(
+      {
+        start: new Date("2024-10-27T00:01:00Z"),
+        end: new Date("2024-10-27T01:00:00Z"),
+      },
+      { in: tz("Europe/Berlin") },
+    );
+
+    expect(result).toEqual({ minutes: 59 });
+  });
+
   it("returns duration of 0 when the dates are the same", () => {
     const start = new Date(2020, 2, 1, 12, 0, 0);
     const end = new Date(2020, 2, 1, 12, 0, 0);
