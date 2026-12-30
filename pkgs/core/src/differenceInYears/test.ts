@@ -118,6 +118,17 @@ describe("differenceInYears", () => {
     });
   });
 
+  it("returns 0 for dates in the same calendar year across a DST fold", () => {
+    // In Europe/Berlin the 02:00 hour repeats when DST ends, so the later
+    // instant (02:00 CET) has an earlier wall-clock time than the earlier
+    // instant (02:01 CEST).
+    const later = "2024-10-27T01:00:00Z";
+    const earlier = "2024-10-27T00:01:00Z";
+    const options = { in: tz("Europe/Berlin") };
+    expect(differenceInYears(later, earlier, options)).toBe(0);
+    expect(differenceInYears(earlier, later, options)).toBe(0);
+  });
+
   it("returns NaN if the first date is `Invalid Date`", () => {
     const result = differenceInYears(
       new Date(NaN),

@@ -52,6 +52,12 @@ export function differenceInYears(
   // 2024-01-01 - 2023-12-31 = 1 year
   const diff = Math.abs(differenceInCalendarYears(laterDate_, earlierDate_));
 
+  // Dates in the same calendar year are never a full year apart. Return
+  // early like differenceInMonths does, because the normalized comparison
+  // below can flip the order of two instants across a DST fold, where the
+  // later instant has the earlier wall-clock time.
+  if (diff < 1) return 0;
+
   // Now we need to calculate if the difference is full. To do that we set
   // both dates to the same year and check if the both date's month and day
   // form a full year.
