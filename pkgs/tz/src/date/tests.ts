@@ -1348,12 +1348,16 @@ describe("TZDate", () => {
         {
           const date = new TZDate(1880, 0, 1, "Asia/Singapore");
           date.setSeconds(56);
-          expect(date.toISOString()).toBe("1880-01-01T00:00:31.000+06:55"); // 56s - 25s = 31s
+          expect(date.toISOString()).toBe("1880-01-01T00:00:56.000+06:55");
+          // 00:00:56 local - 06:55:25 offset = 17:05:31 UTC the day before
+          expect(new Date(+date).toISOString()).toBe("1879-12-31T17:05:31.000Z");
         }
         {
           const date = new TZDate(1880, 0, 1, "America/New_York");
           date.setSeconds(56);
-          expect(date.toISOString()).toBe("1880-01-01T00:00:58.000-04:56"); // 56s + 2s = 58s
+          expect(date.toISOString()).toBe("1880-01-01T00:00:56.000-04:56");
+          // 00:00:56 local + 04:56:02 offset = 04:56:58 UTC
+          expect(new Date(+date).toISOString()).toBe("1880-01-01T04:56:58.000Z");
         }
       });
 
@@ -2102,6 +2106,28 @@ describe("TZDate", () => {
         const date = new TZDate(beforeGMTDateStr, "Europe/Berlin");
         const result = date[constructFromSymbol](+beforeGMTNativeDate);
         expect(result.toISOString()).toBe("1880-01-01T00:53:28.000+00:53");
+      }
+    });
+  });
+
+  describe("historical offsets with seconds", () => {
+    // Vienna was on LMT (+01:05:21) until 1893
+    it("keeps midnight after setDate and setHours", () => {
+      const date = new TZDate("1892-01-15T12:00:00Z", "Europe/Vienna");
+      date.setDate(1);
+      date.setHours(0, 0, 0, 0);
+
+      expect(date.toISOString()).toBe("1892-01-01T00:00:00.000+01:05");
+      expect(+date).toBe(+new TZDate(1892, 0, 1, "Europe/Vienna"));
+    });
+
+    it("does not lose seconds when stepping day by day", () => {
+      const date = new TZDate(1892, 0, 1, "Europe/Vienna");
+      for (let day = 2; day <= 10; day++) {
+        date.setDate(date.getDate() + 1);
+        expect(date.toISOString()).toBe(
+          `1892-01-${String(day).padStart(2, "0")}T00:00:00.000+01:05`,
+        );
       }
     });
   });

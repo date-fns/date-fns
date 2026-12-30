@@ -494,10 +494,7 @@ function adjustToSystemTZ(date, constructorArgs) {
   // Native Date can normalize historical system offsets with minute and second
   // precision before we adjust to the target time zone. Correct only small
   // historical drift so DST gap normalization (usually one hour) remains intact.
-  const expectedTime = constructorArgs
-    ? expectedInternalTime
-    : expectedInternalTime + secondsOffset * 1000;
-  const drift = expectedTime - +date.internal;
+  const drift = expectedInternalTime - +date.internal;
 
   if (drift && Math.abs(drift) < 30 * 60 * 1000) {
     Date.prototype.setTime.call(date, +date + drift);
