@@ -117,12 +117,22 @@ const parseDayPeriodPatterns = {
   },
 };
 
+const matchNumber = buildMatchPatternFn({
+  matchPattern: matchOrdinalNumberPattern,
+  parsePattern: parseOrdinalNumberPattern,
+  valueCallback: (value) => parseInt(value, 10),
+});
+
+const matchDayOrdinal = buildMatchPatternFn({
+  matchPattern: /^(thứ [2-7]|chủ nhật)/i,
+  parsePattern: /[2-7]|chủ nhật/i,
+  valueCallback: (value) => (Number(value) ? Number(value) - 1 : 7),
+});
+
 export const match: Match = {
-  ordinalNumber: buildMatchPatternFn({
-    matchPattern: matchOrdinalNumberPattern,
-    parsePattern: parseOrdinalNumberPattern,
-    valueCallback: (value) => parseInt(value, 10),
-  }),
+  ordinalNumber: (string, options) =>
+    (options?.unit === "day" && matchDayOrdinal(string, { ...options })) ||
+    matchNumber(string, { ...options }),
 
   era: buildMatchFn({
     matchPatterns: matchEraPatterns,
