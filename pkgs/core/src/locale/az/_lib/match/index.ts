@@ -3,7 +3,8 @@ import type { Match } from "../../../types.ts";
 import { buildMatchFn } from "../../../_lib/buildMatchFn/index.ts";
 import { buildMatchPatternFn } from "../../../_lib/buildMatchPatternFn/index.ts";
 
-const matchOrdinalNumberPattern = /^(\d+)(-?(ci|inci|nci|uncu|üncü|ncı))?/i;
+const matchOrdinalNumberPattern =
+  /^(\d+)(-?(ci|inci|ıncı|nci|uncu|üncü|ncı))?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
