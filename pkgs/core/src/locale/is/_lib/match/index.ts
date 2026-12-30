@@ -74,15 +74,15 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(f|e|síðdegis|(á|að|um) (morgni|kvöld|nótt|miðnætti))/i,
-  any: /^(fyrir hádegi|eftir hádegi|[ef]\.?h\.?|síðdegis|morgunn|(á|að|um) (morgni|kvöld|nótt|miðnætti))/i,
+  narrow: /^(f|e|síðdegis|á hádegi|(á|að|um) (morgni|kvöld|nótt|miðnætti))/i,
+  any: /^(fyrir hádegi|eftir hádegi|[ef]\.?h\.?|síðdegis|morgunn|á hádegi|(á|að|um) (morgni|kvöld|nótt|miðnætti))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^f/i,
     pm: /^e/i,
     midnight: /^mi/i,
-    noon: /^há/i,
+    noon: /^á hádegi/i,
     morning: /morgunn/i,
     afternoon: /síðdegi/i,
     evening: /kvöld/i,
