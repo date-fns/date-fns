@@ -14,7 +14,9 @@ export interface DifferenceInYearsOptions extends ContextOptions<Date> {}
  * @summary Get the number of full years between the given dates.
  *
  * @description
- * Get the number of full years between the given dates.
+ * Only complete years count. From 31 December 2014 to 1 January 2015,
+ * this function returns 0. Use `differenceInCalendarYears` to count
+ * calendar year boundaries instead (1 in this example).
  *
  * **You don't need date-fns\***:
  *
