@@ -9,7 +9,7 @@ const parseOrdinalNumberPattern = /\d+/i;
 const matchEraPatterns = {
   narrow: /^(fKr|fvt|eKr|vt)/i,
   abbreviated: /^(f\.Kr\.?|f\.v\.t\.?|e\.Kr\.?|v\.t\.)/i,
-  wide: /^(f.Kr.|før vesterlandsk tidsregning|e.Kr.|vesterlandsk tidsregning)/i,
+  wide: /^(f\.Kr\.|før vesterlandsk tidsregning|e\.Kr\.|vesterlandsk tidsregning)/i,
 };
 const parseEraPatterns = {
   any: [/^f/i, /^(v|e)/i] as const,
@@ -17,7 +17,7 @@ const parseEraPatterns = {
 
 const matchQuarterPatterns = {
   narrow: /^[1234]/i,
-  abbreviated: /^[1234]. kvt\./i,
+  abbreviated: /^[1234]\. kvt\./i,
   wide: /^[1234]\.? kvartal/i,
 };
 const parseQuarterPatterns = {
@@ -26,7 +26,8 @@ const parseQuarterPatterns = {
 
 const matchMonthPatterns = {
   narrow: /^[jfmasond]/i,
-  abbreviated: /^(jan.|feb.|mar.|apr.|maj|jun.|jul.|aug.|sep.|okt.|nov.|dec.)/i,
+  abbreviated:
+    /^(jan\.|feb\.|mar\.|apr\.|maj|jun\.|jul\.|aug\.|sep\.|okt\.|nov\.|dec\.)/i,
   wide: /^(januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december)/i,
 };
 const parseMonthPatterns = {
