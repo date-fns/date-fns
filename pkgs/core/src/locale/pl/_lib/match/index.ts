@@ -7,8 +7,8 @@ const matchOrdinalNumberPattern = /^(\d+)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(p\.?\s*n\.?\s*e\.?\s*|n\.?\s*e\.?\s*)/i,
-  abbreviated: /^(p\.?\s*n\.?\s*e\.?\s*|n\.?\s*e\.?\s*)/i,
+  narrow: /^(p\.?\s*n\.?\s*e\.?|n\.?\s*e\.?)/i,
+  abbreviated: /^(p\.?\s*n\.?\s*e\.?|n\.?\s*e\.?)/i,
   wide: /^(przed\s*nasz(ą|a)\s*er(ą|a)|naszej\s*ery)/i,
 };
 const parseEraPatterns = {
