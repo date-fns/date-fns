@@ -70,6 +70,24 @@ describe("set", () => {
   });
 
   describe("context", () => {
+    it("preserves the time when setting the month alone would land in a DST gap", () => {
+      const date = new TZDate(2024, 1, 10, 2, 30, "America/New_York");
+      const result = set(date, { month: 2, date: 11 });
+      expect(result.toISOString()).toBe("2024-03-11T02:30:00.000-04:00");
+    });
+
+    it("preserves the time when setting the year alone would land in a DST gap", () => {
+      const date = new TZDate(2023, 2, 10, 2, 30, "America/New_York");
+      const result = set(date, { year: 2024, month: 3, date: 11 });
+      expect(result.toISOString()).toBe("2024-04-11T02:30:00.000-04:00");
+    });
+
+    it("avoids an intermediate DST gap when the month is omitted", () => {
+      const date = new TZDate(2023, 2, 10, 2, 30, "America/New_York");
+      const result = set(date, { year: 2024, date: 11 });
+      expect(result.toISOString()).toBe("2024-03-11T02:30:00.000-04:00");
+    });
+
     it("allows to specify the context", () => {
       expect(
         set(
@@ -134,6 +152,12 @@ describe("set", () => {
   });
 
   describe("edge cases", () => {
+    it("keeps February when setting the year and day from a leap day", () => {
+      const date = new UTCDate(2024, 1, 29, 12);
+      const result = set(date, { year: 2025, date: 1 });
+      expect(result).toEqual(new UTCDate(2025, 1, 1, 12));
+    });
+
     it("sets January", () => {
       const result = set(new Date(2014, 8 /* Sep */), { month: 0 /* Jan */ });
       expect(result).toEqual(new Date(2014, 0 /* Jan */));

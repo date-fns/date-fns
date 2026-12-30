@@ -54,9 +54,18 @@ export function set<DateType extends Date, ResultDate extends Date = DateType>(
   // Check if date is Invalid Date because Date.prototype.setFullYear ignores the value of Invalid Date
   if (isNaN(+_date)) return constructFrom(options?.in || date, NaN);
 
-  if (values.year != null) _date.setFullYear(values.year);
-  if (values.month != null) _date = setMonth(_date, values.month);
-  if (values.date != null) _date.setDate(values.date);
+  if (values.date != null && (values.month != null || values.year != null)) {
+    // Avoid an intermediate date in a DST gap or on a nonexistent leap day.
+    _date.setFullYear(
+      values.year ?? _date.getFullYear(),
+      values.month ?? _date.getMonth(),
+      values.date,
+    );
+  } else {
+    if (values.year != null) _date.setFullYear(values.year);
+    if (values.month != null) _date = setMonth(_date, values.month);
+    if (values.date != null) _date.setDate(values.date);
+  }
   if (values.hours != null) _date.setHours(values.hours);
   if (values.minutes != null) _date.setMinutes(values.minutes);
   if (values.seconds != null) _date.setSeconds(values.seconds);
