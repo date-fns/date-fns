@@ -95,7 +95,16 @@ export const formatDistance: FormatDistanceFn = (token, count, options) => {
   } else if (count === 1) {
     result = tokenValue.one;
   } else {
-    result = tokenValue.other.replace("{{count}}", String(count));
+    // Romanian uses "de" for nonzero integers ending in 00 or 20–99.
+    const lastTwo = Math.abs(count) % 100;
+    const useDe =
+      Number.isInteger(count) &&
+      count !== 0 &&
+      (lastTwo === 0 || lastTwo >= 20);
+    result = tokenValue.other.replace(
+      "{{count}}",
+      useDe ? `${count} de` : String(count),
+    );
   }
 
   if (options?.addSuffix) {
