@@ -7,7 +7,7 @@ const matchOrdinalNumberPattern = /^第?\d+(年|四半期|月|週|日|時|分|�
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(B\.?C\.?|A\.?D\.?)/i,
+  narrow: /^(B\.?C\.?|A\.?[CD]\.?)/i,
   abbreviated: /^(紀元[前後]|西暦)/i,
   wide: /^(紀元[前後]|西暦)/i,
 };
