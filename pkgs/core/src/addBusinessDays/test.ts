@@ -69,6 +69,30 @@ describe("addBusinessDays", () => {
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
   });
 
+  it("preserves the input date constructor if the amount is NaN", () => {
+    const result = addBusinessDays(new UTCDate(2014, 8 /* Sep */, 1), NaN);
+    expect(result instanceof UTCDate && isNaN(result.getTime())).toBe(true);
+  });
+
+  it("truncates fractional amounts, consistent with addDays", () => {
+    // Monday 1 Sep 2014 + 1.5 business days = Tuesday 2 Sep, not 3 Sep
+    expect(addBusinessDays(new Date(2014, 8 /* Sep */, 1), 1.5)).toEqual(
+      new Date(2014, 8 /* Sep */, 2),
+    );
+    // 0.1 truncates to 0: no-op, even starting on a weekend
+    expect(addBusinessDays(new Date(2014, 8 /* Sep */, 1), 0.1)).toEqual(
+      new Date(2014, 8 /* Sep */, 1),
+    );
+    expect(addBusinessDays(new Date(2020, 0 /* Jan */, 11), 0.1)).toEqual(
+      // Saturday, unchanged
+      new Date(2020, 0 /* Jan */, 11),
+    );
+    // Negative fractional amounts truncate toward zero
+    expect(addBusinessDays(new Date(2014, 8 /* Sep */, 15), -1.5)).toEqual(
+      new Date(2014, 8 /* Sep */, 12),
+    );
+  });
+
   it("starting from a weekend day should land on a weekday when reducing a divisible by 5", () => {
     const subtractResult = addBusinessDays(new Date(2019, 7, 18), -5);
     expect(subtractResult).toEqual(new Date(2019, 7, 12));
