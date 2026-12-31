@@ -7,12 +7,12 @@ const matchOrdinalNumberPattern = /^(\d+)(чи)?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(м\.а|м\.)/i,
-  abbreviated: /^(м\.а|м\.)/i,
-  wide: /^(милоддан аввал|милоддан кейин)/i,
+  narrow: /^(м\.а|м\.?)/i,
+  abbreviated: /^(м\.а|м\.?)/i,
+  wide: /^(милоддан аввал(ги)?|милоддан кейин|милодий)/i,
 };
 const parseEraPatterns = {
-  any: [/^м/i, /^а/i] as const,
+  any: [/^(м\.а|милоддан аввал)/i, /^(м\.?$|милоддан кейин|милодий)/i] as const,
 };
 
 const matchQuarterPatterns = {
