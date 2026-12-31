@@ -51,16 +51,20 @@ export function addBusinessDays<
   const _date = toDate(date, options?.in);
   const startedOnWeekend = isWeekend(_date, options);
 
-  if (isNaN(amount)) return constructFrom(options?.in, NaN);
+  if (isNaN(amount)) return constructFrom(options?.in || date, NaN);
+
+  // Truncate fractional amounts, consistent with addDays: 1.5
+  // business days is 1, and 0.1 is a no-op rather than a full day.
+  const truncatedAmount = Math.trunc(amount);
 
   const hours = _date.getHours();
-  const sign = amount < 0 ? -1 : 1;
-  const fullWeeks = Math.trunc(amount / 5);
+  const sign = truncatedAmount < 0 ? -1 : 1;
+  const fullWeeks = Math.trunc(truncatedAmount / 5);
 
   _date.setDate(_date.getDate() + fullWeeks * 7);
 
   // Get remaining days not part of a full week
-  let restDays = Math.abs(amount % 5);
+  let restDays = Math.abs(truncatedAmount % 5);
 
   // Loops over remaining days
   while (restDays > 0) {
@@ -71,7 +75,7 @@ export function addBusinessDays<
   // If the date is a weekend day and we reduce a dividable of
   // 5 from it, we land on a weekend date.
   // To counter this, we add days accordingly to land on the next business day
-  if (startedOnWeekend && isWeekend(_date, options) && amount !== 0) {
+  if (startedOnWeekend && isWeekend(_date, options) && truncatedAmount !== 0) {
     // If we're reducing days, we want to add days until we land on a weekday
     // If we're adding days we want to reduce days until we land on a weekday
     if (isSaturday(_date, options))
