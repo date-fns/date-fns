@@ -18,6 +18,9 @@ describe("formatRFC3339", () => {
     getTimezoneOffsetStub.mockReturnValue(480);
     expect(formatRFC3339(date)).toBe("2019-03-03T19:00:52-08:00");
 
+    getTimezoneOffsetStub.mockReturnValue(480.5);
+    expect(formatRFC3339(date, { fractionDigits: 3 })).toBe(date.toISOString());
+
     getTimezoneOffsetStub.mockRestore();
   });
 
@@ -48,6 +51,31 @@ describe("formatRFC3339", () => {
   });
 
   describe("context", () => {
+    it.each(["America/New_York", "Asia/Singapore"])(
+      "preserves the instant for a historical offset with seconds in %s",
+      (timeZone) => {
+        const date = new Date("1880-02-11T00:00:00.123Z");
+        const formatted = formatRFC3339(date, {
+          in: tz(timeZone),
+          fractionDigits: 3,
+        });
+        expect(Date.parse(formatted)).toBe(+date);
+        expect(formatted).toBe(date.toISOString());
+        expect(formatRFC3339(date, { in: tz(timeZone) })).toBe(
+          "1880-02-11T00:00:00Z",
+        );
+      },
+    );
+
+    it("keeps a whole-minute offset with fractional seconds", () => {
+      expect(
+        formatRFC3339("2024-09-17T10:00:00.789Z", {
+          in: tz("Asia/Kathmandu"),
+          fractionDigits: 2,
+        }),
+      ).toBe("2024-09-17T15:45:00.78+05:45");
+    });
+
     it("allows to specify the context", () => {
       const date = "2024-09-17T10:00:00Z";
       expect(
