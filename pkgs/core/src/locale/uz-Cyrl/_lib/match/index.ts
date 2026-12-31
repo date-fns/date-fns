@@ -72,14 +72,14 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  any: /^(п\.о\.|п\.к\.|ярим тун|пешиндан кейин|(эрталаб|пешиндан кейин|кечаси|тун))/i,
+  any: /^(п\.о\.|п\.к\.|ярим тун|пешин(дан кейин)?|эрталаб|кечаси|тун)/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^п\.о\./i,
     pm: /^п\.к\./i,
     midnight: /^ярим тун/i,
-    noon: /^пешиндан кейин/i,
+    noon: /^пешин$/i,
     morning: /эрталаб/i,
     afternoon: /пешиндан кейин/i,
     evening: /кечаси/i,
