@@ -36,6 +36,14 @@ describe("parse", () => {
       expect(result).toEqual(new Date(-9999, 0 /* Jan */, 1));
     });
 
+    it.each(["BCE", "B.C.E.", "B. C. E.", "bce"])(
+      "parses %s before a year",
+      (era) => {
+        const result = parse(`${era} 44`, "G y", referenceDate);
+        expect(result).toEqual(new Date(-43, 0 /* Jan */, 1));
+      },
+    );
+
     it("wide", () => {
       const result = parse("2018 Anno Domini", "yyyy GGGG", referenceDate);
       expect(result).toEqual(new Date(2018, 0 /* Jan */, 1));
