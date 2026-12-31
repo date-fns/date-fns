@@ -347,6 +347,20 @@ describe("parseISO", () => {
         expect(result instanceof Date).toBe(true);
         expect(isNaN(result.getTime())).toBe(true);
       });
+
+      it("returns `Invalid Date` for a malformed timezone", () => {
+        const results = [
+          parseISO("2014-02-11T21:35:45+5"),
+          parseISO("2014-02-11T21:35:45+05:5"),
+          parseISO("2014-02-11T21:35:45+07:00[Asia/Ho_Chi_Minh]"),
+          parseISO("2014-02-11T21:35:45+07:00junk"),
+          parseISO("2014-02-11T21:35:45Zjunk"),
+        ];
+        for (const result of results) {
+          expect(result instanceof Date).toBe(true);
+          expect(isNaN(result.getTime())).toBe(true);
+        }
+      });
     });
   });
 
