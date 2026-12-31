@@ -67,7 +67,7 @@ const matchDayPatterns = {
   wide: /^(недеља|понедељак|уторак|среда|четвртак|петак|субота)/i,
 };
 const parseDayPatterns = {
-  narrow: [/^п/i, /^у/i, /^с/i, /^ч/i, /^п/i, /^с/i, /^н/i] as const,
+  narrow: [/^н/i, /^п/i, /^у/i, /^с/i, /^ч/i, /^п/i, /^с/i] as const,
   any: [/^нед/i, /^пон/i, /^уто/i, /^сре/i, /^чет/i, /^пет/i, /^суб/i] as const,
 };
 
