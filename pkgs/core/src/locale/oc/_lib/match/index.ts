@@ -7,8 +7,9 @@ const matchOrdinalNumberPattern = /^(\d+)(èr|nd|en)?[a]?/i;
 const parseOrdinalNumberPattern = /\d+/i;
 
 const matchEraPatterns = {
-  narrow: /^(ab\.J\.C|apr\.J\.C|apr\.J\.-C)/i,
-  abbreviated: /^(ab\.J\.-C|ab\.J-C|apr\.J\.-C|apr\.J-C|ap\.J-C)/i,
+  narrow: /^((ab|apr)\. J\.C\.|ab\.J\.C|apr\.J\.C|apr\.J\.-C)/i,
+  abbreviated:
+    /^((ab|apr)\. J\.C\.|ab\.J\.-C|ab\.J-C|apr\.J\.-C|apr\.J-C|ap\.J-C)/i,
   wide: /^(abans Jèsus-Crist|après Jèsus-Crist)/i,
 };
 const parseEraPatterns = {
