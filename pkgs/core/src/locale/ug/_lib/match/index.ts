@@ -73,19 +73,18 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(ئە|چ|ك|چ|(دە|ئەتىگەن) ( ئە‍|چۈشتىن كىيىن|ئاخشىم|كىچە))/i,
-  any: /^(ئە|چ|ك|چ|(دە|ئەتىگەن) ( ئە‍|چۈشتىن كىيىن|ئاخشىم|كىچە))/i,
+  any: /^(ئەتىگەندە|ئەتىگەن|(?:دە )?(چۈشتىن كىيىن|ئاخشامدا|ئاخشىم|كىچىدە|كىچە)|ئە|چ|ك)/,
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^ئە/i,
-    pm: /^چ/i,
-    midnight: /^ك/i,
-    noon: /^چ/i,
-    morning: /ئەتىگەن/i,
-    afternoon: /چۈشتىن كىيىن/i,
-    evening: /ئاخشىم/i,
-    night: /كىچە/i,
+    am: /^ئە$/,
+    pm: /^چ$/,
+    midnight: /^ك$/,
+    noon: /^چ$/,
+    morning: /^ئەتىگەن/,
+    afternoon: /چۈشتىن كىيىن/,
+    evening: /ئاخشامدا|ئاخشىم/,
+    night: /كىچىدە|كىچە/,
   },
 };
 
