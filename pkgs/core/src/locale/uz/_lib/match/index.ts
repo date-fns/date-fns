@@ -72,15 +72,15 @@ const parseDayPatterns = {
 };
 
 const matchDayPeriodPatterns = {
-  narrow: /^(a|p|y\.t|p| (ertalab|tushdan keyin|kechqurun|tun))/i,
-  any: /^([ap]\.?\s?m\.?|yarim tun|peshin| (ertalab|tushdan keyin|kechqurun|tun))/i,
+  narrow: /^(a|p\.?|y\.t| ?(ertalab|tushdan keyin|kechqurun|tun))/i,
+  any: /^([ap]\.?\s?m\.?|yarim tun|peshin| ?(ertalab|tushdan keyin|kechqurun|tun))/i,
 };
 const parseDayPeriodPatterns = {
   any: {
     am: /^a/i,
+    noon: /^(peshin|p\.)$/i,
     pm: /^p/i,
-    midnight: /^y\.t/i,
-    noon: /^pe/i,
+    midnight: /^(y\.t|yarim tun)/i,
     morning: /ertalab/i,
     afternoon: /tushdan keyin/i,
     evening: /kechqurun/i,
