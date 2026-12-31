@@ -459,6 +459,27 @@ describe("formatDistanceStrict", () => {
   });
 
   describe("context", () => {
+    it.each(["day", "month", "year"] as const)(
+      "does not round down to a negative %s count when clocks go back",
+      (unit) => {
+        const earlier = "2024-11-03T05:45:00Z";
+        const later = "2024-11-03T06:15:00Z";
+        const options = {
+          in: tz("America/New_York"),
+          unit,
+          roundingMethod: "floor",
+          addSuffix: true,
+        } as const;
+
+        expect(formatDistanceStrict(later, earlier, options)).toBe(
+          `in 0 ${unit}s`,
+        );
+        expect(formatDistanceStrict(earlier, later, options)).toBe(
+          `0 ${unit}s ago`,
+        );
+      },
+    );
+
     it("allows to specify the context", () => {
       expect(
         formatDistanceStrict("2024-04-10T07:00:00Z", "2024-04-12T07:00:00Z", {

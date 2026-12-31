@@ -155,8 +155,9 @@ export function formatDistanceStrict(
 
   // Use DST-normalized difference in minutes for years, months and days;
   // use regular difference in minutes for hours, minutes and seconds.
+  // A clock rollback can exceed the elapsed time between the two dates.
   const dstNormalizedMinutes =
-    (milliseconds - timezoneOffset) / millisecondsInMinute;
+    Math.max(0, milliseconds - timezoneOffset) / millisecondsInMinute;
 
   const defaultUnit = options?.unit;
   let unit: FormatDistanceStrictUnit;
