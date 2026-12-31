@@ -17,7 +17,8 @@ export interface FormatRFC3339Options extends ContextOptions<Date> {
  * @summary Format the date according to the RFC 3339 standard (https://tools.ietf.org/html/rfc3339#section-5.6).
  *
  * @description
- * Return the formatted date string in RFC 3339 format. Options may be passed to control the parts and notations of the date.
+ * Return the formatted date string in RFC 3339 format. If the time zone offset
+ * includes seconds, use UTC to preserve the instant (RFC 3339 section 4.2).
  *
  * @param date - The original date
  * @param options - An object with options.
@@ -50,14 +51,6 @@ export function formatRFC3339(
 
   const fractionDigits = options?.fractionDigits ?? 0;
 
-  const day = addLeadingZeros(date_.getDate(), 2);
-  const month = addLeadingZeros(date_.getMonth() + 1, 2);
-  const year = date_.getFullYear();
-
-  const hour = addLeadingZeros(date_.getHours(), 2);
-  const minute = addLeadingZeros(date_.getMinutes(), 2);
-  const second = addLeadingZeros(date_.getSeconds(), 2);
-
   let fractionalSecond = "";
   if (fractionDigits > 0) {
     const milliseconds = date_.getMilliseconds();
@@ -67,9 +60,22 @@ export function formatRFC3339(
     fractionalSecond = "." + addLeadingZeros(fractionalSeconds, fractionDigits);
   }
 
-  let offset = "";
   const tzOffset = date_.getTimezoneOffset();
+  const seconds = date_.getSeconds();
+  if (!Number.isInteger(tzOffset) || seconds !== date_.getUTCSeconds()) {
+    const utc = new Date(+date_).toISOString();
+    return `${utc.slice(0, -5)}${fractionalSecond}Z`;
+  }
 
+  const day = addLeadingZeros(date_.getDate(), 2);
+  const month = addLeadingZeros(date_.getMonth() + 1, 2);
+  const year = date_.getFullYear();
+
+  const hour = addLeadingZeros(date_.getHours(), 2);
+  const minute = addLeadingZeros(date_.getMinutes(), 2);
+  const second = addLeadingZeros(seconds, 2);
+
+  let offset = "";
   if (tzOffset !== 0) {
     const absoluteOffset = Math.abs(tzOffset);
     const hourOffset = addLeadingZeros(Math.trunc(absoluteOffset / 60), 2);
