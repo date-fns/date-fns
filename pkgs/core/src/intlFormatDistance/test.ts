@@ -664,6 +664,21 @@ describe("intlFormatDistance", () => {
         );
         expect(result).toBe("now");
       });
+
+      it("treats explicit undefined like a missing option", () => {
+        const result = intlFormatDistance(
+          new Date(1986, 3, 4, 10, 30, 0),
+          new Date(1986, 3, 5, 10, 30, 0),
+          {
+            numeric: undefined,
+            style: undefined,
+            localeMatcher: undefined,
+            locale: undefined,
+            unit: undefined,
+          },
+        );
+        expect(result).toBe("yesterday");
+      });
     });
 
     describe("locale option", () => {

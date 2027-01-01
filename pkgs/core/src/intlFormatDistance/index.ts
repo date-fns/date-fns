@@ -22,12 +22,23 @@ import type { ContextOptions, DateArg, MaybeArray } from "../types.ts";
  * The {@link intlFormatDistance} function options.
  */
 export interface IntlFormatDistanceOptions
-  extends Intl.RelativeTimeFormatOptions, ContextOptions<Date> {
+  extends IntlFormatDistanceIntlOptions, ContextOptions<Date> {
   /** Force the distance unit */
   unit?: IntlFormatDistanceUnit | undefined;
   /** The locales to use (see: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument) */
   locale?: MaybeArray<Intl.ResolvedDateTimeFormatOptions["locale"]> | undefined;
 }
+
+/**
+ * The `Intl.RelativeTimeFormat` options accepted by {@link intlFormatDistance}.
+ * Unlike the built-in type, they also accept explicit `undefined` when
+ * `exactOptionalPropertyTypes` is enabled.
+ */
+export type IntlFormatDistanceIntlOptions = {
+  [Key in keyof Intl.RelativeTimeFormatOptions]:
+    | Intl.RelativeTimeFormatOptions[Key]
+    | undefined;
+};
 
 /**
  * The unit used to format the distance in {@link intlFormatDistance}.
@@ -217,8 +228,9 @@ export function intlFormatDistance(
   }
 
   const rtf = new Intl.RelativeTimeFormat(options?.locale, {
-    numeric: "auto",
     ...options,
+    // An explicit `undefined` must not override the default
+    numeric: options?.numeric ?? "auto",
   });
 
   return rtf.format(value, unit);
