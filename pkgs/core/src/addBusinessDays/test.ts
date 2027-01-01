@@ -129,6 +129,20 @@ describe("addBusinessDays", () => {
     });
   });
 
+  it("truncates fractional amounts toward zero", () => {
+    const monday = new Date(2014, 8 /* Sep */, 1);
+    expect(addBusinessDays(monday, 1.5)).toEqual(new Date(2014, 8 /* Sep */, 2));
+    expect(addBusinessDays(monday, 0.1)).toEqual(new Date(2014, 8 /* Sep */, 1));
+    expect(addBusinessDays(monday, -1.5)).toEqual(new Date(2014, 7 /* Aug */, 29));
+  });
+
+  it("preserves the input date constructor when amount is NaN and options.in is omitted", () => {
+    const tzDate = new TZDate(2014, 8 /* Sep */, 1, "Asia/Tokyo");
+    const result = addBusinessDays(tzDate, NaN);
+    expect(result).toBeInstanceOf(TZDate);
+    expect(isNaN(result.getTime())).toBe(true);
+  });
+
   const dstTransitions = getDstTransitions(2017);
   const dstOnlyDescribe =
     dstTransitions.start && dstTransitions.end ? describe : describe.skip;
