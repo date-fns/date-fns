@@ -52,6 +52,29 @@ describe("eachHourOfInterval", () => {
     expect(result).toEqual([new Date(2014, 9 /* Oct */, 6, 12)]);
   });
 
+  it("keeps the first occurrence of a repeated hour when stepping", () => {
+    const result = eachHourOfInterval(
+      {
+        start: new TZDate(Date.UTC(2021, 9, 31, 0, 45), "Europe/London"),
+        end: new TZDate(Date.UTC(2021, 9, 31, 0, 55), "Europe/London"),
+      },
+      { step: 2 },
+    );
+    expect(result.map(Number)).toEqual([Date.UTC(2021, 9, 31, 0)]);
+  });
+
+  it("does not step backwards during a two-hour overlap", () => {
+    // Troll moved back from 03:00 to 01:00. Both endpoints are after the shift.
+    const result = eachHourOfInterval(
+      {
+        start: Date.UTC(2021, 9, 31, 1, 45),
+        end: Date.UTC(2021, 9, 31, 1, 55),
+      },
+      { in: tz("Antarctica/Troll") },
+    );
+    expect(result.map(Number)).toEqual([Date.UTC(2021, 9, 31, 1)]);
+  });
+
   it("returns one hour if the both arguments are the same", () => {
     const result = eachHourOfInterval({
       start: new Date(2014, 9 /* Oct */, 6, 12, 35),

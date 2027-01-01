@@ -1,4 +1,9 @@
 import { normalizeInterval } from "../_lib/normalizeInterval/index.ts";
+import {
+  millisecondsInHour,
+  millisecondsInMinute,
+  millisecondsInSecond,
+} from "../constants/index.ts";
 import { constructFrom } from "../constructFrom/index.ts";
 import type { ContextOptions, Interval, StepOptions } from "../types.ts";
 
@@ -72,7 +77,21 @@ export function eachHourOfInterval<
   let reversed = +start > +end;
   const endTime = reversed ? +start : +end;
   const date = reversed ? end : start;
-  date.setMinutes(0, 0, 0);
+
+  // A local setter can switch occurrences of a repeated hour.
+  const time = +date;
+  const hour = date.getHours();
+  date.setTime(
+    time -
+      date.getMinutes() * millisecondsInMinute -
+      date.getSeconds() * millisecondsInSecond -
+      date.getMilliseconds(),
+  );
+  // If the offset changed within the hour, use the local clock's boundary.
+  if (date.getHours() !== hour || date.getMinutes() || date.getSeconds()) {
+    date.setTime(time);
+    date.setMinutes(0, 0, 0);
+  }
 
   let step = options?.step ?? 1;
   if (!step) return [];
@@ -85,7 +104,12 @@ export function eachHourOfInterval<
 
   while (+date <= endTime) {
     dates.push(constructFrom(start, date));
+    const previous = +date;
     date.setHours(date.getHours() + step);
+    // During a multi-hour overlap the next local hour can resolve backwards.
+    if (+date <= previous && Number.isInteger(step)) {
+      date.setTime(previous + step * millisecondsInHour);
+    }
   }
 
   return reversed ? dates.reverse() : dates;

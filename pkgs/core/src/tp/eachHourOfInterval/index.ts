@@ -25,10 +25,15 @@ export function tpEachHourOfInterval(
   while (Temporal.ZonedDateTime.compare(date, endDate) <= 0) {
     dates.push(date);
     if (!Number.isFinite(step)) break;
-    date = date
+    const next = date
       .toPlainDateTime()
       .add({ hours: step })
       .toZonedDateTime(date.timeZoneId);
+    // A repeated wall hour can resolve to an earlier instant.
+    date =
+      Temporal.ZonedDateTime.compare(next, date) > 0
+        ? next
+        : date.add({ hours: step });
   }
 
   return reversed ? dates.reverse() : dates;
