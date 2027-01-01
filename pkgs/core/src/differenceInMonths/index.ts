@@ -55,7 +55,22 @@ export function differenceInMonths(
 
   workingLaterDate.setMonth(workingLaterDate.getMonth() - sign * difference);
 
-  let isLastMonthNotFull = compareAsc(workingLaterDate, earlierDate_) === -sign;
+  const instantComparison = compareAsc(workingLaterDate, earlierDate_);
+  let isLastMonthNotFull = instantComparison === -sign;
+
+  // The shift above preserves the wall-clock time, but it can land in the
+  // repeated hour when DST ends. Resolving that wall-clock time to an
+  // instant may pick the second occurrence, which can flip the instant
+  // comparison even though the wall-clock time is before the earlier date.
+  // The full-month check is a calendar comparison, so fall back to the
+  // wall-clock fields when they disagree with the instants.
+  const wallClockComparison = compareWallClock(workingLaterDate, earlierDate_);
+  if (
+    !isNaN(wallClockComparison) &&
+    wallClockComparison !== instantComparison
+  ) {
+    isLastMonthNotFull = wallClockComparison === -sign;
+  }
 
   if (
     isLastDayOfMonth(laterDate_) &&
@@ -67,4 +82,33 @@ export function differenceInMonths(
 
   const result = sign * (difference - +isLastMonthNotFull);
   return result === 0 ? 0 : result;
+}
+
+function compareWallClock(dateLeft: Date, dateRight: Date): number {
+  const left = [
+    dateLeft.getFullYear(),
+    dateLeft.getMonth(),
+    dateLeft.getDate(),
+    dateLeft.getHours(),
+    dateLeft.getMinutes(),
+    dateLeft.getSeconds(),
+    dateLeft.getMilliseconds(),
+  ];
+  const right = [
+    dateRight.getFullYear(),
+    dateRight.getMonth(),
+    dateRight.getDate(),
+    dateRight.getHours(),
+    dateRight.getMinutes(),
+    dateRight.getSeconds(),
+    dateRight.getMilliseconds(),
+  ];
+
+  for (let i = 0; i < left.length; i++) {
+    const diff = left[i] - right[i];
+    if (isNaN(diff)) return NaN;
+    if (diff < 0) return -1;
+    if (diff > 0) return 1;
+  }
+  return 0;
 }

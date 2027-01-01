@@ -152,6 +152,18 @@ describe("differenceInMonths", () => {
     expect(differenceInMonths(dateRight, dateLeft)).toBe(-11);
   });
 
+  it("does not count a full month across a DST fold in the repeated hour", () => {
+    // In Europe/Berlin the 02:00 hour repeats when DST ends, so the later
+    // instant (02:00 CET) has an earlier wall-clock time than the earlier
+    // instant (02:01 CEST). Adding 12 months to the earlier date lands one
+    // minute after the later date, so this is not a full 12 months.
+    const later = "2025-10-27T01:00:00Z";
+    const earlier = "2024-10-27T00:01:00Z";
+    const options = { in: tz("Europe/Berlin") };
+    expect(differenceInMonths(later, earlier, options)).toBe(11);
+    expect(differenceInMonths(earlier, later, options)).toBe(-11);
+  });
+
   it("allows dates to be of different types", () => {
     function _test<DateType1 extends Date, DateType2 extends Date>(
       arg1: DateType1 | number | string,
