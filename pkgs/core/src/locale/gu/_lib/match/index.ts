@@ -25,8 +25,8 @@ const parseQuarterPatterns = {
 };
 
 const matchMonthPatterns = {
-  // eslint-disable-next-line no-misleading-character-class
-  narrow: /^[જાફેમાએમેજૂજુઓસઓનડિ]/i,
+  // August and October both use "ઓ", so only match unambiguous names.
+  narrow: /^(જા|ફે|મા|એ|મે|જૂ|જુ|સ|ન|ડિ)/i,
   abbreviated: /^(જાન્યુ|ફેબ્રુ|માર્ચ|એપ્રિલ|મે|જૂન|જુલાઈ|ઑગસ્ટ|સપ્ટે|ઓક્ટો|નવે|ડિસે)/i,
   wide: /^(જાન્યુઆરી|ફેબ્રુઆરી|માર્ચ|એપ્રિલ|મે|જૂન|જુલાઇ|ઓગસ્ટ|સપ્ટેમ્બર|ઓક્ટોબર|નવેમ્બર|ડિસેમ્બર)/i,
 };
