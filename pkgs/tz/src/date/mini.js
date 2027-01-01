@@ -97,6 +97,17 @@ export class TZDateMini extends Date {
 
   //#region time
 
+  // The legacy year methods have no UTC counterparts, so the loop below
+  // cannot delegate them to the internal date.
+  getYear() {
+    return this.getFullYear() - 1900;
+  }
+
+  setYear(year) {
+    const value = Math.trunc(year);
+    return this.setFullYear(value >= 0 && value <= 99 ? 1900 + value : value);
+  }
+
   setTime(_time) {
     // Use the native `setTime` to the external date time.
     Date.prototype.setTime.apply(this, arguments);
