@@ -36,7 +36,7 @@ export interface ParseISOOptions<
  * @param argument - The value to convert
  * @param options - An object with options
  *
- * @returns The parsed date in the local time zone
+ * @returns The parsed date in the supplied context, or the local time zone by default
  *
  * @example
  * // Convert string '2014-02-11T11:30:30' to date:
@@ -48,6 +48,13 @@ export interface ParseISOOptions<
  * // if the additional number of digits in the extended year format is 1:
  * const result = parseISO('+02014101', { additionalDigits: 1 })
  * //=> Fri Apr 11 2014 00:00:00
+ *
+ * @example
+ * // Interpret a string without a time zone as UTC and return a UTCDate:
+ * import { utc } from '@date-fns/utc'
+ * const result = parseISO('2014-02-11T11:30:30', { in: utc })
+ * result.toISOString()
+ * //=> '2014-02-11T11:30:30.000Z'
  */
 export function parseISO<
   DateType extends Date,
