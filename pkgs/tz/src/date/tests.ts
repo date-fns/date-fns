@@ -429,6 +429,34 @@ describe("TZDate", () => {
   });
 
   describe("year", () => {
+    describe("legacy year methods", () => {
+      // TypeScript omits these legacy methods from its Date interface.
+      type LegacyDate = TZDate & {
+        getYear(): number;
+        setYear(year: number): number;
+      };
+
+      it("reads the year relative to 1900 in the target time zone", () => {
+        const instant = "2024-01-01T02:00:00Z";
+        const ny = new TZDate(instant, "America/New_York") as LegacyDate;
+        const sg = new TZDate(instant, "Asia/Singapore") as LegacyDate;
+        expect(ny.getYear()).toBe(123);
+        expect(sg.getYear()).toBe(124);
+      });
+
+      it("keeps the timestamp and local fields in sync when setting the year", () => {
+        const date = new TZDate(
+          "2024-01-01T02:00:00Z",
+          "America/New_York",
+        ) as LegacyDate;
+        expect(date.setYear(99)).toBe(Date.UTC(2000, 0, 1, 2));
+        expect(date.getFullYear()).toBe(1999);
+        expect(date.toISOString()).toBe("1999-12-31T21:00:00.000-05:00");
+        expect(date.setYear(2024)).toBe(Date.UTC(2025, 0, 1, 2));
+        expect(date.getYear()).toBe(124);
+      });
+    });
+
     describe("getFullYear", () => {
       it("returns the full year in the timezone", () => {
         expect(new TZDate(2020, 0, 1, 0, "Asia/Singapore").getFullYear()).toBe(
