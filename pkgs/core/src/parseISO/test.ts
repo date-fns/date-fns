@@ -1,4 +1,5 @@
 import { TZDate, tz } from "@date-fns/tz";
+import { UTCDate, utc } from "@date-fns/utc";
 import { describe, expect, it } from "vitest";
 import { assertType } from "../_lib/test/index.ts";
 import { parseISO } from "./index.ts";
@@ -402,6 +403,13 @@ describe("parseISO", () => {
           in: tz("America/Los_Angeles"),
         }).toISOString(),
       ).toBe("2024-04-10T00:00:00.000-07:00");
+    });
+
+    it("interprets a date without an offset in the UTC context", () => {
+      const result = parseISO("2014-02-11T11:30:30", { in: utc });
+      expect(result).toBeInstanceOf(UTCDate);
+      expect(result.toISOString()).toBe("2014-02-11T11:30:30.000Z");
+      assertType<assertType.Equal<UTCDate, typeof result>>(true);
     });
 
     it("resolves the context date type", () => {
