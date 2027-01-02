@@ -35,8 +35,8 @@ const matchMonthPatterns = {
 };
 const parseMonthPatterns = {
   narrow: [
-    /0?1$/i,
-    /0?2/i,
+    /^0?1$/,
+    /^0?2$/,
     /3/,
     /4/,
     /5/,
