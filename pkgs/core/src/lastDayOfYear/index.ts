@@ -1,3 +1,4 @@
+import { setLastDayOfMonth } from "../_lib/setLastDayOfMonth/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -15,7 +16,7 @@ export interface LastDayOfYearOptions<
  *
  * @description
  * Return the last day of a year for the given date.
- * The result will be in the local timezone.
+ * The result is the start of the last day that exists in the local time zone.
  *
  * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
  * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
@@ -37,9 +38,5 @@ export function lastDayOfYear<
   date: DateArg<DateType>,
   options?: LastDayOfYearOptions<ResultDate>,
 ): ResultDate {
-  const date_ = toDate(date, options?.in);
-  const year = date_.getFullYear();
-  date_.setFullYear(year + 1, 0, 0);
-  date_.setHours(0, 0, 0, 0);
-  return date_;
+  return setLastDayOfMonth(toDate(date, options?.in), 11);
 }
