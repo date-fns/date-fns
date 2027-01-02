@@ -218,7 +218,7 @@ export const localize: Localize = {
 
   dayPeriod: buildLocalizeFn({
     values: dayPeriodValues,
-    defaultWidth: "any",
+    defaultWidth: "wide",
     formattingValues: formattingDayPeriodValues,
     defaultFormattingWidth: "wide",
   }),
