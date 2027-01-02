@@ -93,8 +93,8 @@ const matchDayPeriodPatterns = {
 };
 const parseDayPeriodPatterns = {
   any: {
-    am: /^ö\.?ö\.?/i,
-    pm: /^ö\.?s\.?/i,
+    am: /^ö\.?\s?ö\.?/i,
+    pm: /^ö\.?\s?s\.?/i,
     midnight: /^(gy|gece yarısı)/i,
     noon: /^öğ/i,
     morning: /^sa/i,
