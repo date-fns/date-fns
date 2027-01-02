@@ -113,7 +113,7 @@ export const formatDistance: FormatDistanceFn = (token, count, options) => {
   } else {
     result = tokenValue.other.replace(
       "{{count}}",
-      count < 13 ? wordMapping[count] : String(count),
+      wordMapping[count] ?? String(count),
     );
   }
 
