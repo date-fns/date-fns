@@ -7,9 +7,9 @@ import { getDefaultOptions } from "../_lib/defaultOptions/index.ts";
  * The {@link formatDuration} function options.
  */
 export interface FormatDurationOptions extends LocalizedOptions<"formatDistance"> {
-  /** The array of units to format */
+  /** The units to include, in the order they should appear */
   format?: DurationUnit[];
-  /** Should be zeros be included in the output? */
+  /** Include units with a value of zero. Omitted units stay hidden. */
   zero?: boolean;
   /** The delimiter string to use */
   delimiter?: string;
@@ -77,6 +77,14 @@ const defaultFormat: DurationUnit[] = [
  * //=> '9 months'
  * formatDuration({ years: 0, months: 9 }, { zero: true })
  * //=> '0 years 9 months'
+ *
+ * @example
+ * // Show minutes first. The missing seconds field stays hidden.
+ * const duration = { hours: 2, minutes: 0 }
+ * formatDuration(duration, { format: ['seconds', 'minutes', 'hours'] })
+ * //=> '2 hours'
+ * formatDuration(duration, { format: ['seconds', 'minutes', 'hours'], zero: true })
+ * //=> '0 minutes 2 hours'
  *
  * @example
  * // Customize the delimiter
