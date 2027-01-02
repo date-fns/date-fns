@@ -1,3 +1,4 @@
+import { setLastDayOfMonth } from "../_lib/setLastDayOfMonth/index.ts";
 import { toDate } from "../toDate/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 
@@ -15,7 +16,7 @@ export interface LastDayOfQuarterOptions<
  *
  * @description
  * Return the last day of a year quarter for the given date.
- * The result will be in the local timezone.
+ * The result is the start of the last day that exists in the local time zone.
  *
  * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
  * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
@@ -39,8 +40,6 @@ export function lastDayOfQuarter<
 ): ResultDate {
   const date_ = toDate(date, options?.in);
   const currentMonth = date_.getMonth();
-  const month = currentMonth - (currentMonth % 3) + 3;
-  date_.setMonth(month, 0);
-  date_.setHours(0, 0, 0, 0);
-  return date_;
+  const month = currentMonth - (currentMonth % 3) + 2;
+  return setLastDayOfMonth(date_, month);
 }

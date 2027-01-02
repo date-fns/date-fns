@@ -41,6 +41,13 @@ describe("lastDayOfQuarter", () => {
   });
 
   describe("context", () => {
+    it("returns the last local day when the final calendar day was skipped", () => {
+      const result = lastDayOfQuarter("1994-12-30T22:22:00Z", {
+        in: tz("Pacific/Kiritimati"),
+      });
+      expect(result.toISOString()).toBe("1994-12-30T00:00:00.000-10:00");
+    });
+
     it("allows to specify the context", () => {
       expect(
         lastDayOfQuarter("2024-04-10T07:00:00Z", {

@@ -55,6 +55,20 @@ describe("lastDayOfMonth", () => {
   });
 
   describe("context", () => {
+    it("returns the last local day when the final calendar day was skipped", () => {
+      const result = lastDayOfMonth("1994-12-30T22:22:00Z", {
+        in: tz("Pacific/Kiritimati"),
+      });
+      expect(result.toISOString()).toBe("1994-12-30T00:00:00.000-10:00");
+    });
+
+    it("handles a skipped half hour at the end of the month", () => {
+      const result = lastDayOfMonth("1981-12-15T16:15:00Z", {
+        in: tz("Asia/Singapore"),
+      });
+      expect(result.toISOString()).toBe("1981-12-31T00:00:00.000+07:30");
+    });
+
     it("allows to specify the context", () => {
       const date = "2023-08-18T15:00:00Z";
       const result = lastDayOfMonth(date, { in: tz("Asia/Singapore") });
